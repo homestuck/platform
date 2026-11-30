@@ -664,8 +664,8 @@ export default {
       jsPlugins: ['eslint-plugin-react-you-might-not-need-an-effect'],
       plugins: ['jsx-a11y', 'nextjs', 'react'],
       rules: {
-        /*
-         * @TODO: Re-enable and take the time to review linter issues
+        /**
+         * @todo Re-enable and take the time to review linter issues
          */
         // 'shadcn/no-restyle': ['error', { allow: ['layout'] }],
         ...rulesets.jsxAlly,
@@ -677,7 +677,9 @@ export default {
   ],
   plugins: ['eslint', 'import', 'node', 'oxc', 'typescript', 'unicorn'],
   rules: {
-    /* @todo Awaiting 'eslint-plugin-turbo' compatibility when available */
+    /**
+     * @todo Awaiting 'eslint-plugin-turbo' compatibility when available
+     */
     // 'turbo/no-undeclared-env-vars': 'error',
     ...rulesets.eslint,
     ...rulesets.import,

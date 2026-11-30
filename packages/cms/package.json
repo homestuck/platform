@@ -55,6 +55,7 @@
     "@payloadcms/translations": "catalog:payload",
     "@payloadcms/ui": "catalog:payload",
     "cn": "catalog:",
+    "colord": "catalog:",
     "lucide-react": "catalog:react",
     "next": "catalog:nextjs",
     "payload": "catalog:payload",

@@ -322,5 +322,8 @@
     "theme": {
       "label": "🌗 Theme Settings"
     }
+  },
+  "validation": {
+    "colorFormatNoMatch": "Color does not match the selected color format."
   }
 }

@@ -1,5 +1,5 @@
 import type { ThemeMode, ThemeModeValues, ThemeToken } from './types'
-import type { GroupField, TabsField, TextField, UnnamedGroupField } from 'payload'
+import type { GroupField, TabsField, UnnamedGroupField } from 'payload'
 
 import { deepMerge } from 'payload'
 
@@ -27,7 +27,7 @@ const themeModeFields = ({
         },
         fields: [
           {
-            fields: CONSTANTS.THEME_SURFACE_TOKENS.map<TextField>((themeSlug) =>
+            fields: CONSTANTS.THEME_SURFACE_TOKENS.map((themeSlug) =>
               colorField({
                 overrides: {
                   admin: {
@@ -56,7 +56,7 @@ const themeModeFields = ({
         },
         fields: [
           {
-            fields: CONSTANTS.THEME_SEMANTIC_TOKENS.map<TextField>((themeSlug) =>
+            fields: CONSTANTS.THEME_SEMANTIC_TOKENS.map((themeSlug) =>
               colorField({
                 overrides: {
                   admin: {
@@ -85,7 +85,7 @@ const themeModeFields = ({
         },
         fields: [
           {
-            fields: CONSTANTS.THEME_OUTLINE_TOKENS.map<TextField>((themeSlug) =>
+            fields: CONSTANTS.THEME_OUTLINE_TOKENS.map((themeSlug) =>
               colorField({
                 overrides: {
                   admin: {
@@ -114,7 +114,7 @@ const themeModeFields = ({
         },
         fields: [
           {
-            fields: CONSTANTS.THEME_DATA_TOKENS.map<TextField>((themeSlug) =>
+            fields: CONSTANTS.THEME_DATA_TOKENS.map((themeSlug) =>
               colorField({
                 overrides: {
                   admin: {

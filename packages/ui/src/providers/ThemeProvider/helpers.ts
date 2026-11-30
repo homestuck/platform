@@ -13,7 +13,9 @@ export const getFromLocalStorage = (key: string, fallback?: string) => {
   }
 }
 
-// TODO: Refactor to replace with #hooks/useLocalStorage
+/**
+ * @todo Refactor to replace with #hooks/useLocalStorage
+ */
 export const saveToLocalStorage = (key: string, value: string) => {
   try {
     globalThis.localStorage.setItem(key, value)
