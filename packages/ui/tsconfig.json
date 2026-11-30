@@ -1,3 +1,5 @@
 {
-  "extends": "@homestuck/tsconfig/react.json"
+  "extends": "@homestuck/tsconfig/react.json",
+  "exclude": ["node_modules", "dist"],
+  "include": ["src/**/*"]
 }

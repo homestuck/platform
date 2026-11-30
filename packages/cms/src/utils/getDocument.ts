@@ -1,5 +1,4 @@
 import type { Config } from '#payload.types'
-import type { DataFromCollectionSlug, TypedCollectionSelect } from 'payload'
 
 import { cacheTag } from 'next/cache'
 
@@ -7,23 +6,20 @@ import { getPayload } from 'payload'
 
 import configPromise from '#payload.config'
 
-type CollectionWithSlugField = Extract<
-  Config['collections'][keyof Config['collections']],
-  Record<'slug', unknown>
->
+type SlugInCollectionSlug = keyof {
+  [
+    K in keyof Config['collections'] as Config['collections'][K] extends Record<'slug', unknown>
+      ? K
+      : never
+  ]: Config['collections'][K]
+}
 
-type CollectionWithSlugFieldSlug = {
-  [K in keyof Config['collections']]: Config['collections'][K] extends CollectionWithSlugField
-    ? K
-    : never
-}[keyof Config['collections']]
-
-async function getDocumentBySlug<
-  TSlug extends CollectionWithSlugFieldSlug = CollectionWithSlugFieldSlug,
->(collection: TSlug, slug: string, depth = 1): Promise<DataFromCollectionSlug<TSlug> | null> {
+async function getDocumentBySlug(collection: SlugInCollectionSlug, slug: string, depth = 1) {
   const payload = await getPayload({ config: configPromise })
 
-  const { docs } = await payload.find<TSlug, TypedCollectionSelect[TSlug]>({
+  const {
+    docs: [doc],
+  } = await payload.find({
     collection,
     depth,
     limit: 1,
@@ -38,13 +34,11 @@ async function getDocumentBySlug<
     },
   })
 
-  return docs.length > 0 ? docs[0] : null
+  return doc ?? null
 }
 
-export const getCachedDocumentBySlug = async <
-  TSlug extends CollectionWithSlugFieldSlug = CollectionWithSlugFieldSlug,
->(
-  collection: TSlug,
+export const getCachedDocumentBySlug = async (
+  collection: SlugInCollectionSlug,
   slug: string,
   depth?: number,
 ) => {

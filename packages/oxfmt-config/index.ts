@@ -10,6 +10,8 @@ type OxfmtConfig = NonNullable<UserConfig['fmt']>
  */
 export default {
   arrowParens: 'always',
+  associations: [],
+  astro: false,
   bracketSameLine: true,
   bracketSpacing: true,
   embeddedLanguageFormatting: 'auto',

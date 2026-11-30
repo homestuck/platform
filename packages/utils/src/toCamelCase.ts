@@ -12,4 +12,5 @@ import type { CamelCase } from '@homestuck/types'
  * @returns {string} The given string in camel case.
  */
 export const toCamelCase = <T extends string>(value: T): CamelCase<T> =>
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   camelize(value.replaceAll('-', '_'), true) as CamelCase<T>

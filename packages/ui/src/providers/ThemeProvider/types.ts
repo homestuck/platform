@@ -23,42 +23,42 @@ type ScriptProps = Record<DataAttribute, unknown> &
 
 export type UseThemeProps = {
   /**
-   * List of all available theme names
+   * List of all available theme modes
    */
-  themeModes: string[]
+  themeModes: ThemeMode[]
   /**
-   * Forced theme name for the current page
+   * Forced theme for the current page
    */
   forcedTheme?: string
   /**
-   * Update the theme
+   * Update the theme mode
    */
-  setThemeMode: React.Dispatch<React.SetStateAction<string>>
+  setThemeMode: React.Dispatch<React.SetStateAction<ThemeMode>>
   /**
-   * Active theme name
+   * Active theme mode
    */
-  themeMode?: string
+  themeMode?: ThemeMode
   /**
-   * If `enableSystem` is true and the active theme is "system", this returns whether the system
-   * preference resolved to "dark" or "light". Otherwise, identical to `theme`
+   * If `enableSystem` is true and the active theme mode is "system", this returns whether the
+   * system preference resolved to "dark" or "light". Otherwise, identical to `themeMode`
    */
-  resolvedTheme?: string
+  resolvedThemeMode?: ThemeMode
   /**
    * If enableSystem is true, returns the System theme preference ("dark" or "light"), regardless
    * what the active theme is
    */
-  systemTheme?: ThemeMode
+  systemTheme?: Exclude<ThemeMode, 'system'>
 }
 
 export type Attribute = DataAttribute | 'class'
 
 export type ThemeProviderProps = {
   /**
-   * List of all available theme names
+   * List of all available theme modes
    */
-  themeModes?: string[]
+  themeModes?: ThemeMode[]
   /**
-   * Forced theme name for the current page
+   * Forced theme for the current page
    */
   forcedTheme?: string
   /**
@@ -79,10 +79,10 @@ export type ThemeProviderProps = {
    */
   storageKey?: string
   /**
-   * Default theme name (for v0.0.12 and lower the default was light). If `enableSystem` is false,
-   * the default theme is light
+   * Default theme mode (for v0.0.12 and lower the default was light). If `enableSystem` is false,
+   * the default theme mode is light
    */
-  defaultTheme?: string
+  defaultThemeMode?: ThemeMode
   /**
    * HTML attribute modified based on the active theme. Accepts `class`, `data-*` (meaning any data
    * attribute, `data-mode`, `data-color`, etc.), or an array which could include both

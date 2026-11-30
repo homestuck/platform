@@ -2,15 +2,17 @@ import type { ThemeMode } from './types'
 
 import { DARK_MEDIA_QUERY, IS_SERVER } from './constants'
 
-export const getFromLocalStorage = (key: string, fallback?: string) => {
+export const getFromLocalStorage = <T extends string = string>(key: string, fallback?: T) => {
   if (IS_SERVER) return undefined
 
   try {
-    return globalThis.localStorage.getItem(key) ?? fallback ?? undefined
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    return (globalThis.localStorage.getItem(key) as T | null) ?? fallback ?? undefined
   } catch (error) {
     // oxlint-disable-next-line no-console
     console.error(error)
   }
+  return undefined
 }
 
 /**
@@ -25,7 +27,9 @@ export const saveToLocalStorage = (key: string, value: string) => {
   }
 }
 
-export const getSystemTheme = (e?: MediaQueryList | MediaQueryListEvent): ThemeMode => {
+export const getSystemTheme = (
+  e?: MediaQueryList | MediaQueryListEvent,
+): Exclude<ThemeMode, 'system'> => {
   e ??= globalThis.window.matchMedia(DARK_MEDIA_QUERY)
   return e.matches ? 'dark' : 'light'
 }
@@ -50,4 +54,8 @@ export const disableAnimation = (nonce?: string) => {
       css.remove()
     }, 1)
   }
+}
+
+export function isThemeMode(value?: unknown): value is ThemeMode {
+  return typeof value == 'string' && ['light', 'dark', 'system'].includes(value)
 }

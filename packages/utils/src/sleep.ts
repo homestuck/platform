@@ -3,4 +3,8 @@
  *
  * @param ms The `setTimeout()` delay duration, in milliseconds.
  */
-export const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+export const sleep = async (ms: number): Promise<void> => {
+  await new Promise((resolve) => {
+    setTimeout(resolve, ms)
+  })
+}

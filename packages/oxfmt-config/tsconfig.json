@@ -1,3 +1,4 @@
 {
-  "extends": "@homestuck/tsconfig/base.json"
+  "extends": "@homestuck/tsconfig/base.json",
+  "include": ["*.d.ts", "*.js", "*.jsx", "*.mjs", "*.ts", "*.tsx"]
 }

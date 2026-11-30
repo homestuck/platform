@@ -12,4 +12,5 @@ import type { KebabCase } from '@homestuck/types'
  * @returns {string} The given string in kebab case.
  */
 export const toKebabCase = <T extends string>(value: T): KebabCase<T> =>
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   transform(value, ['underscore', 'dasherize']) as KebabCase<T>

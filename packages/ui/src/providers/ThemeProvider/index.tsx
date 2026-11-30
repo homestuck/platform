@@ -1,6 +1,12 @@
 'use client'
 
-import type { Attribute, Theme as ThemeType, ThemeProviderProps, UseThemeProps } from './types'
+import type {
+  Attribute,
+  Theme as ThemeType,
+  ThemeProviderProps,
+  UseThemeProps,
+  ThemeMode,
+} from './types'
 
 import * as React from 'react'
 
@@ -9,6 +15,7 @@ import {
   disableAnimation,
   getFromLocalStorage,
   getSystemTheme,
+  isThemeMode,
   saveToLocalStorage,
 } from './helpers'
 
@@ -22,7 +29,7 @@ const Theme = ({
   enableColorScheme = true,
   storageKey = 'theme',
   themeModes = ['dark', 'light'],
-  defaultTheme = enableSystem ? 'system' : 'light',
+  defaultThemeMode = enableSystem ? 'system' : 'light',
   attribute = 'data-theme',
   value,
   children,
@@ -30,10 +37,10 @@ const Theme = ({
   // oxlint-disable-next-line no-unused-vars
   scriptProps,
 }: ThemeProviderProps) => {
-  const [themeMode, setThemeModeState] = React.useState<ThemeType>(
-    () => getFromLocalStorage(storageKey, defaultTheme) ?? 'light',
+  const [themeMode, setThemeModeState] = React.useState<ThemeMode>(
+    () => getFromLocalStorage<ThemeMode>(storageKey, defaultThemeMode) ?? 'light',
   )
-  const [resolvedTheme, setResolvedTheme] = React.useState(() =>
+  const [resolvedThemeMode, setResolvedThemeMode] = React.useState(() =>
     themeMode === 'system' ? getSystemTheme() : themeMode,
   )
 
@@ -73,8 +80,8 @@ const Theme = ({
       } else handleAttribute(attribute)
 
       if (enableColorScheme) {
-        const fallback = Object.values<string>(THEME_MODES).includes(defaultTheme)
-          ? defaultTheme
+        const fallback = Object.values<string>(THEME_MODES).includes(defaultThemeMode)
+          ? defaultThemeMode
           : null
         const colorScheme = Object.values<string>(THEME_MODES).includes(resolved)
           ? resolved
@@ -89,7 +96,7 @@ const Theme = ({
   )
 
   const setThemeMode = React.useCallback(
-    (value: ThemeType | ((prevState: ThemeType) => ThemeType)) => {
+    (value: ThemeMode | ((prevState: ThemeMode) => ThemeMode)) => {
       if (typeof value === 'function') {
         setThemeModeState((prevTheme) => {
           const newTheme = value(prevTheme)
@@ -109,7 +116,7 @@ const Theme = ({
   const handleMediaQuery = React.useCallback(
     (e: MediaQueryListEvent | MediaQueryList) => {
       const resolved = getSystemTheme(e)
-      setResolvedTheme(resolved)
+      setResolvedThemeMode(resolved)
 
       if (themeMode === 'system' && enableSystem && !forcedTheme) {
         applyThemeMode('system')
@@ -139,10 +146,10 @@ const Theme = ({
       }
 
       // If default theme set, use it if localstorage === null (happens on local storage manual deletion)
-      if (e.newValue) {
+      if (e.newValue && isThemeMode(e.newValue)) {
         setThemeModeState(e.newValue) // Direct state update to avoid loops
       } else {
-        setThemeMode(defaultTheme)
+        setThemeMode(defaultThemeMode)
       }
     }
 
@@ -160,13 +167,13 @@ const Theme = ({
   const providerValue = React.useMemo(
     () => ({
       forcedTheme,
-      resolvedTheme: themeMode === 'system' ? resolvedTheme : themeMode,
+      resolvedThemeMode: themeMode === 'system' ? resolvedThemeMode : themeMode,
       setThemeMode,
-      systemTheme: (enableSystem ? resolvedTheme : undefined) as 'light' | 'dark' | undefined,
+      systemTheme: enableSystem ? resolvedThemeMode : undefined,
       themeMode,
-      themeModes: enableSystem ? [...themeModes, 'system'] : themeModes,
+      themeModes: enableSystem ? [...themeModes, 'system' as const] : themeModes,
     }),
-    [themeMode, setThemeMode, forcedTheme, resolvedTheme, enableSystem, themeModes],
+    [themeMode, setThemeMode, forcedTheme, resolvedThemeMode, enableSystem, themeModes],
   )
 
   return (

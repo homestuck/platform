@@ -96,6 +96,12 @@ const rulesets = {
     'prefer-spread': 'error',
 
     /* suspicious */
+    'no-shadow': [
+      'warn',
+      {
+        allow: ['arg', 'args', 'value'],
+      },
+    ],
     'no-useless-constructor': 'error',
   },
   import: {
@@ -635,6 +641,15 @@ const jsPlugins = {
 } as const satisfies Record<string, NonNullable<OxlintConfig['rules']>>
 
 export default {
+  categories: {
+    correctness: 'error',
+    nursery: 'off',
+    pedantic: 'off',
+    perf: 'warn',
+    restriction: 'off',
+    style: 'off',
+    suspicious: 'warn',
+  },
   env: {
     browser: true,
     builtin: true,

@@ -13,10 +13,14 @@ const nextConfig: NextConfig = {
     qualities: [100],
     remotePatterns: [env.NEXT_PUBLIC_APP_URL].map((item) => {
       const url = new URL(item)
+      const { hostname, protocol: protocolFromUrl } = url
+      const protocol =
+        protocolFromUrl === 'http:' ? 'http' : protocolFromUrl === 'https:' ? 'https' : undefined
+
       return {
-        hostname: url.hostname,
-        protocol: url.protocol.replace(':', ''),
-      } as URL
+        hostname,
+        protocol,
+      }
     }),
   },
   partialPrefetching: true,

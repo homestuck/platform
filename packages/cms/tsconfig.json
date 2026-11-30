@@ -1,3 +1,4 @@
 {
-  "extends": "@homestuck/tsconfig/payload.json"
+  "extends": "@homestuck/tsconfig/payload.json",
+  "include": ["src/**/*"]
 }

@@ -12,4 +12,5 @@ import type { PascalCase } from '@homestuck/types'
  * @returns {string} The given string in pascal case.
  */
 export const toPascalCase = <T extends string>(value: T): PascalCase<T> =>
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   camelize(value.replaceAll('-', '_'), false) as PascalCase<T>

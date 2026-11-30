@@ -1,27 +1,68 @@
-import type { Dispatch, SetStateAction } from 'react'
 import { useCallback, useEffect, useState } from 'react'
+import type { Dispatch, SetStateAction } from 'react'
 
-import { useEventCallback } from '#hooks/useEventCallback'
-import { useEventListener } from '#hooks/useEventListener'
+import { isFunction } from '@homestuck/utils/isFunction'
+
+import { useEventCallback } from './useEventCallback'
+import { useEventListener } from './useEventListener'
 
 declare global {
-  // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
+  // oxlint-disable-next-line @typescript-eslint/consistent-type-definitions
   interface WindowEventMap {
     'local-storage': CustomEvent
   }
 }
 
+/**
+ * Options for customizing the behavior of serialization and deserialization.
+ *
+ * @template T - The type of the state to be stored in local storage.
+ */
 type UseLocalStorageOptions<T> = {
-  deserializer?: (value: string) => T
-  initializeWithValue?: boolean
+  /**
+   * A function to serialize the value before storing it.
+   */
   serializer?: (value: T) => string
+  /**
+   * A function to deserialize the stored value.
+   */
+  deserializer?: (value: string) => T
+  /**
+   * If `true` (default), the hook will initialize reading the local storage. In SSR, you should set
+   * it to `false`, returning the initial value initially.
+   *
+   * @default true
+   */
+  initializeWithValue?: boolean
 }
 
 const IS_SERVER = globalThis.window === undefined
 
+/**
+ * Custom hook that uses the [`localStorage
+ * API`](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) to persist state
+ * across page reloads.
+ *
+ * @example
+ *   ```tsx
+ *   const [count, setCount, removeCount] = useLocalStorage('count', 0)
+ *   // Access the `count` value, the `setCount` function to update it and `removeCount` function to remove the key from storage.
+ *   ```
+ *
+ * @template T - The type of the state to be stored in local storage.
+ * @param {string} key - The key under which the value will be stored in local storage.
+ * @param {T | (() => T)} initialValue - The initial value of the state or a function that returns
+ *   the initial value.
+ * @param {UseLocalStorageOptions<T>} [options] - Options for customizing the behavior of
+ *   serialization and deserialization (optional).
+ * @returns {[T, Dispatch<SetStateAction<T>>, () => void]} A tuple containing the stored value, a
+ *   function to set the value and a function to remove the key from storage.
+ * @public
+ * @see [Documentation](https://usehooks-ts.com/react-hook/use-local-storage)
+ */
 export function useLocalStorage<T>(
   key: string,
-  initialValue: (() => T) | T,
+  initialValue: T | (() => T),
   options: UseLocalStorageOptions<T> = {},
 ): [T, Dispatch<SetStateAction<T>>, () => void] {
   const { initializeWithValue = true } = options
@@ -44,22 +85,22 @@ export function useLocalStorage<T>(
       }
       // Support 'undefined' as a value
       if (value === 'undefined') {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
         return undefined as unknown as T
       }
 
-      const defaultValue =
-        typeof initialValue === 'function' ? (initialValue as () => T)() : initialValue
+      const defaultValue = isFunction(initialValue) ? initialValue() : initialValue
 
-      let parsed: unknown
+      // let parsed: unknown
       try {
-        parsed = JSON.parse(value)
+        const parsed: unknown = JSON.parse(value)
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+        return parsed as T
       } catch (error) {
-        // eslint-disable-next-line no-console
+        // oxlint-disable-next-line no-console
         console.error('Error parsing JSON:', error)
         return defaultValue // Return initialValue if parsing fails
       }
-
-      return parsed as T
     },
     [options, initialValue],
   )
@@ -67,8 +108,7 @@ export function useLocalStorage<T>(
   // Get from local storage then
   // parse stored json or return initialValue
   const readValue = useCallback((): T => {
-    const initialValueToUse =
-      typeof initialValue === 'function' ? (initialValue as () => T)() : initialValue
+    const initialValueToUse = isFunction(initialValue) ? initialValue() : initialValue
 
     // Prevent build error "window is undefined" but keep working
     if (IS_SERVER) {
@@ -76,10 +116,10 @@ export function useLocalStorage<T>(
     }
 
     try {
-      const raw = globalThis.localStorage.getItem(key)
+      const raw = globalThis.window.localStorage.getItem(key)
       return raw ? deserializer(raw) : initialValueToUse
     } catch (error) {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.warn(`Error reading localStorage key “${key}”:`, error)
       return initialValueToUse
     }
@@ -90,7 +130,7 @@ export function useLocalStorage<T>(
       return readValue()
     }
 
-    return typeof initialValue === 'function' ? (initialValue as () => T)() : initialValue
+    return isFunction(initialValue) ? initialValue() : initialValue
   })
 
   // Return a wrapped version of useState's setter function that ...
@@ -98,7 +138,7 @@ export function useLocalStorage<T>(
   const setValue: Dispatch<SetStateAction<T>> = useEventCallback((value) => {
     // Prevent build error "window is undefined" but keeps working
     if (IS_SERVER) {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.warn(
         `Tried setting localStorage key “${key}” even though environment is not a client`,
       )
@@ -106,19 +146,20 @@ export function useLocalStorage<T>(
 
     try {
       // Allow value to be a function so we have the same API as useState
-      const newValue =
-        typeof value === 'function' ? (value as (prevState: T) => T)(readValue()) : value
+      const newValue = isFunction<Extract<SetStateAction<T>, (prevState: T) => T>>(value)
+        ? value(readValue())
+        : value
 
       // Save to local storage
-      globalThis.localStorage.setItem(key, serializer(newValue))
+      globalThis.window.localStorage.setItem(key, serializer(newValue))
 
       // Save state
       setStoredValue(newValue)
 
       // We dispatch a custom event so every similar useLocalStorage hook is notified
-      globalThis.dispatchEvent(new StorageEvent('local-storage', { key }))
+      globalThis.window.dispatchEvent(new StorageEvent('local-storage', { key }))
     } catch (error) {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.warn(`Error setting localStorage key “${key}”:`, error)
     }
   })
@@ -126,23 +167,22 @@ export function useLocalStorage<T>(
   const removeValue = useEventCallback(() => {
     // Prevent build error "window is undefined" but keeps working
     if (IS_SERVER) {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.warn(
         `Tried removing localStorage key “${key}” even though environment is not a client`,
       )
     }
 
-    const defaultValue =
-      typeof initialValue === 'function' ? (initialValue as () => T)() : initialValue
+    const defaultValue = isFunction(initialValue) ? initialValue() : initialValue
 
     // Remove the key from local storage
-    globalThis.localStorage.removeItem(key)
+    globalThis.window.localStorage.removeItem(key)
 
     // Save state with default value
     setStoredValue(defaultValue)
 
     // We dispatch a custom event so every similar useLocalStorage hook is notified
-    globalThis.dispatchEvent(new StorageEvent('local-storage', { key }))
+    globalThis.window.dispatchEvent(new StorageEvent('local-storage', { key }))
   })
 
   useEffect(() => {
@@ -150,8 +190,8 @@ export function useLocalStorage<T>(
   }, [key])
 
   const handleStorageChange = useCallback(
-    (event: CustomEvent | StorageEvent) => {
-      if ((event as StorageEvent).key && (event as StorageEvent).key !== key) {
+    (event: StorageEvent | CustomEvent) => {
+      if ('key' in event && event.key !== key) {
         return
       }
       setStoredValue(readValue())
