@@ -10,18 +10,18 @@ import { cn } from 'cn'
 export const TypesetPreviewFieldClient: React.FC<UIFieldClientProps> = ({ field }) => {
   const { className, width } = field.admin
   const { fontHeading, fontBody, fontMono, size, leading, flow, slug } = useFormFields(
-    ([{ fontHeading, fontBody, fontMono, size, leading, flow, slug }, _dispatch]) => ({
-      flow,
-      fontBody,
-      fontHeading,
-      fontMono,
-      leading,
-      size,
-      slug,
+    ([fields, _dispatch]) => ({
+      flow: fields.flow,
+      fontBody: fields.fontBody,
+      fontHeading: fields.fontHeading,
+      fontMono: fields.fontMono,
+      leading: fields.leading,
+      size: fields.size,
+      slug: fields.slug,
     }),
   )
 
-  const typesetSelector = slug.value ? (slug.value as string) : null
+  const typesetSelector = typeof slug?.value === 'string' ? slug.value : null
 
   const style = { ...field.admin.style, '--field-width': width ?? undefined }
 
@@ -30,12 +30,12 @@ export const TypesetPreviewFieldClient: React.FC<UIFieldClientProps> = ({ field 
       <Collapsible header={'Typeset Preview'}>
         {typesetSelector ? (
           <style type="text/css">{`.${typesetSelector} {
-          ${fontHeading.value ? `--typeset-font-heading: "${fontHeading.value as string}";` : ''}
-          ${fontBody.value ? `--typeset-font-body: "${fontBody.value as string}";` : ''}
-          ${fontMono.value ? `--typeset-font-mono: "${fontMono.value as string}";` : ''}
-          ${size.value ? `--typeset-size: ${size.value as string};` : ''}
-          ${leading.value ? `--typeset-leading: ${leading.value as string};` : ''}
-          ${flow.value ? `--typeset-flow: ${flow.value as string};` : ''}
+          ${typeof fontHeading?.value === 'string' ? `--typeset-font-heading: "${fontHeading.value}";` : ''}
+          ${typeof fontBody?.value === 'string' ? `--typeset-font-body: "${fontBody.value}";` : ''}
+          ${typeof fontMono?.value === 'string' ? `--typeset-font-mono: "${fontMono.value}";` : ''}
+          ${typeof size?.value === 'string' ? `--typeset-size: ${size.value};` : ''}
+          ${typeof leading?.value === 'string' ? `--typeset-leading: ${leading.value};` : ''}
+          ${typeof flow?.value === 'string' ? `--typeset-flow: ${flow.value};` : ''}
           }`}</style>
         ) : null}
         <span className={cn('typeset', typesetSelector)}>

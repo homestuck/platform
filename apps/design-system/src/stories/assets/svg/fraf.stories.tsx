@@ -10,6 +10,7 @@ const catalog = Object.fromEntries(
     .filter(([_Key, value]) => value.categories.includes('FRAF'))
     .map(([Key, value]) => [
       toPascalCase(Key),
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       { ...value, Element: svgReactCatalog[Key as SVGKey] },
     ]),
 )

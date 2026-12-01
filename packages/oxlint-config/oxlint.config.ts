@@ -96,12 +96,8 @@ const rulesets = {
     'prefer-spread': 'error',
 
     /* suspicious */
-    'no-shadow': [
-      'warn',
-      {
-        allow: ['arg', 'args', 't', 'value'],
-      },
-    ],
+    'no-shadow': 'off',
+    'no-underscore-dangle': 'off',
     'no-useless-constructor': 'error',
   },
   import: {
@@ -119,6 +115,12 @@ const rulesets = {
     /* suspicious */
     'import/no-named-as-default': 'warn',
     'import/no-named-as-default-member': 'warn',
+    'import/no-unassigned-import': [
+      'warn',
+      {
+        allow: ['**/*.css'],
+      },
+    ],
   },
   jsxAlly: {
     /* correctness */

@@ -9,4 +9,4 @@ export type BlockConfig<TSlug extends BlockSlug = BlockSlug> = Config['blocks'][
 
 export type BlockData<TSlug extends BlockSlug = BlockSlug> = BlockConfig<TSlug>
 
-export type BlockElement<TData extends BlockData = BlockData> = React.FC<TData>
+export type BlockElement<TData extends BlockData = BlockData> = (props: TData) => React.ReactNode

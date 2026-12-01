@@ -5,10 +5,9 @@ import * as UI from '@homestuck/ui/navigation-menu'
 
 import { BlocksRenderer } from '#blocks'
 
-export const NavigationMenu: BlockElement<NavigationMenuBlock> = ({ content }) => {
-  return content ? (
+export const NavigationMenu: BlockElement<NavigationMenuBlock> = ({ content }) =>
+  content ? (
     <UI.NavigationMenu>
       <BlocksRenderer blocks={content} />
     </UI.NavigationMenu>
   ) : null
-}

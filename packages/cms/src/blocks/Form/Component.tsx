@@ -24,16 +24,23 @@ import { formFields } from './fields'
 // }
 
 export const Form: BlockElement<FormBlock> = (props) => {
-  const { enableIntro, introContent } = props
-  const formFromProps = props.form as FormType
+  const { enableIntro, form: formFromProps, introContent } = props
 
-  const { id: formID, confirmationType, redirect, submitButtonLabel } = formFromProps
+  const {
+    id: formID,
+    fields,
+    confirmationType,
+    redirect,
+    submitButtonLabel,
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  } = formFromProps as FormType
 
   const confirmationMessage =
-    (formFromProps.confirmationMessage as SerializedEditorState | undefined) ?? null
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    ((formFromProps as FormType).confirmationMessage as SerializedEditorState | undefined) ?? null
 
   const formMethods = useForm({
-    defaultValues: formFromProps.fields,
+    defaultValues: fields,
   })
 
   const {
@@ -129,26 +136,24 @@ export const Form: BlockElement<FormBlock> = (props) => {
           {!hasSubmitted && (
             <form id={formID} onSubmit={handleSubmit(onSubmit)}>
               <div className="mb-4 last:mb-0">
-                {formFromProps &&
-                  formFromProps.fields &&
-                  formFromProps.fields?.map((field, index) => {
-                    const Field = formFields?.[field.blockType]
-                    if (Field) {
-                      return (
-                        <div className="mb-6 last:mb-0" key={index}>
-                          <Field
-                            form={formFromProps}
-                            {...field}
-                            {...formMethods}
-                            control={control}
-                            errors={errors}
-                            register={register}
-                          />
-                        </div>
-                      )
-                    }
-                    return null
-                  })}
+                {fields.map((field, index) => {
+                  const Field = formFields?.[field.blockType]
+                  if (Field) {
+                    return (
+                      <div className="mb-6 last:mb-0" key={index}>
+                        <Field
+                          form={formFromProps}
+                          {...field}
+                          {...formMethods}
+                          control={control}
+                          errors={errors}
+                          register={register}
+                        />
+                      </div>
+                    )
+                  }
+                  return null
+                })}
               </div>
 
               <Button form={formID} type="submit" variant="default">

@@ -14,7 +14,11 @@ type SlugInCollectionSlug = keyof {
   ]: Config['collections'][K]
 }
 
-async function getDocumentBySlug(collection: SlugInCollectionSlug, slug: string, depth = 1) {
+async function getDocumentBySlug<TSlug extends SlugInCollectionSlug>(
+  collection: TSlug,
+  slug: string,
+  depth = 1,
+) {
   const payload = await getPayload({ config: configPromise })
 
   const {
@@ -37,12 +41,12 @@ async function getDocumentBySlug(collection: SlugInCollectionSlug, slug: string,
   return doc ?? null
 }
 
-export const getCachedDocumentBySlug = async (
-  collection: SlugInCollectionSlug,
+export const getCachedDocumentBySlug = async <TSlug extends SlugInCollectionSlug>(
+  collection: TSlug,
   slug: string,
   depth?: number,
 ) => {
   'use cache'
   cacheTag(`${collection}.slug:${slug}`)
-  return await getDocumentBySlug(collection, slug, depth)
+  return await getDocumentBySlug<TSlug>(collection, slug, depth)
 }

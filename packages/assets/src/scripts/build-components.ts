@@ -63,6 +63,7 @@ import {
 } from '../constants'
 
 console.log('Reading svg.json…')
+// oxlint-disable-next-line typescript/no-unsafe-type-assertion
 const svgData: Record<string, RawSVG> = JSON.parse(readFileSync(SVG_DATA_FILE, 'utf8')) as Record<
   string,
   RawSVG

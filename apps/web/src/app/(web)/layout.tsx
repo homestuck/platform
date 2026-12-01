@@ -5,14 +5,14 @@ import { Suspense } from 'react'
 import { getPayload } from 'payload'
 
 import { AdminBar } from '@homestuck/cms/components/admin-bar'
-
-import './globals.css'
 import { SiteAppearance } from '@homestuck/cms/components/site-appearance'
 import { SiteFooter } from '@homestuck/cms/components/site-footer'
 import { SiteHeader } from '@homestuck/cms/components/site-header'
 import { ThemeProvider } from '@homestuck/ui/providers/ThemeProvider'
 
 import configPromise from '#payload.config'
+
+import './globals.css'
 
 const getSiteSettings = async () => {
   'use cache'

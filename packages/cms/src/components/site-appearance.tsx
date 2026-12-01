@@ -7,7 +7,7 @@ export async function SiteAppearance() {
   const { appearance: siteAppearance } = await getCachedGlobal('site-settings')
   const { theme } = siteAppearance
 
-  if (!theme || typeof theme === 'string') return
+  if (!theme || typeof theme === 'string') return null
 
   const { lightMode, darkMode } = theme
   // oxlint-disable sort-keys

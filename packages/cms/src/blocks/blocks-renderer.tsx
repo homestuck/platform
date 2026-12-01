@@ -13,6 +13,7 @@ export const BlocksRenderer: React.FC<{
     <React.Fragment>
       {blocks.map((block, index) => {
         const { blockType } = block
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
         const Block = BLOCK_CATALOG[blockType] as BlockElement<BlockData<typeof blockType>>
         return <Block {...block} key={index} />
       })}

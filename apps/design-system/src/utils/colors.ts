@@ -1,3 +1,4 @@
+// oxlint-disable typescript/no-unsafe-type-assertion
 import { color } from '@homestuck/tokens/color.tokens.json'
 import { gradient } from '@homestuck/tokens/gradient.tokens.json'
 

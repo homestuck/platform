@@ -51,12 +51,14 @@ export type SVGGalleryProps = {
 
 export const SVGGallery = ({ StoryKeys }: SVGGalleryProps) => {
   const svgKeys = Object.keys(svgCatalog).filter(
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     (Key) => Key !== 'default' && StoryKeys.includes(Key as SVGKey),
   )
   return (
     <div className="svg-gallery">
       <IconGallery>
         {svgKeys.map((Key) => (
+          // oxlint-disable-next-line typescript/no-unsafe-type-assertion
           <SVGGalleryItem Element={svgCatalog[Key as SVGKey]} key={Key} name={Key} />
         ))}
       </IconGallery>

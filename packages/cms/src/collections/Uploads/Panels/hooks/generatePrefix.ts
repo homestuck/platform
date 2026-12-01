@@ -1,4 +1,3 @@
-import type { Story } from '#payload.types'
 import type { CollectionBeforeOperationHook } from 'payload'
 
 const BASE_PREFIX = 'media/images/panels'
@@ -20,13 +19,13 @@ export const generatePrefix: CollectionBeforeOperationHook<'panels'> = async ({
   } else {
     const { slug: storySlug } =
       typeof args.data.parentStory === 'string'
-        ? ((await req.payload.findByID({
+        ? await req.payload.findByID({
             collection: 'stories',
             depth: 0,
             id: args.data.parentStory,
             overrideAccess: true,
             select: { slug: true },
-          })) as Story)
+          })
         : args.data.parentStory
 
     newPrefix = [storySlug, BASE_PREFIX].join('/')
