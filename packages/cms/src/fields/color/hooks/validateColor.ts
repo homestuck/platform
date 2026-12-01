@@ -16,7 +16,13 @@ export const validateColor: (args: {
   (value, { req: { i18n, t: tFromReq }, siblingData }) => {
     if (!value) return required ? tFromReq('validation:required') : true
 
-    const colorFormat = siblingData[colorFormatFieldName] as ColorFormat
+    const colorFormat =
+      colorFormatFieldName in siblingData
+        ? // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+          (siblingData[colorFormatFieldName] as ColorFormat)
+        : undefined
+
+    if (!colorFormat) return t('validation:invalidInput')({ i18n, t: tFromReq })
 
     return getFormat(value) === colorFormat
       ? true

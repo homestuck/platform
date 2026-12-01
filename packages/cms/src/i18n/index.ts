@@ -11,4 +11,5 @@ type TranslationFunction<TKeys = CustomTranslationsKeys> = (
 export const t: TranslationFunction =
   (key, options) =>
   ({ t }) =>
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     t(key as ClientTranslationKeys, options)

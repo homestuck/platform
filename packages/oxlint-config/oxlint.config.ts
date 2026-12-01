@@ -99,7 +99,7 @@ const rulesets = {
     'no-shadow': [
       'warn',
       {
-        allow: ['arg', 'args', 'value'],
+        allow: ['arg', 'args', 't', 'value'],
       },
     ],
     'no-useless-constructor': 'error',

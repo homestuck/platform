@@ -19,7 +19,6 @@ import { useIsomorphicLayoutEffect } from '#hooks/useIsomorphicLayoutEffect'
  * @public
  * @see [Documentation](https://usehooks-ts.com/react-hook/use-event-callback)
  */
-
 export function useEventCallback<Args extends unknown[], R>(
   fn: (...args: Args) => R,
 ): (...args: Args) => R
@@ -37,5 +36,6 @@ export function useEventCallback<Args extends unknown[], R>(
     ref.current = fn
   }, [fn])
 
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   return useCallback((...args: Args) => ref.current?.(...args), [ref]) as (...args: Args) => R
 }
