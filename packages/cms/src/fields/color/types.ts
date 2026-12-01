@@ -1,3 +1,3 @@
-import type * as CONSTANTS from './constants'
+import type { COLOR_FORMATS } from './constants'
 
-export type ColorFormat = (typeof CONSTANTS.COLOR_FORMATS)[keyof typeof CONSTANTS.COLOR_FORMATS]
+export type ColorFormat = (typeof COLOR_FORMATS)[number]['value']

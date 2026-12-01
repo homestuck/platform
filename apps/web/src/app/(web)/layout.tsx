@@ -6,8 +6,8 @@ import { getPayload } from 'payload'
 
 import { AdminBar } from '@homestuck/cms/components/admin-bar'
 import { SiteAppearance } from '@homestuck/cms/components/site-appearance'
-import { SiteFooter } from '@homestuck/cms/components/site-footer'
-import { SiteHeader } from '@homestuck/cms/components/site-header'
+import { SiteFooter } from '@homestuck/cms/globals/SiteFooter'
+import { SiteHeader } from '@homestuck/cms/globals/SiteHeader'
 import { ThemeProvider } from '@homestuck/ui/providers/ThemeProvider'
 
 import configPromise from '#payload.config'

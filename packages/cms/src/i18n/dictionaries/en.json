@@ -100,7 +100,8 @@
       "label": "Alternate Text"
     },
     "color": {
-      "label": "Color"
+      "label": "Color",
+      "pickerLabel": "Choose a color"
     },
     "cssStyles": {
       "description": "A set of CSS rules that modify the visual presentation and layout appearance.",

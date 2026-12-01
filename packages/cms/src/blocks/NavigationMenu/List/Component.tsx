@@ -3,22 +3,24 @@ import type { NavigationMenuListBlock } from '#payload.types'
 
 import { cn } from 'cn'
 
-import * as UI from '@homestuck/ui/navigation-menu'
-
-import { NavigationMenuDropdown } from '../Dropdown/Component'
-import { NavigationMenuLink } from '../Link/Component'
+import { NavigationMenuDropdown } from '@homestuck/cms/blocks/NavigationMenu/Dropdown/Component'
+import { NavigationMenuLink } from '@homestuck/cms/blocks/NavigationMenu/Link/Component'
+import {
+  NavigationMenuList as NavigationMenuListPrimitive,
+  NavigationMenuItem,
+} from '@homestuck/ui/navigation-menu'
 
 export const NavigationMenuList: BlockElement<NavigationMenuListBlock> = ({ items }) =>
   items ? (
-    <UI.NavigationMenuList className={cn('divide-x-1 divide-white')}>
+    <NavigationMenuListPrimitive className={cn('divide-x-1 divide-white')}>
       {items.map((item, index) => (
-        <UI.NavigationMenuItem key={item.id ?? index}>
+        <NavigationMenuItem key={item.id ?? index}>
           {item.blockType === 'navigationMenuDropdown' ? (
             <NavigationMenuDropdown {...item} />
           ) : item.blockType === 'navigationMenuLink' ? (
             <NavigationMenuLink {...item} />
           ) : null}
-        </UI.NavigationMenuItem>
+        </NavigationMenuItem>
       ))}
-    </UI.NavigationMenuList>
+    </NavigationMenuListPrimitive>
   ) : null

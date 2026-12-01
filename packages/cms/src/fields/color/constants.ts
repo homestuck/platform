@@ -1,10 +1,14 @@
-export const COLOR_FORMATS = {
+export const COLOR_FORMATS = [
   // CMYK: 'cmyk',
-  HSL: 'hsl',
-  HSV: 'hsv',
+  { label: 'HSL', value: 'hsl' },
+  { label: 'HSB', value: 'hsb' },
+  // { label: 'HSV', value: 'hsv' },
   // HWB: 'hwb',
-  Hexadecimal: 'hex',
-  OKLCH: 'oklch',
+  { label: 'HEX', value: 'hex' },
+  { label: 'OKLCH', value: 'oklch' },
   // Oklab: 'lab',
-  RGB: 'rgb',
-} as const
+  { label: 'RGB', value: 'rgb' },
+] as const
+
+export const COLOR_FIELD_COMPONENT_PATH =
+  '@homestuck/cms/fields/color/components/color-field#ColorField' as const

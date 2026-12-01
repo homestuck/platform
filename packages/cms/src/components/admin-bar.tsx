@@ -1,19 +1,16 @@
 'use client'
 
+import type { CustomTranslationsKeys, CustomTranslationsObject } from '#i18n/types'
 import type { PayloadAdminBarProps, PayloadMeUser } from '@payloadcms/admin-bar'
 
 import { useRouter, useSelectedLayoutSegments } from 'next/navigation'
 import React, { useState } from 'react'
 
 import { PayloadAdminBar } from '@payloadcms/admin-bar'
+import { useTranslation } from '@payloadcms/ui'
 import { cn } from 'cn'
 
-import { translations } from '#i18n'
 import { getClientURL } from '#utils/getClientURL'
-
-const baseClass = 'admin-bar'
-
-const collectionLabels = translations.en.collections
 
 const Title: React.FC = () => <span>Dashboard</span>
 
@@ -24,6 +21,7 @@ export const AdminBar: React.FC<{
   const [show, setShow] = useState(false)
   const segments = useSelectedLayoutSegments()
   const router = useRouter()
+  const { t } = useTranslation<CustomTranslationsObject, CustomTranslationsKeys>()
 
   // const collection = segments[0] && segments[0] === 'story' ? 'story-pages' : 'pages'
   const collection = segments[0] ? 'pages' : 'pages'
@@ -35,8 +33,7 @@ export const AdminBar: React.FC<{
   return (
     <div
       className={cn(
-        baseClass,
-        'bg-primary text-primary-foreground border-border w-full border-b-2 py-2',
+        'admin-bar bg-primary text-primary-foreground border-border w-full border-b-2 py-2',
         show ? 'block' : 'hidden',
       )}>
       <div className="@container px-2 lg:px-16">
@@ -48,8 +45,8 @@ export const AdminBar: React.FC<{
           }}
           cmsURL={getClientURL()}
           collectionLabels={{
-            plural: collectionLabels[collection].labelPlural,
-            singular: collectionLabels[collection].labelSingular,
+            plural: t(`collections:${collection}:labelPlural`),
+            singular: t(`collections:${collection}:labelSingular`),
           }}
           collectionSlug={collection}
           logo={<Title />}

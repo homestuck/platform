@@ -7,7 +7,7 @@ import React from 'react'
 import { Collapsible, useFormFields } from '@payloadcms/ui'
 import { cn } from 'cn'
 
-export const TypesetPreviewFieldClient: React.FC<UIFieldClientProps> = ({ field }) => {
+export const TypesetPreviewField: React.FC<UIFieldClientProps> = ({ field }) => {
   const { className, width } = field.admin
   const { fontHeading, fontBody, fontMono, size, leading, flow, slug } = useFormFields(
     ([fields, _dispatch]) => ({

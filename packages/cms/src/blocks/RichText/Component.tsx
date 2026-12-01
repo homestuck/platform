@@ -3,12 +3,12 @@ import type { RichTextBlock } from '#payload.types'
 
 import React from 'react'
 
-import { RichText as PayloadRichText } from '@homestuck/cms/components/rich-text'
+import { RichText as CMSRichText } from '@homestuck/cms/components/rich-text'
 
 export const RichText: BlockElement<RichTextBlock> = ({ richText }) => {
   return (
     <div className={'w-full max-w-full px-8 antialiased @lg:w-lg'}>
-      {richText && <PayloadRichText data={richText} />}
+      {richText && <CMSRichText data={richText} />}
     </div>
   )
 }

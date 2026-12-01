@@ -1,2 +1,2 @@
 export const SITE_HEADER_DESCRIPTION_COMPONENT_PATH =
-  '@homestuck/cms/components/admin/client#Description' as const
+  '@homestuck/cms/components/global-description#GlobalDescription' as const

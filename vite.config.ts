@@ -25,39 +25,19 @@ export default defineConfig({
           'unicorn/filename-case': [
             'error',
             {
-              cases: {
-                camelCase: true,
-              },
-              ignore: ['^.*DOM.*$', '^.*URL.*$'],
+              case: 'camelCase',
+              ignore: ['^.*DOM.*$', '^.*URL.*$', '^.*CSS.*$', '^.*HTML.*$', '^.*Component.tsx$'],
             },
           ],
         },
       },
       {
-        files: ['packages/cms/src/blocks/**', 'packages/cms/src/components/**'],
+        files: ['packages/cms/src/**/components/**'],
         rules: {
           'unicorn/filename-case': [
             'error',
             {
-              cases: {
-                kebabCase: true,
-                pascalCase: true,
-              },
-              ignore: ['^.*DOM.*$', '^.*URL.*$'],
-            },
-          ],
-        },
-      },
-      {
-        files: ['packages/cms/src/collections/**', 'packages/cms/src/globals/**'],
-        rules: {
-          'unicorn/filename-case': [
-            'error',
-            {
-              cases: {
-                camelCase: true,
-                pascalCase: true,
-              },
+              case: 'kebabCase',
               ignore: ['^.*DOM.*$', '^.*URL.*$'],
             },
           ],

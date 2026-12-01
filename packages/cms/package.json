@@ -5,7 +5,7 @@
   "type": "module",
   "imports": {
     "#access/*": "./src/access/*.ts",
-    "#blocks": "./src/blocks/blocks-renderer.tsx",
+    "#blocks": "./src/blocks/Component.tsx",
     "#blocks/*": "./src/blocks/*.ts",
     "#collections/*": "./src/collections/*.ts",
     "#components/*": "./src/components/*.tsx",
@@ -23,10 +23,12 @@
   "exports": {
     "./payload.config": "./src/payload.config.ts",
     "./payload.types": "./src/payload.types.ts",
-    "./components/admin": "./src/components/admin/index.ts",
-    "./components/admin/client": "./src/components/admin/client/index.ts",
-    "./components/*": "./src/components/*.tsx",
+    "./blocks": "./src/blocks/Component.tsx",
     "./blocks/*": "./src/blocks/*.tsx",
+    "./collections/*": "./src/collections/*.tsx",
+    "./components/*": "./src/components/*.tsx",
+    "./fields/*": "./src/fields/*.tsx",
+    "./globals/*": "./src/globals/*/Component.tsx",
     "./styles/*": "./src/styles/*"
   },
   "scripts": {

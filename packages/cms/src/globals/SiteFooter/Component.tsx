@@ -1,4 +1,4 @@
-import { BlocksRenderer } from '#blocks'
+import { RenderBlocks } from '#blocks'
 import { getCachedGlobal } from '#utils/getGlobal'
 
 export async function SiteFooter() {
@@ -6,7 +6,7 @@ export async function SiteFooter() {
   return (
     <footer
       className={'group/footer @container/footer flex w-full flex-col items-center justify-center'}>
-      {layout ? <BlocksRenderer blocks={layout} /> : null}
+      {layout ? <RenderBlocks blocks={layout} /> : null}
       {'Footer'}
     </footer>
   )

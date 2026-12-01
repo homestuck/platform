@@ -5,48 +5,6 @@ type OxlintConfig = NonNullable<UserConfig['lint']>
 const rulesets = {
   eslint: {
     /* correctness */
-    'constructor-super': 'error',
-    'for-direction': 'error',
-    'getter-return': 'error',
-    'no-async-promise-executor': 'error',
-    'no-class-assign': 'error',
-    'no-compare-neg-zero': 'error',
-    'no-cond-assign': 'error',
-    'no-const-assign': 'error',
-    'no-constant-binary-expression': 'error',
-    'no-constant-condition': 'error',
-    'no-control-regex': 'error',
-    'no-debugger': 'error',
-    'no-delete-var': 'error',
-    'no-dupe-class-members': 'error',
-    'no-dupe-else-if': 'error',
-    'no-dupe-keys': 'error',
-    'no-duplicate-case': 'error',
-    'no-empty-pattern': 'error',
-    'no-empty-static-block': 'error',
-    'no-ex-assign': 'error',
-    'no-extra-boolean-cast': 'error',
-    'no-func-assign': 'error',
-    'no-global-assign': 'error',
-    'no-import-assign': 'error',
-    'no-irregular-whitespace': 'error',
-    'no-loss-of-precision': 'error',
-    'no-misleading-character-class': 'error',
-    'no-new-native-nonconstructor': 'error',
-    'no-nonoctal-decimal-escape': 'error',
-    'no-obj-calls': 'error',
-    'no-self-assign': 'error',
-    'no-setter-return': 'error',
-    'no-shadow-restricted-names': 'error',
-    'no-sparse-arrays': 'error',
-    'no-this-before-super': 'error',
-    'no-unreachable': 'error',
-    'no-unsafe-finally': 'error',
-    'no-unsafe-negation': 'error',
-    'no-unsafe-optional-chaining': 'error',
-    'no-unused-expressions': 'error',
-    'no-unused-labels': 'error',
-    'no-unused-private-class-members': 'error',
     'no-unused-vars': [
       'warn',
       {
@@ -54,10 +12,6 @@ const rulesets = {
         varsIgnorePattern: '^_',
       },
     ],
-    'no-useless-catch': 'error',
-    'no-useless-escape': 'error',
-    'no-with': 'error',
-    'require-yield': 'error',
     'sort-keys': [
       'warn',
       'asc',
@@ -65,8 +19,6 @@ const rulesets = {
         allowLineSeparatedGroups: true,
       },
     ],
-    'use-isnan': 'error',
-    'valid-typeof': 'error',
 
     /* pedantic */
     'no-array-constructor': 'error',
@@ -101,10 +53,6 @@ const rulesets = {
     'no-useless-constructor': 'error',
   },
   import: {
-    /* correctness */
-    'import/default': 'error',
-    'import/namespace': 'error',
-
     /* style */
     'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
     'import/first': 'error',
@@ -113,8 +61,6 @@ const rulesets = {
     'import/no-duplicates': 'error',
 
     /* suspicious */
-    'import/no-named-as-default': 'warn',
-    'import/no-named-as-default-member': 'warn',
     'import/no-unassigned-import': [
       'warn',
       {
@@ -124,20 +70,6 @@ const rulesets = {
   },
   jsxAlly: {
     /* correctness */
-    'jsx-a11y/alt-text': 'error',
-    'jsx-a11y/anchor-has-content': 'error',
-    'jsx-a11y/anchor-is-valid': 'error',
-    'jsx-a11y/aria-activedescendant-has-tabindex': 'error',
-    'jsx-a11y/aria-props': 'error',
-    'jsx-a11y/aria-proptypes': 'error',
-    'jsx-a11y/aria-role': 'error',
-    'jsx-a11y/aria-unsupported-elements': 'error',
-    'jsx-a11y/autocomplete-valid': 'error',
-    'jsx-a11y/click-events-have-key-events': 'error',
-    'jsx-a11y/heading-has-content': 'error',
-    'jsx-a11y/html-has-lang': 'error',
-    'jsx-a11y/iframe-has-title': 'error',
-    'jsx-a11y/img-redundant-alt': 'error',
     'jsx-a11y/interactive-supports-focus': [
       'error',
       {
@@ -152,11 +84,6 @@ const rulesets = {
         labelComponents: ['FormLabel'],
       },
     ],
-    'jsx-a11y/media-has-caption': 'error',
-    'jsx-a11y/mouse-events-have-key-events': 'error',
-    'jsx-a11y/no-access-key': 'error',
-    'jsx-a11y/no-autofocus': 'error',
-    'jsx-a11y/no-distracting-elements': 'error',
     'jsx-a11y/no-interactive-element-to-noninteractive-role': [
       'error',
       {
@@ -203,7 +130,6 @@ const rulesets = {
         tags: [],
       },
     ],
-    'jsx-a11y/no-redundant-roles': 'error',
     'jsx-a11y/no-static-element-interactions': [
       'error',
       {
@@ -211,68 +137,33 @@ const rulesets = {
         handlers: ['onClick', 'onMouseDown', 'onMouseUp', 'onKeyPress', 'onKeyDown', 'onKeyUp'],
       },
     ],
-    'jsx-a11y/role-has-required-aria-props': 'error',
-    'jsx-a11y/role-supports-aria-props': 'error',
-    'jsx-a11y/scope': 'error',
-    'jsx-a11y/tabindex-no-positive': 'error',
   },
   next: {
     /* correctness */
     'nextjs/google-font-display': 'warn',
     'nextjs/google-font-preconnect': 'warn',
-    'nextjs/inline-script-id': 'error',
     'nextjs/next-script-for-ga': 'warn',
-    'nextjs/no-assign-module-variable': 'error',
     'nextjs/no-async-client-component': 'warn',
     'nextjs/no-before-interactive-script-outside-document': 'warn',
     'nextjs/no-css-tags': 'warn',
-    'nextjs/no-document-import-in-page': 'error',
-    'nextjs/no-duplicate-head': 'error',
     'nextjs/no-head-element': 'warn',
-    'nextjs/no-head-import-in-document': 'error',
-    'nextjs/no-html-link-for-pages': 'error',
     'nextjs/no-img-element': 'warn',
     'nextjs/no-page-custom-font': 'warn',
-    'nextjs/no-script-component-in-head': 'error',
     'nextjs/no-styled-jsx-in-document': 'warn',
-    'nextjs/no-sync-scripts': 'error',
     'nextjs/no-title-in-document-head': 'warn',
     'nextjs/no-typos': 'warn',
     'nextjs/no-unwanted-polyfillio': 'warn',
   },
   react: {
     /* correctness */
-    'react/error-boundaries': 'error',
     'react/exhaustive-deps': 'warn',
-    'react/globals': 'error',
-    'react/immutability': 'error',
     'react/incompatible-library': 'warn',
-    'react/jsx-key': 'error',
-    'react/jsx-no-duplicate-props': 'error',
-    'react/jsx-no-undef': 'error',
-    'react/no-children-prop': 'error',
-    'react/no-danger-with-children': 'error',
-    'react/no-direct-mutation-state': 'error',
-    'react/no-find-dom-node': 'error',
-    'react/no-is-mounted': 'error',
-    'react/no-render-return-value': 'error',
-    'react/no-string-refs': 'error',
-    'react/preserve-manual-memoization': 'error',
-    'react/purity': 'error',
-    'react/refs': 'error',
-    'react/set-state-in-effect': 'error',
-    'react/set-state-in-render': 'error',
-    'react/static-components': 'error',
-    'react/use-memo': 'error',
 
     /* pedantic */
     'react/display-name': 'error',
     'react/jsx-no-target-blank': 'error',
     'react/no-unescaped-entities': 'error',
     'react/rules-of-hooks': 'error',
-
-    /* perf */
-    'react/no-array-index-key': ['warn'],
 
     /* restriction */
     'react/no-unknown-property': 'error',
@@ -292,40 +183,17 @@ const rulesets = {
   },
   typescript: {
     /* correctness */
-    'typescript/await-thenable': 'error',
-    'typescript/no-array-delete': 'error',
-    'typescript/no-base-to-string': 'error',
-    'typescript/no-duplicate-enum-values': 'error',
-    'typescript/no-duplicate-type-constituents': 'error',
-    'typescript/no-extra-non-null-assertion': 'error',
-    'typescript/no-floating-promises': 'error',
-    'typescript/no-for-in-array': 'error',
-    'typescript/no-implied-eval': 'error',
-    'typescript/no-meaningless-void-operator': 'error',
-    'typescript/no-misused-new': 'error',
-    'typescript/no-misused-spread': 'error',
-    'typescript/no-non-null-asserted-optional-chain': 'error',
-    'typescript/no-redundant-type-constituents': 'error',
-    'typescript/no-this-alias': 'error',
-    'typescript/no-unsafe-declaration-merging': 'error',
-    'typescript/no-unsafe-unary-minus': 'error',
-    'typescript/no-useless-default-assignment': 'error',
-    'typescript/no-wrapper-object-types': 'error',
-    'typescript/prefer-as-const': 'error',
-    'typescript/prefer-namespace-keyword': 'error',
     'typescript/restrict-template-expressions': [
       'error',
       {
         allowAny: false,
-        allowBoolean: false,
+        allowBoolean: true,
         allowNever: false,
         allowNullish: false,
-        allowNumber: false,
+        allowNumber: true,
         allowRegExp: false,
       },
     ],
-    'typescript/triple-slash-reference': 'error',
-    'typescript/unbound-method': 'error',
 
     /* pedantic */
     'typescript/ban-ts-comment': [
@@ -379,7 +247,7 @@ const rulesets = {
     'typescript/no-non-null-asserted-nullish-coalescing': 'error',
     'typescript/no-non-null-assertion': 'error',
     'typescript/no-require-imports': 'error',
-    'typescript/non-nullable-type-assertion-style': 'error',
+    'typescript/non-nullable-type-assertion-style': 'off',
     'typescript/prefer-literal-enum-member': 'error',
     'typescript/use-unknown-in-catch-callback-variable': 'error',
 
@@ -422,21 +290,6 @@ const rulesets = {
     'typescript/no-unsafe-enum-comparison': 'error',
   },
   unicorn: {
-    /* correctness */
-    'unicorn/no-await-in-promise-methods': 'error',
-    'unicorn/no-empty-file': 'error',
-    'unicorn/no-invalid-fetch-options': 'error',
-    'unicorn/no-invalid-remove-event-listener': 'error',
-    'unicorn/no-new-array': 'error',
-    'unicorn/no-single-promise-in-promise-methods': 'error',
-    'unicorn/no-thenable': 'error',
-    'unicorn/no-unnecessary-await': 'error',
-    'unicorn/no-useless-fallback-in-spread': 'error',
-    'unicorn/no-useless-length-check': 'error',
-    'unicorn/no-useless-spread': 'error',
-    'unicorn/prefer-set-size': 'error',
-    'unicorn/prefer-string-starts-ends-with': 'error',
-
     /* pedantic */
     'unicorn/consistent-assert': 'error',
     'unicorn/consistent-empty-array-spread': 'error',

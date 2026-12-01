@@ -1,4 +1,4 @@
-import { BlocksRenderer } from '#blocks'
+import { RenderBlocks } from '#blocks'
 import { getCachedGlobal } from '#utils/getGlobal'
 
 export async function SiteHeader() {
@@ -6,7 +6,7 @@ export async function SiteHeader() {
   return (
     <header
       className={'group/header @container/header flex w-full flex-col items-center justify-center'}>
-      {layout ? <BlocksRenderer blocks={layout} /> : null}
+      {layout ? <RenderBlocks blocks={layout} /> : null}
     </header>
   )
 }

@@ -1,6 +1,6 @@
 import type { CollectionSlug, DataFromCollectionSlug } from 'payload'
 
-import Link from 'next/link'
+import NextLink from 'next/link'
 import React from 'react'
 
 import { cn } from 'cn'
@@ -12,7 +12,7 @@ type ReferenceDocument<TSlug extends CollectionSlug = CollectionSlug> = {
   value: DataFromCollectionSlug<TSlug> | string | number
 }
 
-type CMSLinkProps = {
+type LinkProps = {
   appearance?: 'inline' | Parameters<typeof Button>[number]['variant']
   size?: Parameters<typeof Button>[number]['size']
   children?: React.ReactNode
@@ -24,7 +24,7 @@ type CMSLinkProps = {
   reference?: ReferenceDocument | null
 }
 
-export const CMSLink: React.FC<CMSLinkProps> = ({
+export const Link: React.FC<LinkProps> = ({
   appearance = 'inline',
   type,
   children,
@@ -54,10 +54,10 @@ export const CMSLink: React.FC<CMSLinkProps> = ({
   /* Ensure we don't break any styles set by richText */
   if (appearance === 'inline') {
     return (
-      <Link className={cn(className)} href={href ?? ''} {...newTabProps}>
+      <NextLink className={cn(className)} href={href ?? ''} {...newTabProps}>
         {label ?? null}
         {children ?? null}
-      </Link>
+      </NextLink>
     )
   }
 
@@ -65,7 +65,7 @@ export const CMSLink: React.FC<CMSLinkProps> = ({
     <Button
       size={size}
       variant={appearance}
-      render={<Link className={cn(className)} href={href ?? ''} {...newTabProps} />}>
+      render={<NextLink className={cn(className)} href={href ?? ''} {...newTabProps} />}>
       {label ?? null}
       {children ?? null}
     </Button>

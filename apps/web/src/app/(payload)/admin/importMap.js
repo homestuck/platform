@@ -18,15 +18,16 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
-import { TypesetPreviewFieldClient as TypesetPreviewFieldClient_039137e2470ead88ea92f4d2844b1b3b } from '@homestuck/cms/components/admin/client/TypesetPreviewField'
+import { ColorField as ColorField_ba0165e890effb1c4b54e6f5d3610c66 } from '@homestuck/cms/fields/color/components/color-field'
+import { TypesetPreviewField as TypesetPreviewField_2dbde5fe565120ab28a2a413423d5dcf } from '@homestuck/cms/fields/typeset/components/typeset-preview-field'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
-import { Description as Description_75adb02185c68d4e6cc54c172e3885ac } from '@homestuck/cms/components/admin/client'
+import { GlobalDescription as GlobalDescription_b1ba2e9bae59da92aceb352402009ed3 } from '@homestuck/cms/components/global-description'
 import { BlocksFeatureClient as BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
-import { PageIcon as PageIcon_3d21ef54abc16b5503dfafa2120953cb } from '@homestuck/cms/components/admin/PageIcon'
+import { PageIcon as PageIcon_6a78c5fe17edd017e4c7a436f4902cfc } from '@homestuck/cms/components/icon'
 import { HierarchySidebarTabServer as HierarchySidebarTabServer_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
-import { StoryIcon as StoryIcon_51f10415603761ed3069bbb3754d250f } from '@homestuck/cms/components/admin'
+import { StoryIcon as StoryIcon_6a78c5fe17edd017e4c7a436f4902cfc } from '@homestuck/cms/components/icon'
 import { TagIcon as TagIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { WelcomeWidget as WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { CollectionCards as CollectionCards_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
@@ -60,15 +61,16 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
-  "@homestuck/cms/components/admin/client/TypesetPreviewField#TypesetPreviewFieldClient": TypesetPreviewFieldClient_039137e2470ead88ea92f4d2844b1b3b,
+  "@homestuck/cms/fields/color/components/color-field#ColorField": ColorField_ba0165e890effb1c4b54e6f5d3610c66,
+  "@homestuck/cms/fields/typeset/components/typeset-preview-field#TypesetPreviewField": TypesetPreviewField_2dbde5fe565120ab28a2a413423d5dcf,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
-  "@homestuck/cms/components/admin/client#Description": Description_75adb02185c68d4e6cc54c172e3885ac,
+  "@homestuck/cms/components/global-description#GlobalDescription": GlobalDescription_b1ba2e9bae59da92aceb352402009ed3,
   "@payloadcms/richtext-lexical/client#BlocksFeatureClient": BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
-  "@homestuck/cms/components/admin/PageIcon#PageIcon": PageIcon_3d21ef54abc16b5503dfafa2120953cb,
+  "@homestuck/cms/components/icon#PageIcon": PageIcon_6a78c5fe17edd017e4c7a436f4902cfc,
   "@payloadcms/ui/rsc#HierarchySidebarTabServer": HierarchySidebarTabServer_ab83ff7e88da8d3530831f296ec4756a,
-  "@homestuck/cms/components/admin#StoryIcon": StoryIcon_51f10415603761ed3069bbb3754d250f,
+  "@homestuck/cms/components/icon#StoryIcon": StoryIcon_6a78c5fe17edd017e4c7a436f4902cfc,
   "@payloadcms/ui#TagIcon": TagIcon_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/ui/rsc#WelcomeWidget": WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#CollectionCards": CollectionCards_ab83ff7e88da8d3530831f296ec4756a,

@@ -8,9 +8,9 @@ import { useRouter } from 'next/navigation'
 import React, { useCallback, useState } from 'react'
 import { useForm, FormProvider } from 'react-hook-form'
 
+import { RichText } from '@homestuck/cms/components/rich-text'
 import { Button } from '@homestuck/ui/button'
 
-import { RichText } from '#components/rich-text'
 import { getClientURL } from '#utils/getClientURL'
 
 import { formFields } from './fields'
