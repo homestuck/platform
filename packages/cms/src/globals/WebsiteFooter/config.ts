@@ -4,7 +4,7 @@ import { authenticatedAccess } from '#access/authenticated'
 import { everyoneAccess } from '#access/everyone'
 import { t } from '#i18n'
 
-export const SiteFooter = {
+export const WebsiteFooter = {
   access: {
     read: everyoneAccess,
     readVersions: everyoneAccess,
@@ -12,7 +12,7 @@ export const SiteFooter = {
     validate: authenticatedAccess,
   },
   admin: {
-    group: 'Site Configuration',
+    group: 'Website Configuration',
   },
   authorship: false,
   fields: [
@@ -22,6 +22,6 @@ export const SiteFooter = {
       type: 'blocks',
     },
   ],
-  label: t('globals:site-footer:label'),
-  slug: 'site-footer',
+  label: t('globals:website-footer:label'),
+  slug: 'website-footer',
 } satisfies GlobalConfig

@@ -113,7 +113,7 @@ const metaFieldsTab: NamedTab = {
   name: 'meta',
 } as const
 
-export const SiteSettings = {
+export const WebsiteSettings = {
   access: {
     read: everyoneAccess,
     readVersions: everyoneAccess,
@@ -121,7 +121,7 @@ export const SiteSettings = {
     validate: authenticatedAccess,
   },
   admin: {
-    group: 'Site Configuration',
+    group: 'Website Configuration',
   },
   authorship: false,
   fields: [
@@ -133,9 +133,9 @@ export const SiteSettings = {
   hooks: {
     afterChange: [revalidateGlobal],
   },
-  label: t('globals:site-settings:label'),
-  slug: 'site-settings',
+  label: t('globals:website-settings:label'),
+  slug: 'website-settings',
   typescript: {
-    interface: 'SiteSettings',
+    interface: 'WebsiteSettings',
   },
 } satisfies GlobalConfig

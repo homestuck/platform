@@ -6,7 +6,7 @@ import { inlineStylesField } from '#fields/inlineStyles'
 import { revalidateGlobal } from '#hooks/revalidateGlobal'
 import { t } from '#i18n'
 
-import { SITE_HEADER_DESCRIPTION_COMPONENT_PATH } from './constants'
+import { WEBSITE_HEADER_DESCRIPTION_COMPONENT_PATH } from './constants'
 
 const sidebarFieldsGroup: UnnamedGroupField = {
   admin: {
@@ -28,7 +28,7 @@ const sidebarFieldsGroup: UnnamedGroupField = {
   type: 'group',
 } as const
 
-export const SiteHeader = {
+export const WebsiteHeader = {
   access: {
     read: everyoneAccess,
     readVersions: everyoneAccess,
@@ -39,12 +39,12 @@ export const SiteHeader = {
     components: {
       Description: {
         clientProps: {
-          translationKey: 'globals:site-header:description',
+          translationKey: 'globals:website-header:description',
         },
-        path: SITE_HEADER_DESCRIPTION_COMPONENT_PATH,
+        path: WEBSITE_HEADER_DESCRIPTION_COMPONENT_PATH,
       },
     },
-    group: 'Site Configuration',
+    group: 'Website Configuration',
   },
   authorship: false,
   fields: [
@@ -58,6 +58,6 @@ export const SiteHeader = {
   hooks: {
     afterChange: [revalidateGlobal],
   },
-  label: t('globals:site-header:label'),
-  slug: 'site-header',
+  label: t('globals:website-header:label'),
+  slug: 'website-header',
 } satisfies GlobalConfig

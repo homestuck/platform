@@ -85,6 +85,9 @@
   "tailwindCSS.classFunctions": ["clsx", "cn", "cva", "tw", "twMerge"],
   "tailwindCSS.experimental.configFile": {
     "apps/design-system/src/styles/globals.css": "packages/design-system/**",
+    "apps/web/src/app/(web)/globals.css": "apps/web/src/app/(web)/**",
+    "apps/web/src/app/(payload)/custom.css": "apps/web/src/app/(payload)/**",
+    "packages/cms/src/styles/globals.css": "packages/cms/src/**",
     "packages/styles/src/styles/tailwind/globals.css": "packages/styles/src/**",
     "packages/ui/src/styles/globals.css": "packages/ui/src/**"
   }

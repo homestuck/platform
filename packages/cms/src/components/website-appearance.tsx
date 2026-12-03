@@ -3,9 +3,9 @@ import { toKebabCase } from '@homestuck/utils/toKebabCase'
 
 import { getCachedGlobal } from '#utils/getGlobal'
 
-export async function SiteAppearance() {
-  const { appearance: siteAppearance } = await getCachedGlobal('site-settings')
-  const { theme } = siteAppearance
+export async function WebsiteAppearance() {
+  const { appearance: websiteAppearance } = await getCachedGlobal('website-settings')
+  const { theme } = websiteAppearance
 
   if (!theme || typeof theme === 'string') return null
 

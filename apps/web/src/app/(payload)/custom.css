@@ -1,7 +1,5 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
-/* @source '../../../../packages/{cms,ui}/src*.{js,jsx,ts,tsx}'; */
-/* @import '@homestuck/ui/styles/globals.css';
-@import '@homestuck/cms/styles/globals.css'; */
+@source '../../../../../packages/{cms,ui}/src/**/*.{js,jsx,ts,tsx}';
 @import '@homestuck/styles/tailwind/shadcn/typeset.css';

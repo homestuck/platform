@@ -5,26 +5,26 @@ import { Suspense } from 'react'
 import { getPayload } from 'payload'
 
 import { AdminBar } from '@homestuck/cms/components/admin-bar'
-import { SiteAppearance } from '@homestuck/cms/components/site-appearance'
-import { SiteFooter } from '@homestuck/cms/globals/SiteFooter'
-import { SiteHeader } from '@homestuck/cms/globals/SiteHeader'
+import { WebsiteAppearance } from '@homestuck/cms/components/website-appearance'
+import { WebsiteFooter } from '@homestuck/cms/globals/WebsiteFooter'
+import { WebsiteHeader } from '@homestuck/cms/globals/WebsiteHeader'
 import { ThemeProvider } from '@homestuck/ui/providers/ThemeProvider'
 
 import configPromise from '#payload.config'
 
 import './globals.css'
 
-const getSiteSettings = async () => {
+const getWebsiteSettings = async () => {
   'use cache'
   const payload = await getPayload({ config: configPromise })
   const siteSettings = await payload.findGlobal({
-    slug: 'site-settings',
+    slug: 'website-settings',
   })
   return siteSettings
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { meta } = await getSiteSettings()
+  const { meta } = await getWebsiteSettings()
 
   return {
     description: meta?.description ?? 'Example website placeholder description.',
@@ -42,7 +42,7 @@ export default async function RootLayout({ children }: Props) {
     <html lang="en" suppressHydrationWarning>
       <body>
         <ThemeProvider attribute={'class'} disableTransitionOnChange>
-          <SiteAppearance />
+          <WebsiteAppearance />
           <Suspense>
             <AdminBar
               adminBarProps={{
@@ -50,14 +50,14 @@ export default async function RootLayout({ children }: Props) {
               }}
             />
           </Suspense>
-          <SiteHeader />
+          <WebsiteHeader />
           <main
             className={
               'bg-background text-foreground @container/main flex grow flex-col items-center justify-start'
             }>
             {children}
           </main>
-          <SiteFooter />
+          <WebsiteFooter />
         </ThemeProvider>
       </body>
     </html>

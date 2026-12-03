@@ -223,15 +223,15 @@ export interface Config {
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | 'en-US' | 'en-US'[];
   globals: {
-    'site-settings': SiteSettings;
-    'site-header': SiteHeader;
-    'site-footer': SiteFooter;
+    'website-settings': WebsiteSettings;
+    'website-header': WebsiteHeader;
+    'website-footer': WebsiteFooter;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
-    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
-    'site-header': SiteHeaderSelect<false> | SiteHeaderSelect<true>;
-    'site-footer': SiteFooterSelect<false> | SiteFooterSelect<true>;
+    'website-settings': WebsiteSettingsSelect<false> | WebsiteSettingsSelect<true>;
+    'website-header': WebsiteHeaderSelect<false> | WebsiteHeaderSelect<true>;
+    'website-footer': WebsiteFooterSelect<false> | WebsiteFooterSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'en-US';
@@ -2196,9 +2196,9 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-settings".
+ * via the `definition` "website-settings".
  */
-export interface SiteSettings {
+export interface WebsiteSettings {
   id: string;
   favicon?: (string | null) | Icon;
   title: string;
@@ -2269,9 +2269,9 @@ export interface SiteSettings {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-header".
+ * via the `definition` "website-header".
  */
-export interface SiteHeader {
+export interface WebsiteHeader {
   id: string;
   layout?: NavigationMenuBlock[] | null;
   inlineStyles?: unknown;
@@ -2280,9 +2280,9 @@ export interface SiteHeader {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-footer".
+ * via the `definition` "website-footer".
  */
-export interface SiteFooter {
+export interface WebsiteFooter {
   id: string;
   layout?: NavigationMenuBlock[] | null;
   updatedAt?: string | null;
@@ -2308,9 +2308,9 @@ export interface PayloadJobsStat {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-settings_select".
+ * via the `definition` "website-settings_select".
  */
-export interface SiteSettingsSelect<T extends boolean = true> {
+export interface WebsiteSettingsSelect<T extends boolean = true> {
   favicon?: T;
   title?: T;
   description?: T;
@@ -2391,9 +2391,9 @@ export interface SiteSettingsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-header_select".
+ * via the `definition` "website-header_select".
  */
-export interface SiteHeaderSelect<T extends boolean = true> {
+export interface WebsiteHeaderSelect<T extends boolean = true> {
   layout?: T | {};
   inlineStyles?: T;
   updatedAt?: T;
@@ -2402,9 +2402,9 @@ export interface SiteHeaderSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-footer_select".
+ * via the `definition` "website-footer_select".
  */
-export interface SiteFooterSelect<T extends boolean = true> {
+export interface WebsiteFooterSelect<T extends boolean = true> {
   layout?: T | {};
   updatedAt?: T;
   createdAt?: T;

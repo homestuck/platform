@@ -118,7 +118,7 @@ const themeModeFields = ({
               colorField({
                 overrides: {
                   admin: {
-                    description: t(`fields:theme:${themeSlug}:description`),
+                    // description: t(`fields:theme:${themeSlug}:description`),
                     width: '20%',
                   },
                   defaultValue: defaultValues?.[themeSlug],

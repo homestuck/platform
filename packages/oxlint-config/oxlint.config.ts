@@ -30,7 +30,12 @@ const rulesets = {
     /* restriction */
     'no-console': 'warn',
     'no-empty': 'error',
-    'no-empty-function': 'error',
+    'no-empty-function': [
+      'error',
+      {
+        allow: ['arrowFunctions'],
+      },
+    ],
     'no-regex-spaces': 'error',
     'no-use-before-define': [
       'error',
@@ -203,7 +208,12 @@ const rulesets = {
       },
     ],
     'typescript/ban-tslint-comment': 'error',
-    'typescript/no-confusing-void-expression': 'error',
+    'typescript/no-confusing-void-expression': [
+      'error',
+      {
+        ignoreArrowShorthand: true,
+      },
+    ],
     'typescript/no-deprecated': 'error',
     'typescript/no-misused-promises': [
       'error',
@@ -376,7 +386,7 @@ const rulesets = {
     'unicorn/no-unreadable-array-destructuring': 'error',
     'unicorn/no-useless-collection-argument': 'error',
     'unicorn/no-zero-fractions': 'error',
-    'unicorn/numeric-separators-style': 'error',
+    'unicorn/numeric-separators-style': 'warn',
     'unicorn/prefer-array-index-of': 'error',
     'unicorn/prefer-bigint-literals': 'error',
     'unicorn/prefer-class-fields': 'error',
@@ -402,7 +412,7 @@ const rulesets = {
     'unicorn/relative-url-style': 'error',
     'unicorn/require-array-join-separator': 'error',
     'unicorn/require-module-attributes': 'error',
-    'unicorn/switch-case-braces': 'error',
+    'unicorn/switch-case-braces': ['error', 'avoid'],
     'unicorn/switch-case-break-position': 'error',
     'unicorn/text-encoding-identifier-case': 'error',
     'unicorn/throw-new-error': 'error',

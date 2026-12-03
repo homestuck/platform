@@ -111,3 +111,16 @@ export type PascalCase<S extends string> = S extends
 export type Prettify<T> = {
   [K in keyof T]: T[K] extends object ? Prettify<T[K]> : T[K]
 } & {}
+
+/**
+ * Generic type helper for fixed-length tuple.
+ *
+ * @template T - The type of item in the tuple.
+ * @template Length - The fixed length of the tuple.
+ * @template Result - The current iteration of the recursively evaluated tuple.
+ */
+export type Tuple<
+  T,
+  Length extends number,
+  Result extends readonly unknown[] = [],
+> = Result['length'] extends Length ? Result : Tuple<T, Length, readonly [T, ...Result]>

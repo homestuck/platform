@@ -268,22 +268,22 @@
     }
   },
   "globals": {
-    "site-appearance": {
-      "label": "Site Appearance"
+    "website-appearance": {
+      "label": "Website Appearance"
     },
-    "site-configuration": {
-      "label": "Site Configuration"
+    "website-configuration": {
+      "label": "Website Configuration"
     },
-    "site-footer": {
+    "website-footer": {
       "description": "The bottom-most visible section of a webpage that acts as a navigation safety net and conversion anchor for users who reach the end of a scroll.",
-      "label": "Site Footer"
+      "label": "Website Footer"
     },
-    "site-header": {
+    "website-header": {
       "description": "The top-most visible section of a webpage that remains consistent across your site to establish brand identity and guide user navigation.",
-      "label": "Site Header"
+      "label": "Website Header"
     },
-    "site-settings": {
-      "label": "Site Settings"
+    "website-settings": {
+      "label": "Website Settings"
     }
   },
   "plugin-seo": {

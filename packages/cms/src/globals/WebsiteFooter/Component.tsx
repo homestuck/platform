@@ -1,8 +1,8 @@
 import { RenderBlocks } from '#blocks'
 import { getCachedGlobal } from '#utils/getGlobal'
 
-export async function SiteFooter() {
-  const { layout } = await getCachedGlobal('site-footer')
+export async function WebsiteFooter() {
+  const { layout } = await getCachedGlobal('website-footer')
   return (
     <footer
       className={'group/footer @container/footer flex w-full flex-col items-center justify-center'}>

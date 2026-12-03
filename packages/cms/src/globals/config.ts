@@ -1,11 +1,11 @@
 import type { GlobalConfig } from 'payload'
 
-import { SiteFooter } from './SiteFooter/config'
-import { SiteHeader } from './SiteHeader/config'
-import { SiteSettings } from './SiteSettings/config'
+import { WebsiteFooter } from './WebsiteFooter/config'
+import { WebsiteHeader } from './WebsiteHeader/config'
+import { WebsiteSettings } from './WebsiteSettings/config'
 
 export const globalConfigs = [
-  SiteSettings,
-  SiteHeader,
-  SiteFooter,
+  WebsiteSettings,
+  WebsiteHeader,
+  WebsiteFooter,
 ] as const satisfies GlobalConfig[]

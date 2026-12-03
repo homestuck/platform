@@ -2,11 +2,9 @@ import type { CollectionAfterReadHook } from 'payload'
 
 export const populatePathname: CollectionAfterReadHook = ({ collection }) => {
   switch (collection.slug) {
-    case 'story-pages': {
+    case 'story-pages':
       return
-    }
-    default: {
+    default:
       return
-    }
   }
 }

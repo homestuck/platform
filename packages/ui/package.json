@@ -29,6 +29,7 @@
     "class-variance-authority": "catalog:",
     "cmdk": "catalog:react",
     "cn": "catalog:",
+    "colord": "catalog:",
     "date-fns": "catalog:",
     "lucide-react": "catalog:react",
     "next-themes": "catalog:nextjs",
