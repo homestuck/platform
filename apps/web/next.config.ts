@@ -8,7 +8,11 @@ import { env } from '@homestuck/env/next'
 import { redirects } from './redirects'
 
 const nextConfig: NextConfig = {
+  agentRules: false,
   cacheComponents: true,
+  experimental: {
+    agentUpgrade: false,
+  },
   images: {
     qualities: [100],
     remotePatterns: [env.NEXT_PUBLIC_APP_URL].map((item) => {

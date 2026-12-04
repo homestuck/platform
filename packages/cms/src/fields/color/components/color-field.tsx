@@ -2,7 +2,7 @@
 
 import type { TextFieldClientProps, TextFieldValidation, Validate } from 'payload'
 
-import { useCallback, useMemo } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 
 import { getTranslation } from '@payloadcms/translations'
 import {
@@ -29,6 +29,7 @@ import {
   ColorPickerContent,
   ColorPickerSwatch,
   ColorPickerTrigger,
+  parseColor,
 } from '@homestuck/ui/color-picker'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@homestuck/ui/input-group'
 
@@ -48,6 +49,12 @@ export const ColorField: React.FC<TextFieldClientProps> = (props) => {
     readOnly: readOnlyFromProps,
     validate,
   } = props
+
+  const locale = useLocale()
+
+  const {
+    config: { localization: localizationConfig },
+  } = useConfig()
 
   const memoizedValidate = useCallback<TextFieldValidation>(
     (value, options) => {
@@ -70,17 +77,7 @@ export const ColorField: React.FC<TextFieldClientProps> = (props) => {
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
     validate: memoizedValidate as Validate,
   })
-  const editDepth = useEditDepth()
-  const locale = useLocale()
-  const { i18n } = useTranslation()
-  const {
-    config: { localization: localizationConfig },
-  } = useConfig()
-  const { uuid } = useForm()
-  // const [color, setColor] = useState<string | null | undefined>(value)
-  const styles = useMemo(() => mergeFieldStyles(field), [field])
-
-  const readOnly = readOnlyFromProps ?? disabled
+  const [color, setColor] = useState<string | null | undefined>(value)
 
   const renderRTL = isFieldRTL({
     fieldLocalized: localized,
@@ -88,11 +85,22 @@ export const ColorField: React.FC<TextFieldClientProps> = (props) => {
     locale,
     localizationConfig: localizationConfig || undefined,
   })
+
+  const { uuid } = useForm()
+  const editDepth = useEditDepth()
+  const inputID = generateFieldID(path, editDepth, uuid) ?? `field-${path.replaceAll('.', '__')}`
+  const errorID = showError
+    ? (generateFieldID(path, editDepth, uuid, 'field-error') ??
+      `field-error-${path.replaceAll('.', '__')}`)
+    : undefined
+
+  const styles = useMemo(() => mergeFieldStyles(field), [field])
+
+  const { i18n } = useTranslation()
+
+  const readOnly = readOnlyFromProps ?? disabled
+
   const placeholder = placeholderFromProps ? getTranslation(placeholderFromProps, i18n) : undefined
-  const inputID = generateFieldID(path, editDepth, uuid)
-  const errorID =
-    (showError ? generateFieldID(path, editDepth, uuid, 'field-error') : undefined) ??
-    `field-error-${path.replaceAll('.', '__')}`
 
   return (
     <div
@@ -121,10 +129,22 @@ export const ColorField: React.FC<TextFieldClientProps> = (props) => {
       <div className={`${fieldBaseClass}__wrap`}>
         <RenderCustomComponent
           CustomComponent={Error}
-          Fallback={<FieldError /* id={errorID} */ path={path} showError={showError} />}
+          Fallback={
+            <FieldError
+              // @ts-expect-error -- Incoming type fix from PayloadCMS
+              id={errorID}
+              path={path}
+              showError={showError}
+            />
+          }
         />
         {BeforeInput}
-        <ColorPicker value={value} onValueChange={setValue} className={'w-auto'}>
+        <ColorPicker
+          value={color}
+          onValueChange={setColor}
+          className={'w-auto'}
+          format="hex"
+          onValueCommit={(value) => setValue(value)}>
           <InputGroup
             className={
               'has-[[data-slot=input-group-control]:focus-visible]:border-(--field-color-border-focus) has-[[data-slot=input-group-control]:focus-visible]:ring-0'
@@ -150,19 +170,19 @@ export const ColorField: React.FC<TextFieldClientProps> = (props) => {
               aria-invalid={showError || undefined}
               aria-required={required}
               autoComplete={autoComplete}
+              className={'form-input'}
               data-rtl={renderRTL}
               disabled={readOnly}
               id={inputID}
               name={path}
-              onBlur={() => {
-                setValue(null)
+              onChange={(e) => {
+                const color = parseColor(e.target.value)
+                if (color !== null) setValue(color.toRgbString())
               }}
-              // onChange={handleOnChange}
               placeholder={placeholder}
               ref={inputRef}
-              spellCheck={false}
               type="text"
-              value={value ?? ''}
+              value={value ?? undefined}
             />
           </InputGroup>
         </ColorPicker>

@@ -2,15 +2,24 @@ import type { Tuple } from '@homestuck/types'
 
 /**
  * @template T - The type of the tuple to map.
- * @template U - The type of tuple to which each element of the tuple will be mapped.
- * @param tuple - The tuple to map.
- * @param fn - The function to execute for each element in the tuple.
- * @returns {U} - A mapped tuple.
+ * @template U - The type to which each element of `T` will be mapped.
+ * @param items - The tuple to map.
+ * @param count - The number of tuple elements to map
+ * @param mapFn - The function to execute for each element in the tuple.
+ * @param fallbackFn - A fallback function to execute when `count` is greater than the length of
+ *   `items`.
+ * @returns {Tuple<U, N>} - A mapped tuple.
  */
-export const mapTuple = <T extends readonly unknown[], U extends Tuple<unknown, T['length']>>(
-  tuple: T,
-  fn: (item: T[number], index: number) => U[keyof U],
-): U => {
+export const mapTuple = <T extends readonly unknown[], U, N extends number = T['length']>(
+  items: T,
+  count: N,
+  mapFn: (item: T[number], index: keyof T) => U,
+  fallbackFn: (index: number) => U,
+): Tuple<U, N> => {
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  return tuple.map((item, index) => fn(item, index)) as U
+  return Array.from({ length: count }, (_, index) => {
+    return index < items.length && items[index] !== undefined
+      ? mapFn(items[index], index)
+      : fallbackFn(index)
+  }) as Tuple<U, N>
 }

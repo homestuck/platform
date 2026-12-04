@@ -113,14 +113,16 @@ export type Prettify<T> = {
 } & {}
 
 /**
- * Generic type helper for fixed-length tuple.
+ * A generic type helper for fixed-length tuples.
  *
- * @template T - The type of item in the tuple.
+ * @template T - The type of each item in the tuple.
  * @template Length - The fixed length of the tuple.
- * @template Result - The current iteration of the recursively evaluated tuple.
+ * @template Accumulator - The recursive type resulting from the previous iteration of `Tuple`.
  */
 export type Tuple<
   T,
   Length extends number,
-  Result extends readonly unknown[] = [],
-> = Result['length'] extends Length ? Result : Tuple<T, Length, readonly [T, ...Result]>
+  Accumulator extends readonly T[] = [],
+> = Accumulator['length'] extends Length
+  ? Accumulator
+  : Tuple<T, Length, readonly [T, ...Accumulator]>

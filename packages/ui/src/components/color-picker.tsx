@@ -170,15 +170,12 @@ const wrapHue = (hue: number) => ((hue % 360) + 360) % 360
 /* Trailing zeros dropped, and never "-0". */
 const fixed = (value: number, digits: number) => String(Number(value.toFixed(digits)) + 0)
 
-function toRgb(color: Colord): Triple {
-  const { r, g, b } = color.rgba
-  return [r, g, b]
-}
-
 function toSpace(color: Colord, space: ColorPickerColorSpace): Triple {
   switch (space) {
-    case 'rgb':
-      return toRgb(color)
+    case 'rgb': {
+      const { r, g, b } = color.toRgb()
+      return [r, g, b]
+    }
     case 'hsv': {
       const { h, s, v } = color.toHsv()
       return [h, s, v]
@@ -194,21 +191,18 @@ function toSpace(color: Colord, space: ColorPickerColorSpace): Triple {
   }
 }
 
-export function isColorInSrgb(_color: Colord) {
-  return true
-}
-
 function colorFromChannels(space: ColorPickerColorSpace, channels: Triple, alpha: number): Colord {
   const [first, second, third] = channels
-  const color =
-    space === 'rgb'
-      ? colord({ b: third, g: second, r: first })
-      : space === 'hsl'
-        ? colord({ h: first, l: third, s: second })
-        : space === 'hsv'
-          ? colord({ h: first, s: second, v: third })
-          : colord({ c: second, h: third, l: first / 100, ok: true })
-  return color.alpha(alpha)
+  switch (space) {
+    case 'rgb':
+      return colord({ b: third, g: second, r: first }).alpha(alpha)
+    case 'hsl':
+      return colord({ h: first, l: third, s: second }).alpha(alpha)
+    case 'hsv':
+      return colord({ h: first, s: second, v: third }).alpha(alpha)
+    default:
+      return colord({ c: second, h: third, l: first / 100, ok: true }).alpha(alpha)
+  }
 }
 
 /**
@@ -256,32 +250,20 @@ function parseWithBrowser(text: string): Colord | null {
  * color is translucent. Colord stores sRGB, so conversions clip out-of-gamut colors to sRGB.
  */
 export function formatColor(color: Colord, format: ColorPickerFormat): string {
-  const alpha = clamp(color.alpha(), 0, 1)
-  const normalized = color.alpha(alpha)
-  /* Decided on the rounded alpha, so 0.996 writes no "/ 1" tail. */
-  const tail = fixed(alpha, 2) === '1' ? '' : ` / ${fixed(alpha, 2)}`
-  if (format === 'hex' || format === 'rgb') {
-    if (format === 'hex') {
-      const hex = normalized.toHex()
-      return Math.round(alpha * 255) === 255 ? hex.slice(0, 7) : hex
-    }
-    const rgb = normalized.toRgb()
-    return `rgb(${rgb.r} ${rgb.g} ${rgb.b}${tail})`
+  switch (format) {
+    case 'hex':
+      return color.toHex()
+    case 'hsb':
+    case 'hsl':
+      return color.toHslString()
+    case 'oklch':
+      return color.toOklchString()
+    case 'rgb':
+      return color.toRgbString()
+    default:
+      return color.toRgbString()
   }
-  if (format === 'oklch') {
-    const [l, c, h] = toSpace(color, 'oklch')
-    /* Fine enough that hex to OKLCH and back is exact: 0 of 140,608 colors
-       drift, where 0.1% and 3 decimals moved 29,278 by up to 7. */
-    /* Chroma is never below 0, and a hue that rounds to 360 is 0. */
-    const hue = fixed(wrapHue(Number(h.toFixed(3))), 3)
-    return `oklch(${fixed(l, 2)}% ${fixed(Math.max(0, c), 5)} ${hue}${tail})`
-  }
-  const [h, s, third] = toSpace(color, format === 'hsl' ? 'hsl' : 'hsv')
-  return `${format}(${fixed(h, 1)} ${fixed(s, 1)}% ${fixed(third, 1)}%${tail})`
 }
-
-/* Serialize the sRGB color Colord stores. */
-const toCss = (color: Colord) => formatColor(color, 'rgb')
 
 /**
  * The WCAG 2 contrast ratio, 1 to 21. A translucent foreground is laid over the background, and a
@@ -464,7 +446,7 @@ function channelValueText(
    and HSL lightness do not run straight in sRGB. */
 function trackStops(color: Colord, space: ColorPickerColorSpace, channel: ColorPickerChannel) {
   const opaque = color.alpha(1)
-  if (channel === 'alpha') return ['transparent', toCss(opaque)]
+  if (channel === 'alpha') return ['transparent', formatColor(opaque, 'rgb')]
   let base = opaque
   if (channel === 'hue') {
     base =
@@ -929,7 +911,7 @@ const EMPTY_SWATCH =
 
 function swatchBackground(color: Colord | null) {
   if (!color) return EMPTY_SWATCH
-  const css = toCss(color)
+  const css = formatColor(color, 'rgb')
   return color.alpha() < 1 ? `linear-gradient(${css}, ${css}), ${CHECKER}` : css
 }
 
@@ -1860,13 +1842,18 @@ const FORMAT_FIELDS: Record<
 }
 
 function channelText(color: Colord, space: ColorPickerColorSpace, channel: FieldChannel) {
-  if (channel === 'hex') {
-    return formatColor(color.alpha(1), 'hex').slice(1).toUpperCase()
+  switch (channel) {
+    case 'hex':
+      return formatColor(color.alpha(1), 'hex').slice(1).toUpperCase()
+    case 'alpha':
+      return `${Math.round(color.alpha() * 100)}%`
+    case 'chroma':
+      return fixed(readChannel(color, space, channel), 3)
+    default:
+      return space === 'oklch'
+        ? fixed(readChannel(color, space, channel), 1)
+        : String(Math.round(readChannel(color, space, channel)))
   }
-  if (channel === 'alpha') return `${Math.round(color.alpha() * 100)}%`
-  const value = readChannel(color, space, channel)
-  if (channel === 'chroma') return fixed(value, 3)
-  return space === 'oklch' ? fixed(value, 1) : String(Math.round(value))
 }
 
 /* A typed channel. Hex keeps the current opacity unless it carries its own.
