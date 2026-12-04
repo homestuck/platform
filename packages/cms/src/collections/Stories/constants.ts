@@ -1,2 +1,2 @@
 export const STORIES_HIERARCHY_ICON_COMPONENT_PATH =
-  '@homestuck/cms/components/icon#StoryIcon' as const
+  '@homestuck/cms/components/admin/icons#StoryIcon' as const

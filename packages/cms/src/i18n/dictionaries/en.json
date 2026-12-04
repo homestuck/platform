@@ -104,8 +104,8 @@
       "pickerLabel": "Choose a color"
     },
     "cssStyles": {
-      "description": "A set of CSS rules that modify the visual presentation and layout appearance.",
-      "label": "Custom CSS Styles"
+      "description": "A set of CSS rules to be used as a stylesheet that modify the visual presentation and layout appearance.",
+      "label": "CSS Styles"
     },
     "description": {
       "description": "A short summary that describes the {{document}}.",
@@ -282,6 +282,9 @@
       "description": "The top-most visible section of a webpage that remains consistent across your site to establish brand identity and guide user navigation.",
       "label": "Website Header"
     },
+    "website-information": {
+      "label": "Website Information"
+    },
     "website-settings": {
       "label": "Website Settings"
     }
@@ -295,6 +298,9 @@
     },
     "color": {
       "label": "🎨 Colors"
+    },
+    "customCss": {
+      "label": "🎛️ Custom CSS"
     },
     "darkMode": {
       "label": "🌙 Dark Mode"
@@ -321,7 +327,10 @@
       "label": "📖 Story Pages"
     },
     "theme": {
-      "label": "🌗 Theme Settings"
+      "label": "🖼️ Theme"
+    },
+    "typeset": {
+      "label": "🗛 Typeset"
     }
   },
   "validation": {

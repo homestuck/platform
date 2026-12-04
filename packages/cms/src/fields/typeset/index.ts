@@ -1,84 +1,71 @@
+import type { TypesetToken, TypesetValues } from './types'
 import type { GroupField } from 'payload'
 
 import { deepMerge } from 'payload'
 
-import { cssStylesField } from '#fields/cssStyles'
-
-import { TYPESET_PREVIEW_FIELD_COMPONENT_PATH } from './constants'
-
 export type TypesetField = (args?: Args) => GroupField
 
 type Args = {
+  defaultValues?: Partial<TypesetValues>
   overrides?: Partial<GroupField>
+  required?: boolean | Partial<Record<TypesetToken, boolean>>
 }
 
-export const typesetField: TypesetField = ({ overrides = {} } = {}) =>
-  deepMerge<GroupField>(
+export const typesetField: TypesetField = ({
+  defaultValues,
+  overrides = {},
+  required = false,
+} = {}) => {
+  const requiredFields = typeof required === 'boolean' ? {} : { ...required }
+  const requiredFallback = typeof required === 'boolean' ? required : false
+  return deepMerge<GroupField>(
     {
+      admin: {
+        hideGutter: true,
+      },
       fields: [
         {
-          fields: [
-            {
-              admin: {
-                width: '50%',
-              },
-              fields: [
-                {
-                  defaultValue: 'Geist',
-                  name: 'fontHeading',
-                  required: true,
-                  type: 'text',
-                },
-                {
-                  defaultValue: 'Geist',
-                  name: 'fontBody',
-                  required: true,
-                  type: 'text',
-                },
-                {
-                  defaultValue: 'Geist Mono',
-                  name: 'fontMono',
-                  required: true,
-                  type: 'text',
-                },
-                {
-                  defaultValue: '15px',
-                  name: 'size',
-                  required: true,
-                  type: 'text',
-                },
-                {
-                  admin: {
-                    step: 0.25,
-                  },
-                  defaultValue: 1.75,
-                  min: 0,
-                  name: 'leading',
-                  required: true,
-                  type: 'number',
-                },
-                {
-                  defaultValue: '1.25em',
-                  name: 'flow',
-                  required: true,
-                  type: 'text',
-                },
-                cssStylesField(),
-              ],
-              type: 'group',
-            },
-            {
-              admin: {
-                components: {
-                  Field: TYPESET_PREVIEW_FIELD_COMPONENT_PATH,
-                },
-                width: '50%',
-              },
-              name: 'typesetPreview',
-              type: 'ui',
-            },
-          ],
-          type: 'row',
+          defaultValue: defaultValues?.fontHeading,
+          hasMany: true,
+          name: 'fontHeading',
+          required: requiredFields?.fontHeading ?? requiredFallback,
+          type: 'text',
+        },
+        {
+          defaultValue: defaultValues?.fontBody,
+          hasMany: true,
+          name: 'fontBody',
+          required: requiredFields?.fontBody ?? requiredFallback,
+          type: 'text',
+        },
+        {
+          defaultValue: defaultValues?.fontMono,
+          hasMany: true,
+          name: 'fontMono',
+          required: requiredFields?.fontMono ?? requiredFallback,
+          type: 'text',
+        },
+        {
+          defaultValue: defaultValues?.size,
+          name: 'size',
+          required: requiredFields?.size ?? requiredFallback,
+          type: 'text',
+        },
+        {
+          admin: {
+            step: 0.25,
+          },
+          defaultValue: defaultValues?.leading,
+          min: 0,
+          name: 'leading',
+          required: requiredFields?.leading ?? requiredFallback,
+          type: 'number',
+        },
+        {
+          defaultValue: defaultValues?.flow,
+          name: 'flow',
+          required: requiredFields?.flow ?? requiredFallback,
+          type: 'text',
         },
       ],
       name: 'typeset',
@@ -86,3 +73,4 @@ export const typesetField: TypesetField = ({ overrides = {} } = {}) =>
     },
     overrides,
   )
+}

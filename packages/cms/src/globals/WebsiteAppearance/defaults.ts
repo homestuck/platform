@@ -1,6 +1,7 @@
-import type { ThemeMode, ThemeToken } from '#fields/theme/types'
+import type { ThemeValues } from '#fields/theme/types'
+import type { TypesetValues } from '#fields/typeset/types'
 
-export const defaultTheme: Record<ThemeMode, Record<ThemeToken, string>> = {
+export const defaultTheme: ThemeValues = {
   dark: {
     accent: 'oklch(0.371 0 0)',
     accentForeground: 'oklch(0.985 0 0)',
@@ -70,3 +71,12 @@ export const defaultTheme: Record<ThemeMode, Record<ThemeToken, string>> = {
     // sidebarRing: 'oklch(0.708 0 0)',
   },
 } as const
+
+export const defaultTypeset: TypesetValues = {
+  flow: '1em',
+  fontBody: ['Arial', 'sans-serif'],
+  fontHeading: ['Times New Roman', 'serif'],
+  fontMono: ['Consolas', 'monospace'],
+  leading: 1.5,
+  size: '16px',
+}

@@ -27,6 +27,7 @@ import { cn } from 'cn'
 import {
   ColorPicker,
   ColorPickerContent,
+  ColorPickerInput,
   ColorPickerSwatch,
   ColorPickerTrigger,
   parseColor,
@@ -139,7 +140,7 @@ export const ColorField: React.FC<TextFieldClientProps> = (props) => {
           }
         />
         {BeforeInput}
-        <ColorPicker
+        {/* <ColorPicker
           value={color}
           onValueChange={setColor}
           className={'w-auto'}
@@ -185,6 +186,10 @@ export const ColorField: React.FC<TextFieldClientProps> = (props) => {
               value={value ?? undefined}
             />
           </InputGroup>
+        </ColorPicker> */}
+        <ColorPicker id="canvas-background" value={color} onValueChange={setColor}>
+          <ColorPickerInput aria-describedby="canvas-background-description" />
+          <ColorPickerContent />
         </ColorPicker>
         {AfterInput}
         <RenderCustomComponent

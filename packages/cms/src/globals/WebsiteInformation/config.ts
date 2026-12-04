@@ -11,12 +11,9 @@ import {
 import { authenticatedAccess } from '#access/authenticated'
 import { everyoneAccess } from '#access/everyone'
 import { descriptionField } from '#fields/description'
-import { themeField } from '#fields/theme'
 import { titleField } from '#fields/title'
 import { revalidateGlobal } from '#hooks/revalidateGlobal'
 import { t } from '#i18n'
-
-import { defaultTheme } from './defaults'
 
 const overviewFieldsTab: UnnamedTab = {
   fields: [
@@ -51,28 +48,6 @@ const overviewFieldsTab: UnnamedTab = {
     },
   ],
   label: t('tabs:overview:label'),
-} as const
-
-const appearanceFieldsTab: NamedTab = {
-  fields: [
-    {
-      tabs: [
-        {
-          fields: [
-            themeField({
-              defaultValues: defaultTheme,
-              overrides: { label: false },
-              required: true,
-            }),
-          ],
-          label: t('tabs:theme:label'),
-        },
-      ],
-      type: 'tabs',
-    },
-  ],
-  label: t('tabs:appearance:label'),
-  name: 'appearance',
 } as const
 
 const metaFieldsTab: NamedTab = {
@@ -113,7 +88,7 @@ const metaFieldsTab: NamedTab = {
   name: 'meta',
 } as const
 
-export const WebsiteSettings = {
+export const WebsiteInformation = {
   access: {
     read: everyoneAccess,
     readVersions: everyoneAccess,
@@ -126,16 +101,16 @@ export const WebsiteSettings = {
   authorship: false,
   fields: [
     {
-      tabs: [overviewFieldsTab, appearanceFieldsTab, metaFieldsTab],
+      tabs: [overviewFieldsTab, metaFieldsTab],
       type: 'tabs',
     },
   ],
   hooks: {
     afterChange: [revalidateGlobal],
   },
-  label: t('globals:website-settings:label'),
-  slug: 'website-settings',
+  label: t('globals:website-information:label'),
+  slug: 'website-information',
   typescript: {
-    interface: 'WebsiteSettings',
+    interface: 'WebsiteInformation',
   },
 } satisfies GlobalConfig

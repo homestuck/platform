@@ -5,7 +5,7 @@ import { Suspense } from 'react'
 import { getPayload } from 'payload'
 
 import { AdminBar } from '@homestuck/cms/components/admin-bar'
-import { WebsiteAppearance } from '@homestuck/cms/components/website-appearance'
+import { WebsiteAppearance } from '@homestuck/cms/globals/WebsiteAppearance'
 import { WebsiteFooter } from '@homestuck/cms/globals/WebsiteFooter'
 import { WebsiteHeader } from '@homestuck/cms/globals/WebsiteHeader'
 import { ThemeProvider } from '@homestuck/ui/providers/ThemeProvider'
@@ -14,17 +14,17 @@ import configPromise from '#payload.config'
 
 import './globals.css'
 
-const getWebsiteSettings = async () => {
+const getWebsiteInformation = async () => {
   'use cache'
   const payload = await getPayload({ config: configPromise })
-  const siteSettings = await payload.findGlobal({
-    slug: 'website-settings',
+  const websiteInformation = await payload.findGlobal({
+    slug: 'website-information',
   })
-  return siteSettings
+  return websiteInformation
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { meta } = await getWebsiteSettings()
+  const { meta } = await getWebsiteInformation()
 
   return {
     description: meta?.description ?? 'Example website placeholder description.',

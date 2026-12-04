@@ -4,7 +4,7 @@ import { deepMerge } from 'payload'
 
 import { t } from '#i18n'
 
-import { COLOR_FIELD_COMPONENT_PATH } from './constants'
+// import { COLOR_FIELD_COMPONENT_PATH } from './constants'
 import { validateColor } from './hooks/validateColor'
 
 export type ColorField = (args?: Args) => TextField
@@ -18,7 +18,7 @@ export const colorField: ColorField = ({ overrides = {} } = {}) =>
     {
       admin: {
         components: {
-          Field: COLOR_FIELD_COMPONENT_PATH,
+          // Field: COLOR_FIELD_COMPONENT_PATH,
         },
       },
       defaultValue: '',

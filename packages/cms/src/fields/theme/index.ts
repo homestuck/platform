@@ -1,7 +1,9 @@
-import type { ThemeMode, ThemeModeValues, ThemeToken } from './types'
+import type { ThemeMode, ThemeModeValues, ThemeToken, ThemeValues } from './types'
 import type { GroupField, TabsField, UnnamedGroupField } from 'payload'
 
 import { deepMerge } from 'payload'
+
+import type { DeepPartial } from '@homestuck/types'
 
 import { colorField } from '#fields/color'
 import { t } from '#i18n'
@@ -141,7 +143,7 @@ const themeModeFields = ({
   }) as UnnamedGroupField
 
 type Args = {
-  defaultValues?: Partial<Record<ThemeMode, Partial<ThemeModeValues>>>
+  defaultValues?: DeepPartial<ThemeValues>
   required?: boolean | Partial<Record<ThemeMode, Partial<Record<ThemeToken, boolean>>>>
   overrides?: Partial<GroupField>
   darkModeOverrides?: Partial<TabsField>

@@ -1,5 +1,6 @@
 'use client'
 
+import type { TypesetValues } from '#fields/typeset/types'
 import type { UIFieldClientProps } from 'payload'
 
 import React from 'react'
@@ -7,38 +8,53 @@ import React from 'react'
 import { Collapsible, useFormFields } from '@payloadcms/ui'
 import { cn } from 'cn'
 
+import { StyleSheet } from '@homestuck/ui/style-sheet'
+import { toKebabCase } from '@homestuck/utils/toKebabCase'
+
 export const TypesetPreviewField: React.FC<UIFieldClientProps> = ({ field }) => {
   const { className, width } = field.admin
   const { fontHeading, fontBody, fontMono, size, leading, flow, slug } = useFormFields(
     ([fields, _dispatch]) => ({
-      flow: fields.flow,
-      fontBody: fields.fontBody,
-      fontHeading: fields.fontHeading,
-      fontMono: fields.fontMono,
-      leading: fields.leading,
-      size: fields.size,
-      slug: fields.slug,
+      flow: fields.flow?.value,
+      fontBody: fields.fontBody?.value,
+      fontHeading: fields.fontHeading?.value,
+      fontMono: fields.fontMono?.value,
+      leading: fields.leading?.value,
+      size: fields.size?.value,
+      slug: fields.slug?.value,
     }),
   )
 
-  const typesetSelector = typeof slug?.value === 'string' ? slug.value : null
+  const baseClassName = typeof slug === 'string' ? slug : `typeset-${crypto.randomUUID()}`
+
+  const typesetSelector = `.${baseClassName}`
 
   const style = { ...field.admin.style, '--field-width': width ?? undefined }
+
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  const typeset = {
+    flow,
+    fontBody,
+    fontHeading,
+    fontMono,
+    leading,
+    size,
+  } as Partial<TypesetValues>
+
+  const stylesheet = {
+    [typesetSelector]: Object.fromEntries(
+      Object.entries(typeset).map(([key, value]) => [
+        `--typeset-${toKebabCase(key)}`,
+        Array.isArray(value) ? value.join(', ') : String(value),
+      ]),
+    ),
+  }
 
   return (
     <div className={cn('field-type ui-field', className)} style={style}>
       <Collapsible header={'Typeset Preview'}>
-        {typesetSelector ? (
-          <style type="text/css">{`.${typesetSelector} {
-          ${typeof fontHeading?.value === 'string' ? `--typeset-font-heading: "${fontHeading.value}";` : ''}
-          ${typeof fontBody?.value === 'string' ? `--typeset-font-body: "${fontBody.value}";` : ''}
-          ${typeof fontMono?.value === 'string' ? `--typeset-font-mono: "${fontMono.value}";` : ''}
-          ${typeof size?.value === 'string' ? `--typeset-size: ${size.value};` : ''}
-          ${typeof leading?.value === 'string' ? `--typeset-leading: ${leading.value};` : ''}
-          ${typeof flow?.value === 'string' ? `--typeset-flow: ${flow.value};` : ''}
-          }`}</style>
-        ) : null}
-        <span className={cn('typeset', typesetSelector)}>
+        {typesetSelector ? <StyleSheet data={stylesheet} /> : null}
+        <span className={cn('typeset', baseClassName)}>
           <h1>The Joke Tax Chronicles</h1>
           <p>
             Once upon a time, in a far-off land, there was a very lazy king who spent all day

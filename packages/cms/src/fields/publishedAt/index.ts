@@ -20,7 +20,6 @@ export const publishedAtField: PublishedAtField = ({ overrides = {} } = {}) =>
           displayFormat: 'PPPPpppp',
           pickerAppearance: 'dayAndTime',
         },
-        position: 'sidebar',
         readOnly: true,
       },
       hooks: {

@@ -223,13 +223,15 @@ export interface Config {
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | 'en-US' | 'en-US'[];
   globals: {
-    'website-settings': WebsiteSettings;
+    'website-information': WebsiteInformation;
+    'website-appearance': WebsiteAppearance;
     'website-header': WebsiteHeader;
     'website-footer': WebsiteFooter;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
-    'website-settings': WebsiteSettingsSelect<false> | WebsiteSettingsSelect<true>;
+    'website-information': WebsiteInformationSelect<false> | WebsiteInformationSelect<true>;
+    'website-appearance': WebsiteAppearanceSelect<false> | WebsiteAppearanceSelect<true>;
     'website-header': WebsiteHeaderSelect<false> | WebsiteHeaderSelect<true>;
     'website-footer': WebsiteFooterSelect<false> | WebsiteFooterSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
@@ -1091,13 +1093,12 @@ export interface Theme {
  */
 export interface Typeset {
   id: string;
-  fontHeading: string;
-  fontBody: string;
-  fontMono: string;
-  size: string;
-  leading: number;
-  flow: string;
-  cssStyles?: string | null;
+  fontHeading?: string[] | null;
+  fontBody?: string[] | null;
+  fontMono?: string[] | null;
+  size?: string | null;
+  leading?: number | null;
+  flow?: string | null;
   title: string;
   slug: string;
   publishedAt?: string | null;
@@ -1890,7 +1891,6 @@ export interface TypesetsSelect<T extends boolean = true> {
   size?: T;
   leading?: T;
   flow?: T;
-  cssStyles?: T;
   title?: T;
   slug?: T;
   publishedAt?: T;
@@ -2196,74 +2196,90 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "website-settings".
+ * via the `definition` "website-information".
  */
-export interface WebsiteSettings {
+export interface WebsiteInformation {
   id: string;
   favicon?: (string | null) | Icon;
   title: string;
   description?: string | null;
-  appearance: {
-    theme: {
-      lightMode: {
-        background: string;
-        foreground: string;
-        card: string;
-        cardForeground: string;
-        popover: string;
-        popoverForeground: string;
-        primary: string;
-        primaryForeground: string;
-        secondary: string;
-        secondaryForeground: string;
-        muted: string;
-        mutedForeground: string;
-        accent: string;
-        accentForeground: string;
-        destructive: string;
-        destructiveForeground: string;
-        border: string;
-        input: string;
-        ring: string;
-        chart1: string;
-        chart2: string;
-        chart3: string;
-        chart4: string;
-        chart5: string;
-      };
-      darkMode: {
-        background: string;
-        foreground: string;
-        card: string;
-        cardForeground: string;
-        popover: string;
-        popoverForeground: string;
-        primary: string;
-        primaryForeground: string;
-        secondary: string;
-        secondaryForeground: string;
-        muted: string;
-        mutedForeground: string;
-        accent: string;
-        accentForeground: string;
-        destructive: string;
-        destructiveForeground: string;
-        border: string;
-        input: string;
-        ring: string;
-        chart1: string;
-        chart2: string;
-        chart3: string;
-        chart4: string;
-        chart5: string;
-      };
-    };
-  };
   meta?: {
     title?: string | null;
     description?: string | null;
     image?: (string | null) | Asset;
   };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "website-appearance".
+ */
+export interface WebsiteAppearance {
+  id: string;
+  theme: {
+    lightMode: {
+      background: string;
+      foreground: string;
+      card: string;
+      cardForeground: string;
+      popover: string;
+      popoverForeground: string;
+      primary: string;
+      primaryForeground: string;
+      secondary: string;
+      secondaryForeground: string;
+      muted: string;
+      mutedForeground: string;
+      accent: string;
+      accentForeground: string;
+      destructive: string;
+      destructiveForeground: string;
+      border: string;
+      input: string;
+      ring: string;
+      chart1: string;
+      chart2: string;
+      chart3: string;
+      chart4: string;
+      chart5: string;
+    };
+    darkMode: {
+      background: string;
+      foreground: string;
+      card: string;
+      cardForeground: string;
+      popover: string;
+      popoverForeground: string;
+      primary: string;
+      primaryForeground: string;
+      secondary: string;
+      secondaryForeground: string;
+      muted: string;
+      mutedForeground: string;
+      accent: string;
+      accentForeground: string;
+      destructive: string;
+      destructiveForeground: string;
+      border: string;
+      input: string;
+      ring: string;
+      chart1: string;
+      chart2: string;
+      chart3: string;
+      chart4: string;
+      chart5: string;
+    };
+  };
+  typeset: {
+    fontHeading: string[];
+    fontBody: string[];
+    fontMono: string[];
+    size: string;
+    leading: number;
+    flow: string;
+  };
+  cssStyles?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2308,76 +2324,12 @@ export interface PayloadJobsStat {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "website-settings_select".
+ * via the `definition` "website-information_select".
  */
-export interface WebsiteSettingsSelect<T extends boolean = true> {
+export interface WebsiteInformationSelect<T extends boolean = true> {
   favicon?: T;
   title?: T;
   description?: T;
-  appearance?:
-    | T
-    | {
-        theme?:
-          | T
-          | {
-              lightMode?:
-                | T
-                | {
-                    background?: T;
-                    foreground?: T;
-                    card?: T;
-                    cardForeground?: T;
-                    popover?: T;
-                    popoverForeground?: T;
-                    primary?: T;
-                    primaryForeground?: T;
-                    secondary?: T;
-                    secondaryForeground?: T;
-                    muted?: T;
-                    mutedForeground?: T;
-                    accent?: T;
-                    accentForeground?: T;
-                    destructive?: T;
-                    destructiveForeground?: T;
-                    border?: T;
-                    input?: T;
-                    ring?: T;
-                    chart1?: T;
-                    chart2?: T;
-                    chart3?: T;
-                    chart4?: T;
-                    chart5?: T;
-                  };
-              darkMode?:
-                | T
-                | {
-                    background?: T;
-                    foreground?: T;
-                    card?: T;
-                    cardForeground?: T;
-                    popover?: T;
-                    popoverForeground?: T;
-                    primary?: T;
-                    primaryForeground?: T;
-                    secondary?: T;
-                    secondaryForeground?: T;
-                    muted?: T;
-                    mutedForeground?: T;
-                    accent?: T;
-                    accentForeground?: T;
-                    destructive?: T;
-                    destructiveForeground?: T;
-                    border?: T;
-                    input?: T;
-                    ring?: T;
-                    chart1?: T;
-                    chart2?: T;
-                    chart3?: T;
-                    chart4?: T;
-                    chart5?: T;
-                  };
-            };
-      };
   meta?:
     | T
     | {
@@ -2385,6 +2337,86 @@ export interface WebsiteSettingsSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "website-appearance_select".
+ */
+export interface WebsiteAppearanceSelect<T extends boolean = true> {
+  theme?:
+    | T
+    | {
+        lightMode?:
+          | T
+          | {
+              background?: T;
+              foreground?: T;
+              card?: T;
+              cardForeground?: T;
+              popover?: T;
+              popoverForeground?: T;
+              primary?: T;
+              primaryForeground?: T;
+              secondary?: T;
+              secondaryForeground?: T;
+              muted?: T;
+              mutedForeground?: T;
+              accent?: T;
+              accentForeground?: T;
+              destructive?: T;
+              destructiveForeground?: T;
+              border?: T;
+              input?: T;
+              ring?: T;
+              chart1?: T;
+              chart2?: T;
+              chart3?: T;
+              chart4?: T;
+              chart5?: T;
+            };
+        darkMode?:
+          | T
+          | {
+              background?: T;
+              foreground?: T;
+              card?: T;
+              cardForeground?: T;
+              popover?: T;
+              popoverForeground?: T;
+              primary?: T;
+              primaryForeground?: T;
+              secondary?: T;
+              secondaryForeground?: T;
+              muted?: T;
+              mutedForeground?: T;
+              accent?: T;
+              accentForeground?: T;
+              destructive?: T;
+              destructiveForeground?: T;
+              border?: T;
+              input?: T;
+              ring?: T;
+              chart1?: T;
+              chart2?: T;
+              chart3?: T;
+              chart4?: T;
+              chart5?: T;
+            };
+      };
+  typeset?:
+    | T
+    | {
+        fontHeading?: T;
+        fontBody?: T;
+        fontMono?: T;
+        size?: T;
+        leading?: T;
+        flow?: T;
+      };
+  cssStyles?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

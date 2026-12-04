@@ -6,26 +6,66 @@ import { titleField } from '#fields/title'
 import { typesetField } from '#fields/typeset'
 import { t } from '#i18n'
 
+import { TYPESET_PREVIEW_FIELD_COMPONENT_PATH } from './constants'
 import { slugifyTypeset as slugify } from './utils/slugifyTypeset'
 
 const sidebarFieldsGroup: UnnamedGroupField = {
   admin: {
     position: 'sidebar',
   },
-  fields: [
-    titleField(),
-    slugField({
-      overrides: {
-        slugify,
-      },
-    }),
-    publishedAtField(),
-  ],
+  fields: typesetField().fields,
   type: 'group',
 } as const
 
 export const Typesets = {
-  fields: [...typesetField().fields, sidebarFieldsGroup],
+  fields: [
+    sidebarFieldsGroup,
+    {
+      admin: {
+        className: '**:[&.slug-field-component]:[--field-width:40%]',
+      },
+      fields: [
+        titleField({
+          overrides: {
+            admin: {
+              width: '40%',
+            },
+          },
+        }),
+        slugField({
+          overrides: {
+            admin: {
+              width: '40%',
+            },
+            slugify,
+          },
+        }),
+        publishedAtField({
+          overrides: {
+            admin: {
+              width: '20%',
+            },
+          },
+        }),
+      ],
+      type: 'row',
+    },
+    {
+      fields: [
+        {
+          admin: {
+            components: {
+              Field: TYPESET_PREVIEW_FIELD_COMPONENT_PATH,
+            },
+            width: '50%',
+          },
+          name: 'typesetPreview',
+          type: 'ui',
+        },
+      ],
+      type: 'group',
+    },
+  ],
   labels: {
     plural: t('collections:typesets:labelPlural'),
     singular: t('collections:typesets:labelSingular'),
