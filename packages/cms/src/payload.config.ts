@@ -12,6 +12,7 @@ import { env as payloadEnv } from '@homestuck/env/payload'
 import { blockConfigs as blocks } from './blocks/config'
 import { collectionConfigs as collections } from './collections/config'
 import { editorConfig as editor } from './editor/config'
+import { endpointConfigs as endpoints } from './endpoints/config'
 import { globalConfigs as globals } from './globals/config'
 import { localization, i18nConfig as i18n } from './i18n/config'
 import { jobsConfig as jobs } from './jobs/config'
@@ -40,6 +41,7 @@ export const payloadConfig = (overrides: Partial<Config> = {}) =>
         }),
         defaultDepth: 1,
         editor,
+        endpoints,
         globals,
         i18n,
         jobs,

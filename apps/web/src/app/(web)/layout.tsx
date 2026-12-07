@@ -16,7 +16,9 @@ import './globals.css'
 
 const getWebsiteMetadata = async () => {
   'use cache'
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayload({
+    config: configPromise,
+  })
   const websiteMetadata = await payload.findGlobal({
     slug: 'website-metadata',
   })
@@ -41,7 +43,10 @@ export default async function RootLayout({ children }: Props) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <ThemeProvider attribute={'class'} disableTransitionOnChange>
+        <ThemeProvider
+          themeModeAttribute={'class'}
+          themeAttribute={'data-theme-mode'}
+          disableTransitionOnChange>
           <WebsiteAppearance />
           <Suspense>
             <AdminBar

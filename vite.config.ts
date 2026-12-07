@@ -57,27 +57,27 @@ export default defineConfig({
   staged: {
     '*': 'vp check --fix',
   },
-  test: {
-    projects: [
-      'apps/*',
-      'packages/*',
-      // {
-      //   extends: true,
-      //   plugins: [
-      //     // The plugin will run tests for the stories defined in your Storybook config
-      //     // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
-      //     storybookTest({ configDir: path.join(import.meta.dirname, 'apps/design-system-v2/.storybook') }),
-      //   ],
-      //   test: {
-      //     name: 'storybook',
-      //     browser: {
-      //       enabled: true,
-      //       headless: true,
-      //       provider: playwright({}),
-      //       instances: [{ browser: 'chromium' }],
-      //     },
-      //   },
-      // }
-    ],
-  },
+  // test: {
+  //   projects: [
+  //     'apps/*',
+  //     'packages/*',
+  //     // {
+  //     //   extends: true,
+  //     //   plugins: [
+  //     //     // The plugin will run tests for the stories defined in your Storybook config
+  //     //     // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
+  //     //     storybookTest({ configDir: path.join(import.meta.dirname, 'apps/design-system-v2/.storybook') }),
+  //     //   ],
+  //     //   test: {
+  //     //     name: 'storybook',
+  //     //     browser: {
+  //     //       enabled: true,
+  //     //       headless: true,
+  //     //       provider: playwright({}),
+  //     //       instances: [{ browser: 'chromium' }],
+  //     //     },
+  //     //   },
+  //     // }
+  //   ],
+  // },
 })

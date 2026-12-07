@@ -1,5 +1,4 @@
 import type { NextConfig } from 'next'
-// import path from 'node:path'
 
 import { withPayload } from '@payloadcms/next/withPayload'
 
@@ -15,7 +14,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     qualities: [100],
-    remotePatterns: [nextEnv.NEXT_PUBLIC_APP_URL].map((item) => {
+    remotePatterns: [nextEnv.NEXT_PUBLIC_URL].map((item) => {
       const url = new URL(item)
       const { hostname, protocol: protocolFromUrl } = url
       const protocol =
@@ -43,16 +42,14 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  webpack: (webpackConfig) => {
-    // oxlint-disable-next-line @typescript-eslint/no-unsafe-member-access
-    webpackConfig.resolve.extensionAlias = {
-      '.cjs': ['.cts', '.cjs'],
-      '.js': ['.ts', '.tsx', '.js', '.jsx'],
-      '.mjs': ['.mts', '.mjs'],
-    }
-    // oxlint-disable-next-line @typescript-eslint/no-unsafe-return
-    return webpackConfig
-  },
+  // webpack: (webpackConfig) => {
+  //   webpackConfig.resolve.extensionAlias = {
+  //     '.cjs': ['.cts', '.cjs'],
+  //     '.js': ['.ts', '.tsx', '.js', '.jsx'],
+  //     '.mjs': ['.mts', '.mjs'],
+  //   }
+  //   return webpackConfig
+  // },
 }
 
 export default withPayload(nextConfig, {

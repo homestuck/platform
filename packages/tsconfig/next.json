@@ -3,18 +3,18 @@
   "compilerOptions": {
     "plugins": [{ "name": "next" }]
   },
-  "exclude": ["node_modules", "dist", ".next"],
+  "exclude": ["node_modules", "dist", ".turbo", ".next"],
   "extends": "@homestuck/tsconfig/react.json",
   "include": [
     "next-env.d.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
     "*.d.ts",
     "*.js",
     "*.jsx",
     "*.mjs",
     "*.ts",
     "*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
     "src/**/*"
   ]
 }

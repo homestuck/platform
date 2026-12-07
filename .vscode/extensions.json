@@ -20,6 +20,7 @@
     "pflannery.vscode-versionlens",
     "redhat.vscode-xml",
     "TypeScriptTeam.native-preview",
-    "VoidZero.vite-plus-extension-pack"
+    "VoidZero.vite-plus-extension-pack",
+    "redhat.vscode-yaml"
   ]
 }

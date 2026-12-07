@@ -1,83 +1,71 @@
 'use client'
 
-import type {
-  Attribute,
-  Theme as ThemeType,
-  ThemeProviderProps,
-  UseThemeProps,
-  ThemeMode,
-} from './types'
+import type { Theme as ThemeType, ThemeProviderProps, ThemeContextValue, ThemeMode } from './types'
 
+import Script from 'next/script'
 import * as React from 'react'
 
-import { DARK_MEDIA_QUERY, THEME_MODES } from './constants'
-import {
-  disableAnimation,
-  getFromLocalStorage,
-  getSystemTheme,
-  isThemeMode,
-  saveToLocalStorage,
-} from './helpers'
+import { useLocalStorage } from '#hooks/useLocalStorage'
 
-const ThemeContext = React.createContext<UseThemeProps | undefined>(undefined)
-const defaultContext: UseThemeProps = { setThemeMode: (_) => null, themeModes: [] }
+import { DARK_MEDIA_QUERY, THEME_MODES } from './constants'
+import { disableAnimation, getSystemTheme, isThemeMode, updateElementAttribute } from './helpers'
+
+const ThemeContext = React.createContext<ThemeContextValue | null>(null)
+
+export function useTheme(): ThemeContextValue {
+  const context = React.useContext(ThemeContext)
+  if (!context) throw new Error('useTheme must be used within a ThemeProvider')
+  return context
+}
 
 const Theme = ({
-  forcedTheme,
+  // themeAttribute = 'data-theme',
+  themeModeAttribute = 'data-theme-mode',
+  children,
   disableTransitionOnChange = false,
   enableSystem = true,
-  enableColorScheme = true,
-  storageKey = 'theme',
-  themeModes = ['dark', 'light'],
   defaultThemeMode = enableSystem ? 'system' : 'light',
-  attribute = 'data-theme',
-  value,
-  children,
+  enableColorScheme = true,
+  forcedTheme,
   nonce,
+  themeStorageKey = 'theme',
+  themeModeStorageKey = 'theme-mode',
   // oxlint-disable-next-line no-unused-vars
   scriptProps,
 }: ThemeProviderProps) => {
-  const [themeMode, setThemeModeState] = React.useState<ThemeMode>(
-    () => getFromLocalStorage<ThemeMode>(storageKey, defaultThemeMode) ?? 'light',
+  const [themeMode, setThemeModeState] = useLocalStorage<ThemeMode>(
+    themeModeStorageKey,
+    defaultThemeMode,
   )
   const [resolvedThemeMode, setResolvedThemeMode] = React.useState(() =>
     themeMode === 'system' ? getSystemTheme() : themeMode,
   )
 
-  const attrs = value ? Object.values(value) : themeModes
+  const [theme, setThemeState] = useLocalStorage<ThemeType>(themeStorageKey, 'default')
 
   const applyThemeMode = React.useCallback(
-    (theme?: ThemeType) => {
-      let resolved = theme
+    (themeMode?: ThemeMode) => {
+      let resolved = themeMode
       if (!resolved) return
 
       // If theme is system, resolve it before setting theme
-      if (theme === 'system' && enableSystem) {
+      if (themeMode === 'system' && enableSystem) {
         resolved = getSystemTheme()
       }
 
-      const name = value ? value[resolved] : resolved
       const enable = disableTransitionOnChange ? disableAnimation(nonce) : null
       const { documentElement } = document
 
-      const handleAttribute = (attr: Attribute) => {
-        if (attr === 'class') {
-          documentElement.classList.remove(...attrs)
-          if (name) documentElement.classList.add(name)
-        } else if (attr.startsWith('data-')) {
-          if (name) {
-            documentElement.setAttribute(attr, name)
-          } else {
-            documentElement.removeAttribute(attr)
-          }
-        }
+      if (
+        Array.isArray(themeModeAttribute)
+          ? themeModeAttribute.includes('class')
+          : themeModeAttribute === 'class'
+      ) {
+        documentElement.classList.remove(...Object.values(THEME_MODES))
+        documentElement.classList.add(resolved)
       }
 
-      if (Array.isArray(attribute)) {
-        for (const item of attribute) {
-          handleAttribute(item)
-        }
-      } else handleAttribute(attribute)
+      updateElementAttribute(documentElement, themeModeAttribute, resolved)
 
       if (enableColorScheme) {
         const fallback = Object.values<string>(THEME_MODES).includes(defaultThemeMode)
@@ -98,20 +86,21 @@ const Theme = ({
   const setThemeMode = React.useCallback(
     (value: ThemeMode | ((prevState: ThemeMode) => ThemeMode)) => {
       if (typeof value === 'function') {
-        setThemeModeState((prevTheme) => {
-          const newTheme = value(prevTheme)
-
-          saveToLocalStorage(storageKey, newTheme ?? '')
-
-          return newTheme
-        })
+        setThemeModeState((prevThemeMode) => value(prevThemeMode))
       } else {
         setThemeModeState(value)
-        saveToLocalStorage(storageKey, value ?? '')
       }
     },
     [],
   )
+
+  const setTheme = React.useCallback((value: ThemeType | ((prevState: ThemeType) => ThemeType)) => {
+    if (typeof value === 'function') {
+      setThemeState((prevTheme) => value(prevTheme))
+    } else {
+      setThemeState(value)
+    }
+  }, [])
 
   const handleMediaQuery = React.useCallback(
     (e: MediaQueryListEvent | MediaQueryList) => {
@@ -141,7 +130,7 @@ const Theme = ({
   // localStorage event handling
   React.useEffect(() => {
     const handleStorage = (e: StorageEvent) => {
-      if (e.key !== storageKey) {
+      if (e.key !== themeStorageKey || e.key !== themeModeStorageKey) {
         return
       }
 
@@ -160,20 +149,21 @@ const Theme = ({
   }, [setThemeMode])
 
   // Whenever theme or forcedTheme changes, apply it
-  React.useEffect(() => {
-    applyThemeMode(forcedTheme ?? themeMode)
-  }, [forcedTheme, themeMode])
+  // React.useEffect(() => {
+  //   applyTheme(forcedTheme ?? theme)
+  // }, [forcedTheme, theme])
 
-  const providerValue = React.useMemo(
+  const providerValue = React.useMemo<ThemeContextValue>(
     () => ({
       forcedTheme,
       resolvedThemeMode: themeMode === 'system' ? resolvedThemeMode : themeMode,
+      setTheme,
       setThemeMode,
       systemTheme: enableSystem ? resolvedThemeMode : undefined,
+      theme,
       themeMode,
-      themeModes: enableSystem ? [...themeModes, 'system' as const] : themeModes,
     }),
-    [themeMode, setThemeMode, forcedTheme, resolvedThemeMode, enableSystem, themeModes],
+    [theme, setTheme, themeMode, setThemeMode, forcedTheme, resolvedThemeMode, enableSystem],
   )
 
   return (
@@ -198,13 +188,83 @@ const Theme = ({
   )
 }
 
-export const useTheme = () => React.useContext(ThemeContext) ?? defaultContext
+const _ThemeScript = React.memo(
+  ({
+    forcedTheme,
+    themeModeAttribute,
+    enableSystem,
+    enableColorScheme,
+    defaultTheme,
+    nonce,
+    scriptProps,
+    themeModeStorageKey,
+  }: Omit<ThemeProviderProps, 'children'> & { defaultTheme: string }) => {
+    const scriptArgs = JSON.stringify([
+      defaultTheme,
+      forcedTheme,
+      themeModeAttribute,
+      themeModeStorageKey,
+      enableSystem,
+      enableColorScheme,
+    ]).slice(1, -1)
+
+    return (
+      <Script nonce={nonce} {...scriptProps}>
+        {`
+      (const el = document.documentElement
+      const systemThemes = ['light', 'dark']
+
+      function updateDOM(theme: string) {
+        const attributes = Array.isArray(attribute) ? attribute : [attribute]
+
+        attributes.forEach(attr => {
+          const isClass = attr === 'class'
+          const classes = isClass && value ? themes.map(t => value[t] || t) : themes
+          if (isClass) {
+            el.classList.remove(...classes)
+            el.classList.add(value && value[theme] ? value[theme] : theme)
+          } else {
+            el.setAttribute(attr, theme)
+          }
+        })
+
+        setColorScheme(theme)
+      }
+
+      function setColorScheme(theme: string) {
+        if (enableColorScheme && systemThemes.includes(theme)) {
+          el.style.colorScheme = theme
+        }
+      }
+
+      function getSystemTheme() {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      }
+
+      if (forcedTheme) {
+        updateDOM(forcedTheme)
+      } else {
+        try {
+          const themeName = localStorage.getItem(storageKey) || defaultTheme
+          const isSystem = enableSystem && themeName === 'system'
+          const theme = isSystem ? getSystemTheme() : themeName
+          updateDOM(theme)
+        } catch (e) {
+        // Swallow error
+        }
+      })(${scriptArgs})
+      `}
+      </Script>
+    )
+  },
+)
 
 export const ThemeProvider = (props: ThemeProviderProps) => {
   const context = React.useContext(ThemeContext)
 
   // Ignore nested context providers, just passthrough children
   if (context) return <>{props.children}</>
+
   return <Theme {...props} />
 }
 

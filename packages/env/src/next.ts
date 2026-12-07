@@ -5,16 +5,16 @@ import { skipValidation } from './helpers/skipValidation'
 
 export const env = createEnv({
   client: {
-    NEXT_PUBLIC_APP_URL: z.url(),
+    NEXT_PUBLIC_URL: z.url(),
   },
   clientPrefix: 'NEXT_PUBLIC_',
   emptyStringAsUndefined: true,
   runtimeEnvStrict: {
-    APP_URL: process.env.APP_URL,
-    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
+    NEXT_PUBLIC_URL: process.env.NEXT_PUBLIC_URL,
+    PUBLIC_URL: process.env.PUBLIC_URL,
   },
   server: {
-    APP_URL: z.url(),
+    PUBLIC_URL: z.url(),
   },
   shared: {},
   skipValidation,

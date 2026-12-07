@@ -1,4 +1,5 @@
 /* oxlint-disable no-redeclare - Disabling rule to allow redeclaration of inferred types */
+declare const __brand: unique symbol
 
 /**
  * Converts a string into camel case.
@@ -128,3 +129,5 @@ export type Tuple<
 > = Accumulator['length'] extends Length
   ? Accumulator
   : Tuple<T, Length, readonly [T, ...Accumulator]>
+
+export type Brand<T, TBrand extends string> = T & { readonly [__brand]: TBrand }

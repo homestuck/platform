@@ -6,61 +6,51 @@ export type Theme = string
 
 export type ThemeMode = (typeof CONSTANTS.THEME_MODES)[keyof typeof CONSTANTS.THEME_MODES]
 
-// export type ThemeContext = {
-//   forcedTheme?: string
-//   theme?: Theme
-//   setTheme: (theme?: Theme) => void
-//   themeMode?: ThemeMode
-//   setThemeMode: (themeMode: ThemeMode) => void
-// }
-
-type ValueObject = Record<string, string>
-
 type DataAttribute = `data-${string}`
 
 type ScriptProps = Record<DataAttribute, unknown> &
   React.DetailedHTMLProps<React.ScriptHTMLAttributes<HTMLScriptElement>, HTMLScriptElement>
 
-export type UseThemeProps = {
+export type ThemeContextValue = {
   /**
-   * List of all available theme modes
+   * Active theme
    */
-  themeModes: ThemeMode[]
+  theme?: Theme
   /**
    * Forced theme for the current page
    */
-  forcedTheme?: string
+  forcedTheme?: Theme
   /**
    * Update the theme mode
    */
-  setThemeMode: React.Dispatch<React.SetStateAction<ThemeMode>>
+  setTheme: React.Dispatch<React.SetStateAction<Theme>>
   /**
    * Active theme mode
    */
   themeMode?: ThemeMode
   /**
-   * If `enableSystem` is true and the active theme mode is "system", this returns whether the
-   * system preference resolved to "dark" or "light". Otherwise, identical to `themeMode`
-   */
-  resolvedThemeMode?: ThemeMode
-  /**
    * If enableSystem is true, returns the System theme preference ("dark" or "light"), regardless
    * what the active theme is
    */
-  systemTheme?: Exclude<ThemeMode, 'system'>
+  systemThemeMode?: Exclude<ThemeMode, 'system'>
+  /**
+   * If `enableSystem` is true and the active theme mode is "system", this returns whether the
+   * system preference resolved to "dark" or "light". Otherwise, identical to `themeMode`
+   */
+  resolvedThemeMode?: Exclude<ThemeMode, 'system'>
+  /**
+   * Update the theme mode
+   */
+  setThemeMode: React.Dispatch<React.SetStateAction<ThemeMode>>
 }
 
 export type Attribute = DataAttribute | 'class'
 
 export type ThemeProviderProps = {
   /**
-   * List of all available theme modes
-   */
-  themeModes?: ThemeMode[]
-  /**
    * Forced theme for the current page
    */
-  forcedTheme?: string
+  forcedTheme?: Theme
   /**
    * Whether to switch between dark and light themes based on prefers-color-scheme
    */
@@ -77,22 +67,26 @@ export type ThemeProviderProps = {
   /**
    * Key used to store theme setting in localStorage
    */
-  storageKey?: string
+  themeStorageKey?: string
+  /**
+   * Key used to store theme mode setting in localStorage
+   */
+  themeModeStorageKey?: string
   /**
    * Default theme mode (for v0.0.12 and lower the default was light). If `enableSystem` is false,
    * the default theme mode is light
    */
   defaultThemeMode?: ThemeMode
   /**
-   * HTML attribute modified based on the active theme. Accepts `class`, `data-*` (meaning any data
+   * HTML attribute modified based on the active theme. Accepts `data-*` (meaning any data
    * attribute, `data-mode`, `data-color`, etc.), or an array which could include both
    */
-  attribute?: Attribute | Attribute[]
+  themeAttribute?: DataAttribute
   /**
-   * Mapping of theme name to HTML attribute value. Object where key is the theme name and value is
-   * the attribute value
+   * HTML attribute modified based on the active theme mode. Accepts `class`, `data-*` (meaning any
+   * data attribute, `data-mode`, `data-color`, etc.), or an array which could include both
    */
-  value?: ValueObject
+  themeModeAttribute?: Attribute | Attribute[]
   /**
    * Nonce string to pass to the inline script and style elements for CSP headers
    */

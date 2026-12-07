@@ -10,5 +10,5 @@ export const getClientURL = () => {
     return `${protocol}//${domain}${port ? `:${port}` : ''}`
   }
 
-  return clientEnv.NEXT_PUBLIC_APP_URL || ''
+  return clientEnv.NEXT_PUBLIC_URL ?? ''
 }

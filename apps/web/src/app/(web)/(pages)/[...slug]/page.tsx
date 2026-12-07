@@ -27,13 +27,13 @@ import { Page as CMSPage } from '@homestuck/cms/components/page'
 //   return [['home'], ...params]
 // }
 
-type Props = {
+type PageProps = {
   params: Promise<{
     slug?: string[]
   }>
 }
 
-export default async function Page({ params: paramsPromise }: Props) {
+export default async function Page({ params: paramsPromise }: PageProps) {
   const params = await paramsPromise
   const { slug: slugArray = ['home'] } = params
   const encodedSlug = slugArray.join('/')
@@ -45,3 +45,5 @@ export default async function Page({ params: paramsPromise }: Props) {
     </Suspense>
   )
 }
+
+export const instant = false
