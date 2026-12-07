@@ -4,7 +4,8 @@
   "type": "module",
   "imports": {
     "#payload.types": "./src/payload.types.ts",
-    "#payload.config": "./src/payload.config.ts"
+    "#payload.config": "./src/payload.config.ts",
+    "#tests/*": "./tests/*.ts"
   },
   "scripts": {
     "build": "payload build",
@@ -17,7 +18,7 @@
     "start": "next start",
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "playwright test --config=playwright.config.ts",
-    "test:int": "vp test run --config ./vitest.config.mts",
+    "test:int": "vp test",
     "typegen": "next typegen"
   },
   "dependencies": {
@@ -47,6 +48,11 @@
   "devDependencies": {
     "@homestuck/tsconfig": "workspace:^",
     "@payloadcms/typescript-plugin": "catalog:payload",
-    "babel-plugin-react-compiler": "catalog:react"
+    "@playwright/test": "catalog:",
+    "@testing-library/react": "catalog:react",
+    "@vitejs/plugin-react": "catalog:vite",
+    "babel-plugin-react-compiler": "catalog:react",
+    "jsdom": "catalog:",
+    "playwright": "catalog:"
   }
 }

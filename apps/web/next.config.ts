@@ -3,7 +3,7 @@ import type { NextConfig } from 'next'
 
 import { withPayload } from '@payloadcms/next/withPayload'
 
-import { env } from '@homestuck/env/next'
+import { env as nextEnv } from '@homestuck/env/next'
 
 import { redirects } from './redirects'
 
@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     qualities: [100],
-    remotePatterns: [env.NEXT_PUBLIC_APP_URL].map((item) => {
+    remotePatterns: [nextEnv.NEXT_PUBLIC_APP_URL].map((item) => {
       const url = new URL(item)
       const { hostname, protocol: protocolFromUrl } = url
       const protocol =

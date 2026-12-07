@@ -2,8 +2,13 @@
   "name": "@homestuck/oxlint-config",
   "private": true,
   "type": "module",
+  "imports": {
+    "#overrides/*": "./overrides/*.ts",
+    "#rules/*": "./rules/*.ts"
+  },
   "exports": {
-    ".": "./oxlint.config.ts"
+    ".": "./oxlint.config.ts",
+    "./*": "./*.ts"
   },
   "scripts": {
     "clean": "rm -rf .turbo node_modules",

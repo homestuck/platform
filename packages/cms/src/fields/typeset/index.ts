@@ -12,7 +12,7 @@ type Args = {
 }
 
 export const typesetField: TypesetField = ({
-  defaultValues,
+  defaultValues = {},
   overrides = {},
   required = false,
 } = {}) => {

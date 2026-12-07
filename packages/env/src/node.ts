@@ -5,9 +5,7 @@ import { skipValidation } from './helpers/skipValidation'
 
 export const env = createEnv({
   emptyStringAsUndefined: true,
-  runtimeEnv: {
-    NODE_ENV: process.env.NODE_ENV,
-  },
+  runtimeEnv: process.env,
   server: {
     NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   },

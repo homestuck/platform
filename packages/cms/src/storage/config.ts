@@ -7,7 +7,6 @@ import { env as s3Env } from '@homestuck/env/s3'
 export const storageConfigs = [
   s3Storage({
     acl: 'private',
-
     bucket: s3Env.S3_BUCKET,
     collections: {
       assets: {

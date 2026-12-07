@@ -138,6 +138,64 @@ const themeModeFields = ({
         label: t('fields:theme:dataGroup:label'),
         type: 'group',
       },
+      {
+        admin: {
+          description: t('fields:theme:sidebarGroup:description'),
+          hideGutter: true,
+        },
+        fields: [
+          {
+            fields: CONSTANTS.THEME_SIDEBAR_TOKENS.map((themeSlug) =>
+              colorField({
+                overrides: {
+                  admin: {
+                    // description: t(`fields:theme:${themeSlug}:description`),
+                    width: '50%',
+                  },
+                  defaultValue: defaultValues?.[themeSlug],
+                  label: t(`fields:theme:${themeSlug}:label`),
+                  name: themeSlug,
+                  required:
+                    typeof required === 'boolean' ? required : (required[themeSlug] ?? false),
+                  type: 'text',
+                },
+              }),
+            ),
+            type: 'row',
+          },
+        ],
+        label: t('fields:theme:sidebarGroup:label'),
+        type: 'group',
+      },
+      {
+        admin: {
+          description: t('fields:theme:sidebarOutlineGroup:description'),
+          hideGutter: true,
+        },
+        fields: [
+          {
+            fields: CONSTANTS.THEME_SIDEBAR_OUTLINE_TOKENS.map((themeSlug) =>
+              colorField({
+                overrides: {
+                  admin: {
+                    // description: t(`fields:theme:${themeSlug}:description`),
+                    width: '50%',
+                  },
+                  defaultValue: defaultValues?.[themeSlug],
+                  label: t(`fields:theme:${themeSlug}:label`),
+                  name: themeSlug,
+                  required:
+                    typeof required === 'boolean' ? required : (required[themeSlug] ?? false),
+                  type: 'text',
+                },
+              }),
+            ),
+            type: 'row',
+          },
+        ],
+        label: t('fields:theme:sidebarOutlineGroup:label'),
+        type: 'group',
+      },
     ],
     type: 'group',
   }) as UnnamedGroupField

@@ -223,14 +223,14 @@ export interface Config {
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | 'en-US' | 'en-US'[];
   globals: {
-    'website-information': WebsiteInformation;
+    'website-metadata': WebsiteMetadata;
     'website-appearance': WebsiteAppearance;
     'website-header': WebsiteHeader;
     'website-footer': WebsiteFooter;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
-    'website-information': WebsiteInformationSelect<false> | WebsiteInformationSelect<true>;
+    'website-metadata': WebsiteMetadataSelect<false> | WebsiteMetadataSelect<true>;
     'website-appearance': WebsiteAppearanceSelect<false> | WebsiteAppearanceSelect<true>;
     'website-header': WebsiteHeaderSelect<false> | WebsiteHeaderSelect<true>;
     'website-footer': WebsiteFooterSelect<false> | WebsiteFooterSelect<true>;
@@ -1049,6 +1049,14 @@ export interface Theme {
     chart3?: string | null;
     chart4?: string | null;
     chart5?: string | null;
+    sidebar?: string | null;
+    sidebarForeground?: string | null;
+    sidebarPrimary?: string | null;
+    sidebarPrimaryForeground?: string | null;
+    sidebarAccent?: string | null;
+    sidebarAccentForeground?: string | null;
+    sidebarBorder?: string | null;
+    sidebarRing?: string | null;
   };
   darkMode?: {
     background?: string | null;
@@ -1075,6 +1083,14 @@ export interface Theme {
     chart3?: string | null;
     chart4?: string | null;
     chart5?: string | null;
+    sidebar?: string | null;
+    sidebarForeground?: string | null;
+    sidebarPrimary?: string | null;
+    sidebarPrimaryForeground?: string | null;
+    sidebarAccent?: string | null;
+    sidebarAccentForeground?: string | null;
+    sidebarBorder?: string | null;
+    sidebarRing?: string | null;
   };
   createdBy?: {
     relationTo: 'users';
@@ -1846,6 +1862,14 @@ export interface ThemesSelect<T extends boolean = true> {
         chart3?: T;
         chart4?: T;
         chart5?: T;
+        sidebar?: T;
+        sidebarForeground?: T;
+        sidebarPrimary?: T;
+        sidebarPrimaryForeground?: T;
+        sidebarAccent?: T;
+        sidebarAccentForeground?: T;
+        sidebarBorder?: T;
+        sidebarRing?: T;
       };
   darkMode?:
     | T
@@ -1874,6 +1898,14 @@ export interface ThemesSelect<T extends boolean = true> {
         chart3?: T;
         chart4?: T;
         chart5?: T;
+        sidebar?: T;
+        sidebarForeground?: T;
+        sidebarPrimary?: T;
+        sidebarPrimaryForeground?: T;
+        sidebarAccent?: T;
+        sidebarAccentForeground?: T;
+        sidebarBorder?: T;
+        sidebarRing?: T;
       };
   createdBy?: T;
   updatedBy?: T;
@@ -2196,18 +2228,14 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "website-information".
+ * via the `definition` "website-metadata".
  */
-export interface WebsiteInformation {
+export interface WebsiteMetadata {
   id: string;
   favicon?: (string | null) | Icon;
-  title: string;
+  title?: string | null;
   description?: string | null;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    image?: (string | null) | Asset;
-  };
+  image?: (string | null) | Asset;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2243,6 +2271,14 @@ export interface WebsiteAppearance {
       chart3: string;
       chart4: string;
       chart5: string;
+      sidebar: string;
+      sidebarForeground: string;
+      sidebarPrimary: string;
+      sidebarPrimaryForeground: string;
+      sidebarAccent: string;
+      sidebarAccentForeground: string;
+      sidebarBorder: string;
+      sidebarRing: string;
     };
     darkMode: {
       background: string;
@@ -2269,6 +2305,14 @@ export interface WebsiteAppearance {
       chart3: string;
       chart4: string;
       chart5: string;
+      sidebar: string;
+      sidebarForeground: string;
+      sidebarPrimary: string;
+      sidebarPrimaryForeground: string;
+      sidebarAccent: string;
+      sidebarAccentForeground: string;
+      sidebarBorder: string;
+      sidebarRing: string;
     };
   };
   typeset: {
@@ -2324,19 +2368,13 @@ export interface PayloadJobsStat {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "website-information_select".
+ * via the `definition` "website-metadata_select".
  */
-export interface WebsiteInformationSelect<T extends boolean = true> {
+export interface WebsiteMetadataSelect<T extends boolean = true> {
   favicon?: T;
   title?: T;
   description?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
+  image?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2376,6 +2414,14 @@ export interface WebsiteAppearanceSelect<T extends boolean = true> {
               chart3?: T;
               chart4?: T;
               chart5?: T;
+              sidebar?: T;
+              sidebarForeground?: T;
+              sidebarPrimary?: T;
+              sidebarPrimaryForeground?: T;
+              sidebarAccent?: T;
+              sidebarAccentForeground?: T;
+              sidebarBorder?: T;
+              sidebarRing?: T;
             };
         darkMode?:
           | T
@@ -2404,6 +2450,14 @@ export interface WebsiteAppearanceSelect<T extends boolean = true> {
               chart3?: T;
               chart4?: T;
               chart5?: T;
+              sidebar?: T;
+              sidebarForeground?: T;
+              sidebarPrimary?: T;
+              sidebarPrimaryForeground?: T;
+              sidebarAccent?: T;
+              sidebarAccentForeground?: T;
+              sidebarBorder?: T;
+              sidebarRing?: T;
             };
       };
   typeset?:

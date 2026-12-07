@@ -14,21 +14,21 @@ import configPromise from '#payload.config'
 
 import './globals.css'
 
-const getWebsiteInformation = async () => {
+const getWebsiteMetadata = async () => {
   'use cache'
   const payload = await getPayload({ config: configPromise })
-  const websiteInformation = await payload.findGlobal({
-    slug: 'website-information',
+  const websiteMetadata = await payload.findGlobal({
+    slug: 'website-metadata',
   })
-  return websiteInformation
+  return websiteMetadata
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { meta } = await getWebsiteInformation()
+  const { title, description } = await getWebsiteMetadata()
 
   return {
-    description: meta?.description ?? 'Example website placeholder description.',
-    title: meta?.title ?? 'Website',
+    description: description ?? 'Example website placeholder description.',
+    title: title ?? 'Website',
   }
 }
 

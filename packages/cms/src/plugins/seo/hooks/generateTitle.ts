@@ -1,4 +1,4 @@
-import type { Post, WebsiteSettings, Story } from '#payload.types'
+import type { Post, WebsiteMetadata, Story } from '#payload.types'
 import type { GenerateTitle } from '@payloadcms/plugin-seo/types'
 
 type DataWithSEO = Story | Post
@@ -6,17 +6,17 @@ type DataWithSEO = Story | Post
 export const generateTitle: GenerateTitle<DataWithSEO> = async ({ doc, req }) => {
   const docTitle = doc?.title ?? null
 
-  const siteSettingsData: WebsiteSettings = await req.payload.findGlobal({
+  const websiteMetadata: WebsiteMetadata = await req.payload.findGlobal({
     depth: 0,
     overrideAccess: true,
     req,
     select: {
-      meta: true,
+      title: true,
     },
-    slug: 'website-settings',
+    slug: 'website-metadata',
   })
 
-  const siteTitle = siteSettingsData?.meta?.title ?? null
+  const siteTitle = websiteMetadata?.title ?? null
 
   return [docTitle, siteTitle].filter(Boolean).join(' | ')
 }

@@ -1,6 +1,14 @@
 import { defineMain } from '@storybook/nextjs-vite/node'
 import remarkGfm from 'remark-gfm'
 
+/**
+ * This function is used to resolve the absolute path of a package. It is needed in projects that
+ * are set up within a monorepo.
+ */
+// function getAbsolutePath(value: string) {
+//   return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)))
+// }
+
 export default defineMain({
   addons: [
     '@chromatic-com/storybook',
@@ -70,7 +78,6 @@ export default defineMain({
   `
   },
   staticDirs: [{ from: '../node_modules/@homestuck/assets/public', to: '/assets' }],
-  // stories: ['../src/stories/**'],
   stories: [
     '../src/stories/*.@(mdx|stories.@(mdx|js|jsx|mjs|ts|tsx))',
     {
@@ -83,7 +90,6 @@ export default defineMain({
     },
     {
       directory: '../src/stories/assets',
-      // files: '@(*.docs.mdx|**/*.stories.@(mdx|js|jsx|mjs|ts|tsx))',
       titlePrefix: '@homestuck∕assets',
     },
     {
@@ -94,15 +100,16 @@ export default defineMain({
   typescript: {
     reactDocgen: 'react-docgen-typescript',
   },
-  // async viteFinal(config) {
-  //   // Merge custom configuration into the default config
-  //   const { mergeConfig } = await import('vite')
+  viteFinal(config) {
+    return config
+    // Merge custom configuration into the default config
+    // const { mergeConfig } = await import('vite')
 
-  //   return mergeConfig(config, {
-  //     // Add dependencies to pre-optimization
-  //     // optimizeDeps: {
-  //     //   include: ['storybook-dark-mode'],
-  //     // },
-  //   })
-  // },
+    /* return mergeConfig(config, {
+      // Add dependencies to pre-optimization
+      // optimizeDeps: {
+      //   include: ['storybook-dark-mode'],
+      // },
+    }) */
+  },
 })

@@ -29,11 +29,14 @@ export const payloadConfig = (overrides: Partial<Config> = {}) =>
         admin: {
           user: 'users',
         },
+        auth: {
+          passwordHashIterations: 600_000,
+        },
         blocks,
         collections,
         cors: [getServerURL()].filter(Boolean),
         db: mongooseAdapter({
-          url: payloadEnv.PAYLOAD_PRIVATE_DATABASE_URI,
+          url: payloadEnv.PAYLOAD_PRIVATE_DATABASE_URL,
         }),
         defaultDepth: 1,
         editor,

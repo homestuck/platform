@@ -238,27 +238,50 @@
         "description": "Tokens that follow a background / foreground pairing convention, which communicate component hierarchy, state, and intent.",
         "label": "Semantic Tokens"
       },
+      "sidebarGroup": {
+        "description": "Dedicated tokens that allow navigation sidebars to use a distinct surface palette from the main page canvas.",
+        "label": "Sidebar Tokens"
+      },
+      "sidebarOutlineGroup": {
+        "description": "Single-value tokens used to define layout boundaries and interactive states within navigation sidebars.",
+        "label": "Sidebar Outline Tokens"
+      },
       "surfaceGroup": {
         "description": "Tokens that follow a background / foreground pairing convention, where the base token defines the container fill and the -foreground variant defines the text and icon color inside it.",
         "label": "Surface Tokens"
       },
       "sidebar": {
-        "description": "",
+        "description": "The main canvas color for the sidebar's background.",
         "label": "Sidebar Color"
       },
       "sidebarAccent": {
-        "description": "",
-        "label": "Sidebar Accent"
+        "description": "A sidebar highlight color for active, focused, or hover states.",
+        "label": "Sidebar Accent Color"
       },
       "sidebarAccentForeground": {
-        "description": "",
+        "description": "The text and icon color used on top of accent colored sidebar elements.",
         "label": "Sidebar Accent Foreground"
       },
-      "sidebarBorder": { "description": "", "label": "Sidebar Border" },
-      "sidebarForeground": { "description": "", "label": "Sidebar Foreground" },
-      "sidebarPrimary": { "description": "", "label": "Sidebar Primary" },
-      "sidebarPrimaryForeground": { "description": "", "label": "Sidebar Primary Foreground" },
-      "sidebarRing": { "description": "", "label": "Sidebar Ring" }
+      "sidebarBorder": {
+        "description": "The default color for sidebar borders.",
+        "label": "Sidebar Border Color"
+      },
+      "sidebarForeground": {
+        "description": "The default text and icon color used on top of the sidebar background.",
+        "label": "Sidebar Foreground"
+      },
+      "sidebarPrimary": {
+        "description": "The sidebar brand/accent color, typically used for primary buttons and key interactive elements.",
+        "label": "Sidebar Primary Color"
+      },
+      "sidebarPrimaryForeground": {
+        "description": "The text and icon color on top of primary colored sidebar elements to ensure readability and contrast.",
+        "label": "Sidebar Primary Foreground"
+      },
+      "sidebarRing": {
+        "description": "The color used for the focus indicator (outline ring) when a sidebar element is focused.",
+        "label": "Sidebar Ring Color"
+      }
     },
     "title": {
       "label": "Title"
@@ -282,8 +305,8 @@
       "description": "The top-most visible section of a webpage that remains consistent across your site to establish brand identity and guide user navigation.",
       "label": "Website Header"
     },
-    "website-information": {
-      "label": "Website Information"
+    "website-metadata": {
+      "label": "Website Metadata"
     },
     "website-settings": {
       "label": "Website Settings"

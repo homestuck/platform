@@ -1,7 +1,5 @@
 import type { CollectionConfig } from 'payload'
 
-import { env as nodeEnv } from '@homestuck/env/node'
-
 import { t } from '#i18n'
 
 export const Users: CollectionConfig = {
@@ -19,7 +17,10 @@ export const Users: CollectionConfig = {
     useAsTitle: 'displayName',
   },
   auth: {
-    tokenExpiration: nodeEnv.NODE_ENV === 'development' ? 60 * 60 * 24 : 60 * 60 * 2,
+    lockTime: 1000 * 60 * 10, // 10 minutes
+    maxLoginAttempts: 5,
+    tokenExpiration: 60 * 60 * 2, // 2 hours
+    verify: false,
   },
   fields: [
     {
