@@ -1,3 +1,6 @@
+// import { dirname } from 'node:path'
+// import { fileURLToPath } from 'node:url'
+
 import { defineMain } from '@storybook/nextjs-vite/node'
 import remarkGfm from 'remark-gfm'
 
@@ -5,7 +8,7 @@ import remarkGfm from 'remark-gfm'
  * This function is used to resolve the absolute path of a package. It is needed in projects that
  * are set up within a monorepo.
  */
-// function getAbsolutePath(value: string) {
+// function getAbsolutePath(value: string): string {
 //   return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)))
 // }
 
@@ -97,9 +100,23 @@ export default defineMain({
       titlePrefix: '@homestuck∕ui',
     },
   ],
-  typescript: {
-    reactDocgen: 'react-docgen-typescript',
-  },
+  storySorts: [
+    {
+      method: 'alphabetical',
+      order: [
+        'Introduction',
+        '@homestuck∕tokens',
+        '@homestuck∕styles',
+        ['About', 'Colors', ['Gallery'], 'Gradients', ['Gallery'], '*'],
+        '@homestuck∕assets',
+        ['About', 'SVG', ['Gallery', '*'], '*'],
+        '@homestuck∕ui',
+        'About',
+        'Gallery',
+        '*',
+      ],
+    },
+  ],
   viteFinal(config) {
     return config
     // Merge custom configuration into the default config

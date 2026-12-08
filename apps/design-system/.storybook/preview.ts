@@ -72,23 +72,6 @@ export default definePreview({
       },
     },
     layout: 'fullscreen',
-    options: {
-      storySort: {
-        method: 'alphabetical',
-        order: [
-          'Introduction',
-          '@homestuck∕tokens',
-          '@homestuck∕styles',
-          ['About', 'Colors', ['Gallery'], 'Gradients', ['Gallery'], '*'],
-          '@homestuck∕assets',
-          ['About', 'SVG', ['Gallery', '*'], '*'],
-          '@homestuck∕ui',
-          'About',
-          'Gallery',
-          '*',
-        ],
-      },
-    },
     viewport: {
       options: {
         ...INITIAL_VIEWPORTS,

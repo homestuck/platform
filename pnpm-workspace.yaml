@@ -63,21 +63,21 @@ catalogs:
     '@types/react-dom': ^19.3.0
     'babel-plugin-react-compiler': ^1.0.0
     'cmdk': ^1.1.1
-    'lucide-react': ^1.88.0
+    'lucide-react': ^1.89.0
     'react': ^19.3.1
     'react-day-picker': ^10.0.2
     'react-dom': ^19.3.1
     'react-hook-form': ^7.93.0
     'sonner': ^2.0.8
   storybook:
-    '@storybook-community/storybook-dark-mode': ^7.1.4
-    '@storybook/addon-a11y': ^10.6.10
-    '@storybook/addon-docs': ^10.6.10
-    '@storybook/addon-links': ^10.6.10
-    '@storybook/addon-themes': ^10.6.10
-    '@storybook/addon-vitest': ^10.6.10
-    '@storybook/nextjs-vite': ^10.6.10
-    'storybook': ^10.6.10
+    '@storybook-community/storybook-dark-mode': ^8.0.0
+    '@storybook/addon-a11y': ^11.0.3
+    '@storybook/addon-docs': ^11.0.3
+    '@storybook/addon-links': ^11.0.3
+    '@storybook/addon-themes': ^11.0.3
+    '@storybook/addon-vitest': ^11.0.3
+    '@storybook/nextjs-vite': ^11.0.3
+    'storybook': ^11.0.3
   tailwindcss:
     '@tailwindcss/turbopack': ^4.3.5
     '@tailwindcss/vite': ^4.3.5
@@ -119,8 +119,8 @@ minimumReleaseAgeExclude:
   - turbo
   - vitest
   - vite
+  - vite-plugin-*
   - vite-plus
-  - vite-plugin-storybook-nextjs@11.0.3
 nodeVersion: 26.14.0
 overrides:
   'storybook@*>vite-plus:peer': catalog:vite
