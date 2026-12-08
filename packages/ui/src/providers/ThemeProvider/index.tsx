@@ -5,67 +5,153 @@ import type { Theme as ThemeType, ThemeProviderProps, ThemeContextValue, ThemeMo
 import Script from 'next/script'
 import * as React from 'react'
 
+import { isFunction } from '@homestuck/utils/isFunction'
+
 import { useLocalStorage } from '#hooks/useLocalStorage'
 
 import { DARK_MEDIA_QUERY, THEME_MODES } from './constants'
-import { disableAnimation, getSystemTheme, isThemeMode, updateElementAttribute } from './helpers'
+import {
+  attributeToUpdate,
+  disableAnimation,
+  getSystemThemeMode,
+  updateElementClassList,
+  updateElementDataAttribute,
+} from './helpers'
+import { script } from './script'
 
 const ThemeContext = React.createContext<ThemeContextValue | null>(null)
 
-export function useTheme(): ThemeContextValue {
+export function useTheme() {
   const context = React.useContext(ThemeContext)
   if (!context) throw new Error('useTheme must be used within a ThemeProvider')
   return context
 }
 
+export const ThemeScript = React.memo(
+  ({
+    availableThemes,
+    defaultThemeMode,
+    enableColorScheme,
+    enableSystem,
+    forcedTheme,
+    forcedThemeMode,
+    nonce,
+    scriptProps,
+    themeAttribute,
+    themeModeAttribute,
+    themeStorageKey,
+    themeModeStorageKey,
+  }: Omit<ThemeProviderProps, 'children'> & { defaultThemeMode: string }) => {
+    const scriptArgs = JSON.stringify([
+      availableThemes,
+      defaultThemeMode,
+      enableColorScheme,
+      enableSystem,
+      forcedTheme,
+      forcedThemeMode,
+      themeAttribute,
+      themeModeAttribute,
+      themeStorageKey,
+      themeModeStorageKey,
+    ]).slice(1, -1)
+
+    return (
+      <Script
+        nonce={globalThis.window === undefined ? nonce : ''}
+        {...scriptProps}
+        suppressHydrationWarning>
+        {`(${script.toString()})(${scriptArgs})`}
+      </Script>
+    )
+  },
+)
+
 const Theme = ({
-  // themeAttribute = 'data-theme',
+  themeAttribute = 'data-theme',
   themeModeAttribute = 'data-theme-mode',
   children,
   disableTransitionOnChange = false,
   enableSystem = true,
   defaultThemeMode = enableSystem ? 'system' : 'light',
+  availableThemes,
   enableColorScheme = true,
   forcedTheme,
+  forcedThemeMode,
   nonce,
   themeStorageKey = 'theme',
   themeModeStorageKey = 'theme-mode',
-  // oxlint-disable-next-line no-unused-vars
   scriptProps,
 }: ThemeProviderProps) => {
+  const [theme, setThemeState] = useLocalStorage<ThemeType>(themeStorageKey, 'default', {
+    initializeWithValue: false,
+  })
   const [themeMode, setThemeModeState] = useLocalStorage<ThemeMode>(
     themeModeStorageKey,
     defaultThemeMode,
+    {
+      initializeWithValue: false,
+    },
   )
   const [resolvedThemeMode, setResolvedThemeMode] = React.useState(() =>
-    themeMode === 'system' ? getSystemTheme() : themeMode,
+    themeMode === 'system' ? getSystemThemeMode() : themeMode,
   )
 
-  const [theme, setThemeState] = useLocalStorage<ThemeType>(themeStorageKey, 'default')
+  const setTheme = React.useCallback((value: ThemeType | ((prevValue: ThemeType) => ThemeType)) => {
+    if (isFunction<(prevValue: ThemeType) => ThemeType>(value)) {
+      setThemeState((prevValue) => value(prevValue))
+    } else {
+      setThemeState(value)
+    }
+  }, [])
+
+  const setThemeMode = React.useCallback(
+    (value: ThemeMode | ((prevValue: ThemeMode) => ThemeMode)) => {
+      if (isFunction<(prevValue: ThemeMode) => ThemeMode>(value)) {
+        setThemeModeState((prevValue) => value(prevValue))
+      } else {
+        setThemeModeState(value)
+      }
+    },
+    [],
+  )
+
+  const applyTheme = React.useCallback(
+    (theme?: ThemeType) => {
+      if (!theme) return
+
+      const enable = disableTransitionOnChange ? disableAnimation(nonce) : null
+
+      const { documentElement } = document
+
+      const { className, dataAttr } = attributeToUpdate(themeAttribute)
+
+      if (className) updateElementClassList(documentElement, theme, availableThemes)
+
+      updateElementDataAttribute(documentElement, dataAttr)
+
+      enable?.()
+    },
+    [nonce],
+  )
 
   const applyThemeMode = React.useCallback(
     (themeMode?: ThemeMode) => {
       let resolved = themeMode
       if (!resolved) return
 
-      // If theme is system, resolve it before setting theme
+      // If theme mode is 'system', resolve it before setting themeMode
       if (themeMode === 'system' && enableSystem) {
-        resolved = getSystemTheme()
+        resolved = getSystemThemeMode()
       }
 
       const enable = disableTransitionOnChange ? disableAnimation(nonce) : null
       const { documentElement } = document
 
-      if (
-        Array.isArray(themeModeAttribute)
-          ? themeModeAttribute.includes('class')
-          : themeModeAttribute === 'class'
-      ) {
-        documentElement.classList.remove(...Object.values(THEME_MODES))
-        documentElement.classList.add(resolved)
-      }
+      const { className, dataAttr } = attributeToUpdate(themeModeAttribute)
 
-      updateElementAttribute(documentElement, themeModeAttribute, resolved)
+      if (className) updateElementClassList(documentElement, resolved, Object.values(THEME_MODES))
+
+      updateElementDataAttribute(documentElement, dataAttr)
 
       if (enableColorScheme) {
         const fallback = Object.values<string>(THEME_MODES).includes(defaultThemeMode)
@@ -83,39 +169,24 @@ const Theme = ({
     [nonce],
   )
 
-  const setThemeMode = React.useCallback(
-    (value: ThemeMode | ((prevState: ThemeMode) => ThemeMode)) => {
-      if (typeof value === 'function') {
-        setThemeModeState((prevThemeMode) => value(prevThemeMode))
-      } else {
-        setThemeModeState(value)
-      }
-    },
-    [],
-  )
-
-  const setTheme = React.useCallback((value: ThemeType | ((prevState: ThemeType) => ThemeType)) => {
-    if (typeof value === 'function') {
-      setThemeState((prevTheme) => value(prevTheme))
-    } else {
-      setThemeState(value)
-    }
-  }, [])
-
   const handleMediaQuery = React.useCallback(
-    (e: MediaQueryListEvent | MediaQueryList) => {
-      const resolved = getSystemTheme(e)
+    (event: MediaQueryListEvent | MediaQueryList) => {
+      const resolved = getSystemThemeMode(event)
       setResolvedThemeMode(resolved)
 
-      if (themeMode === 'system' && enableSystem && !forcedTheme) {
+      if (themeMode === 'system' && enableSystem && !forcedThemeMode) {
         applyThemeMode('system')
       }
     },
-    [themeMode, forcedTheme],
+    [themeMode, forcedThemeMode],
   )
 
   // Always listen to System preference
   React.useEffect(() => {
+    if (globalThis.window === undefined) {
+      return () => {}
+    }
+
     const media = globalThis.window.matchMedia(DARK_MEDIA_QUERY)
 
     // Intentionally use deprecated listener methods to support iOS & old browsers
@@ -127,137 +198,64 @@ const Theme = ({
     }
   }, [handleMediaQuery])
 
-  // localStorage event handling
-  React.useEffect(() => {
-    const handleStorage = (e: StorageEvent) => {
-      if (e.key !== themeStorageKey || e.key !== themeModeStorageKey) {
-        return
-      }
-
-      // If default theme set, use it if localstorage === null (happens on local storage manual deletion)
-      if (e.newValue && isThemeMode(e.newValue)) {
-        setThemeModeState(e.newValue) // Direct state update to avoid loops
-      } else {
-        setThemeMode(defaultThemeMode)
-      }
-    }
-
-    globalThis.window.addEventListener('storage', handleStorage)
-    return () => {
-      globalThis.window.removeEventListener('storage', handleStorage)
-    }
-  }, [setThemeMode])
-
   // Whenever theme or forcedTheme changes, apply it
-  // React.useEffect(() => {
-  //   applyTheme(forcedTheme ?? theme)
-  // }, [forcedTheme, theme])
+  React.useEffect(() => {
+    applyTheme(forcedTheme ?? theme)
+  }, [forcedTheme, theme])
+
+  // Whenever themeMode or forcedThemeMode changes, apply it
+  React.useEffect(() => {
+    applyThemeMode(forcedThemeMode ?? themeMode)
+  }, [forcedThemeMode, themeMode])
 
   const providerValue = React.useMemo<ThemeContextValue>(
     () => ({
+      availableThemes,
       forcedTheme,
+      forcedThemeMode,
       resolvedThemeMode: themeMode === 'system' ? resolvedThemeMode : themeMode,
       setTheme,
       setThemeMode,
-      systemTheme: enableSystem ? resolvedThemeMode : undefined,
+      systemThemeMode: enableSystem ? resolvedThemeMode : undefined,
       theme,
       themeMode,
     }),
-    [theme, setTheme, themeMode, setThemeMode, forcedTheme, resolvedThemeMode, enableSystem],
+    [
+      availableThemes,
+      forcedTheme,
+      forcedThemeMode,
+      resolvedThemeMode,
+      setTheme,
+      setThemeMode,
+      theme,
+      themeMode,
+      enableSystem,
+    ],
   )
 
   return (
     <ThemeContext.Provider value={providerValue}>
-      {/* <ThemeScript
+      <ThemeScript
         {...{
-          forcedTheme,
-          storageKey,
-          attribute,
-          enableSystem,
+          availableThemes,
+          defaultThemeMode,
           enableColorScheme,
-          defaultTheme,
-          value,
-          themes,
+          enableSystem,
+          forcedTheme,
+          forcedThemeMode,
           nonce,
           scriptProps,
+          themeAttribute,
+          themeModeAttribute,
+          themeModeStorageKey,
+          themeStorageKey,
         }}
-      /> */}
+      />
 
       {children}
     </ThemeContext.Provider>
   )
 }
-
-const _ThemeScript = React.memo(
-  ({
-    forcedTheme,
-    themeModeAttribute,
-    enableSystem,
-    enableColorScheme,
-    defaultTheme,
-    nonce,
-    scriptProps,
-    themeModeStorageKey,
-  }: Omit<ThemeProviderProps, 'children'> & { defaultTheme: string }) => {
-    const scriptArgs = JSON.stringify([
-      defaultTheme,
-      forcedTheme,
-      themeModeAttribute,
-      themeModeStorageKey,
-      enableSystem,
-      enableColorScheme,
-    ]).slice(1, -1)
-
-    return (
-      <Script nonce={nonce} {...scriptProps}>
-        {`
-      (const el = document.documentElement
-      const systemThemes = ['light', 'dark']
-
-      function updateDOM(theme: string) {
-        const attributes = Array.isArray(attribute) ? attribute : [attribute]
-
-        attributes.forEach(attr => {
-          const isClass = attr === 'class'
-          const classes = isClass && value ? themes.map(t => value[t] || t) : themes
-          if (isClass) {
-            el.classList.remove(...classes)
-            el.classList.add(value && value[theme] ? value[theme] : theme)
-          } else {
-            el.setAttribute(attr, theme)
-          }
-        })
-
-        setColorScheme(theme)
-      }
-
-      function setColorScheme(theme: string) {
-        if (enableColorScheme && systemThemes.includes(theme)) {
-          el.style.colorScheme = theme
-        }
-      }
-
-      function getSystemTheme() {
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-      }
-
-      if (forcedTheme) {
-        updateDOM(forcedTheme)
-      } else {
-        try {
-          const themeName = localStorage.getItem(storageKey) || defaultTheme
-          const isSystem = enableSystem && themeName === 'system'
-          const theme = isSystem ? getSystemTheme() : themeName
-          updateDOM(theme)
-        } catch (e) {
-        // Swallow error
-        }
-      })(${scriptArgs})
-      `}
-      </Script>
-    )
-  },
-)
 
 export const ThemeProvider = (props: ThemeProviderProps) => {
   const context = React.useContext(ThemeContext)
@@ -267,43 +265,6 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
 
   return <Theme {...props} />
 }
-
-// export const ThemeScript = React.memo(
-//   ({
-//     forcedTheme,
-//     storageKey,
-//     attribute,
-//     enableSystem,
-//     enableColorScheme,
-//     defaultTheme,
-//     value,
-//     themes,
-//     nonce,
-//     scriptProps,
-//   }: Omit<ThemeProviderProps, 'children'> & { defaultTheme: string }) => {
-//     const scriptArgs = JSON.stringify([
-//       attribute,
-//       storageKey,
-//       defaultTheme,
-//       forcedTheme,
-//       themes,
-//       value,
-//       enableSystem,
-//       enableColorScheme,
-//     ]).slice(1, -1)
-
-//     const scriptString = `(${String(script.toString())})(${scriptArgs})`
-
-//     return (
-//       <script
-//         {...scriptProps}
-//         suppressHydrationWarning
-//         nonce={typeof window === 'undefined' ? nonce : ''}
-//         dangerouslySetInnerHTML={{ __html: scriptString }}
-//       />
-//     )
-//   },
-// )
 
 // Re-export types
 export type * from './types'

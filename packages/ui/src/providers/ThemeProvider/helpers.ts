@@ -1,39 +1,15 @@
-import type { Attribute, ThemeMode } from './types'
+import type { DataAttribute, ThemeMode } from './types'
+
+import { isHTMLDataAttribute } from '@homestuck/utils/isHTMLDataAttribute'
 
 import { DARK_MEDIA_QUERY } from './constants'
 
-// export const getFromLocalStorage = <T extends string = string>(key: string, fallback?: T) => {
-//   if (IS_SERVER) return undefined
-
-//   try {
-//     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-//     const value = globalThis.localStorage.getItem(key)
-//     if (value === null) throw `Value for '${key}' not found`
-//     return value
-//   } catch (error) {
-//     // oxlint-disable-next-line no-console
-//     console.error(error)
-//   }
-//   return fallback ?? undefined
-// }
-
-// /**
-//  * @todo Refactor to replace with #hooks/useLocalStorage
-//  */
-// export const saveToLocalStorage = (key: string, value: string) => {
-//   try {
-//     globalThis.localStorage.setItem(key, value)
-//   } catch (error) {
-//     // oxlint-disable-next-line no-console
-//     console.error(error)
-//   }
-// }
-
-export const getSystemTheme = (
-  e?: MediaQueryList | MediaQueryListEvent,
+export const getSystemThemeMode = (
+  event?: MediaQueryList | MediaQueryListEvent,
 ): Exclude<ThemeMode, 'system'> => {
-  e ??= globalThis.window.matchMedia(DARK_MEDIA_QUERY)
-  return e.matches ? 'dark' : 'light'
+  if (globalThis.window === undefined) return 'light'
+  event ??= globalThis.window.matchMedia(DARK_MEDIA_QUERY)
+  return event.matches ? 'dark' : 'light'
 }
 
 export const disableAnimation = (nonce?: string) => {
@@ -62,22 +38,49 @@ export function isThemeMode(value?: unknown): value is ThemeMode {
   return typeof value == 'string' && ['light', 'dark', 'system'].includes(value)
 }
 
-export function updateElementAttribute(
+export function updateElementDataAttribute(
+  /**
+   * The HTML element to update
+   */
   element: HTMLElement,
-  attribute: Attribute | Attribute[],
+  /**
+   * The HTML attribute or array of HTML attributes to update
+   */
+  dataAttribute: DataAttribute | DataAttribute[],
   value?: string,
 ) {
-  // const updateClass = Array.isArray(attribute) ? attribute.includes('class') : attribute === 'class'
-
-  const dataAttributes = (Array.isArray(attribute) ? attribute : [attribute]).filter((attr) =>
-    attr.startsWith('data-'),
-  )
-
-  for (const dataAttribute of dataAttributes) {
+  for (const attribute of Array.isArray(dataAttribute) ? dataAttribute : [dataAttribute]) {
     if (value) {
-      element.setAttribute(dataAttribute, value)
+      element.setAttribute(attribute, value)
     } else {
-      element.removeAttribute(dataAttribute)
+      element.removeAttribute(attribute)
     }
   }
+}
+
+export function updateElementClassList(
+  /**
+   * The HTML element to update
+   */
+  element: HTMLElement,
+  value?: string,
+  listValues?: string[],
+) {
+  element.classList.remove(...(listValues ?? []))
+  if (value) element.classList.add(value)
+}
+
+export function attributeToUpdate(attribute: string | string[]) {
+  return Array.isArray(attribute)
+    ? attribute.reduce<{ className: boolean; dataAttr: DataAttribute[] }>(
+        ({ className, dataAttr: dataAttrs }, value) => ({
+          className: className || value === 'class',
+          dataAttr: isHTMLDataAttribute(value) ? [...dataAttrs, value] : dataAttrs,
+        }),
+        { className: false, dataAttr: [] },
+      )
+    : {
+        className: attribute === 'class',
+        dataAttr: isHTMLDataAttribute(attribute) ? [attribute] : [],
+      }
 }

@@ -1,1 +1,1 @@
-export { useTheme } from 'next-themes'
+export { useTheme } from '@homestuck/ui/providers/ThemeProvider'

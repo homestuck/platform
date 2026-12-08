@@ -1,13 +1,14 @@
-import { useCallback, useEffect, useState } from 'react'
-import type { Dispatch, SetStateAction } from 'react'
+'use client'
 
+import type { Dispatch, SetStateAction } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+
+import { useEventCallback } from '@homestuck/ui/hooks/useEventCallback'
+import { useEventListener } from '@homestuck/ui/hooks/useEventListener'
 import { isFunction } from '@homestuck/utils/isFunction'
 
-import { useEventCallback } from './useEventCallback'
-import { useEventListener } from './useEventListener'
-
 declare global {
-  // oxlint-disable-next-line @typescript-eslint/consistent-type-definitions
+  // oxlint-disable-next-line typescript/consistent-type-definitions
   interface WindowEventMap {
     'local-storage': CustomEvent
   }
@@ -44,10 +45,8 @@ const IS_SERVER = globalThis.window === undefined
  * across page reloads.
  *
  * @example
- *   ```tsx
- *   const [count, setCount, removeCount] = useLocalStorage('count', 0)
  *   // Access the `count` value, the `setCount` function to update it and `removeCount` function to remove the key from storage.
- *   ```
+ *   const [count, setCount, removeCount] = useLocalStorage('count', 0)
  *
  * @template T - The type of the state to be stored in local storage.
  * @param {string} key - The key under which the value will be stored in local storage.
@@ -91,16 +90,16 @@ export function useLocalStorage<T>(
 
       const defaultValue = isFunction(initialValue) ? initialValue() : initialValue
 
-      // let parsed: unknown
+      let parsed: unknown
       try {
-        const parsed: unknown = JSON.parse(value)
+        parsed = JSON.parse(value)
         // oxlint-disable-next-line typescript/no-unsafe-type-assertion
         return parsed as T
       } catch (error) {
         // oxlint-disable-next-line no-console
-        console.error('Error parsing JSON:', error)
-        return defaultValue // Return initialValue if parsing fails
+        console.error(`Error parsing JSON while reading localStorage key “${key}”:`, error)
       }
+      return defaultValue // Return initialValue if parsing fails
     },
     [options, initialValue],
   )
@@ -146,9 +145,7 @@ export function useLocalStorage<T>(
 
     try {
       // Allow value to be a function so we have the same API as useState
-      const newValue = isFunction<Extract<SetStateAction<T>, (prevState: T) => T>>(value)
-        ? value(readValue())
-        : value
+      const newValue = isFunction<(prevState: T) => T>(value) ? value(readValue()) : value
 
       // Save to local storage
       globalThis.window.localStorage.setItem(key, serializer(newValue))
