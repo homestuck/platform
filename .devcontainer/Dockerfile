@@ -1,18 +1,12 @@
-FROM ghcr.io/pnpm/pnpm:12 AS base
-RUN pnpm runtime set node 24 -g
+# syntax=docker/dockerfile:1
 
-# RUN --mount=type=cache,id=pnpm,target=/workspaces/${localWorkspaceFolderBasename}/node_modules/.pnpm-store pnpm install --frozen-lockfile
+FROM ghcr.io/voidzero-dev/vite-plus:latest
 
-# RUN su vscode -c "curl -s https://ohmyposh.dev/install.sh | bash"
+RUN sudo apt-get update \
+  && sudo apt-get install -y --no-install-recommends \
+    curl \
+    zsh \
+  && sudo apt-get clean -y \
+  && sudo rm -rf /var/lib/apt/lists/*
 
-# COPY .devcontainer/theme.omp.json /usr/local/share/theme.omp.json
-# COPY .devcontainer/docker-init.sh /usr/local/share/docker-init.sh
-
-# Pin the target pnpm major release
-# ENV PNPM_VERSION="next-12"
-# ENV PNPM_HOME="/home/node/.local/share/pnpm"
-# ENV PATH="$PNPM_HOME:$PATH"
-
-# # Download the native Rust binary as the node user
-# USER node
-# RUN curl -fsSL https://pnpm.io | env PNPM_VERSION=$PNPM_VERSION zsh -
+RUN sudo curl -fsSL https://ohmyposh.dev/install.sh | bash

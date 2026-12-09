@@ -2,10 +2,12 @@
   "recommendations": [
     "formulahendry.auto-rename-tag",
     "streetsidesoftware.code-spell-checker",
-    "kamikillerto.vscode-colorize",
+    "naumovs.color-highlight",
     "ms-azuretools.vscode-containers",
     "ms-vscode-remote.remote-containers",
     "mikestead.dotenv",
+    "GitHub.codespaces",
+    "GitHub.vscode-pull-request-github",
     "yzhang.markdown-all-in-one",
     "DavidAnson.vscode-markdownlint",
     "PKief.material-icon-theme",
@@ -14,13 +16,10 @@
     "ms-playwright.playwright",
     "YoavBls.pretty-ts-errors",
     "foxundermoon.shell-format",
-    "jock.svg",
     "bradlc.vscode-tailwindcss",
-    "meganrogge.template-string-converter",
-    "pflannery.vscode-versionlens",
-    "redhat.vscode-xml",
     "TypeScriptTeam.native-preview",
+    "pflannery.vscode-versionlens",
     "VoidZero.vite-plus-extension-pack",
-    "redhat.vscode-yaml"
+    "redhat.vscode-xml"
   ]
 }
