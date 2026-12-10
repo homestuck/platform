@@ -1,3 +1,5 @@
+import path from 'node:path'
+
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite-plus'
 import { playwright } from 'vite-plus/test/browser-playwright'
@@ -10,6 +12,10 @@ export default defineConfig(({ mode }) => {
       tsconfigPaths: true,
     },
     test: {
+      alias: {
+        'next/cache': path.resolve(import.meta.dirname, './tests/mocks/next-cache.ts'),
+        'next/navigation': path.resolve(import.meta.dirname, './tests/mocks/next-navigation.ts'),
+      },
       browser: {
         provider: playwright(),
       },

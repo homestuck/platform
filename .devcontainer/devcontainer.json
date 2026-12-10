@@ -66,6 +66,5 @@
       "onAutoForward": "notify"
     }
   },
-  "waitFor": "postCreateCommand",
-  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}"
+  "waitFor": "postCreateCommand"
 }

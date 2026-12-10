@@ -130,14 +130,7 @@ export const ColorField: React.FC<TextFieldClientProps> = (props) => {
       <div className={`${fieldBaseClass}__wrap`}>
         <RenderCustomComponent
           CustomComponent={Error}
-          Fallback={
-            <FieldError
-              // @ts-expect-error -- Incoming type fix from PayloadCMS
-              id={errorID}
-              path={path}
-              showError={showError}
-            />
-          }
+          Fallback={<FieldError id={errorID} path={path} showError={showError} />}
         />
         {BeforeInput}
         <ColorPicker

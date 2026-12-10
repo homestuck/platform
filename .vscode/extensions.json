@@ -6,6 +6,7 @@
     "ms-azuretools.vscode-containers",
     "ms-vscode-remote.remote-containers",
     "mikestead.dotenv",
+    "github.vscode-github-actions",
     "GitHub.codespaces",
     "GitHub.vscode-pull-request-github",
     "yzhang.markdown-all-in-one",

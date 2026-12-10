@@ -1,0 +1,56 @@
+{
+  "folders": [
+    {
+      "name": "@homestuck/design-system — Storybook Design System",
+      "path": "./apps/design-system"
+    },
+    {
+      "name": "@homestuck/web — Next.js Web Application",
+      "path": "./apps/web"
+    },
+    {
+      "name": "@homestuck/assets — Font and SVG Assets Library",
+      "path": "./packages/assets"
+    },
+    {
+      "name": "@homestuck/cms — PayloadCMS Content Management System Configuration",
+      "path": "./packages/cms"
+    },
+    {
+      "name": "@homestuck/env — T3 Environment Variable Validations",
+      "path": "./packages/env"
+    },
+    {
+      "name": "@homestuck/oxfmt-config — Oxc Code Formatter Configurations",
+      "path": "./packages/oxfmt-config"
+    },
+    {
+      "name": "@homestuck/oxlint-config — Oxc Code Linter Configurations",
+      "path": "./packages/oxlint-config"
+    },
+    {
+      "name": "@homestuck/styles — TailwindCSS Styles Library",
+      "path": "./packages/styles"
+    },
+    {
+      "name": "@homestuck/tokens — W3C DTCG Design Tokens Library",
+      "path": "./packages/tokens"
+    },
+    {
+      "name": "@homestuck/tsconfig — Typescript Configurations",
+      "path": "./packages/tsconfig"
+    },
+    {
+      "name": "@homestuck/types — Shared Types Library",
+      "path": "./packages/types"
+    },
+    {
+      "name": "@homestuck/ui — React Shared User Interface Library",
+      "path": "./packages/ui"
+    },
+    {
+      "name": "@homestuck/utils — Shared Utilities Library",
+      "path": "./packages/utils"
+    },
+  ]
+}

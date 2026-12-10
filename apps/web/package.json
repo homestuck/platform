@@ -51,8 +51,10 @@
     "@playwright/test": "catalog:",
     "@testing-library/react": "catalog:react",
     "@vitejs/plugin-react": "catalog:vite",
+    "@vitest/browser-playwright": "catalog:vite",
     "babel-plugin-react-compiler": "catalog:react",
     "jsdom": "catalog:",
-    "playwright": "catalog:"
+    "playwright": "catalog:",
+    "vitest": "catalog:vite"
   }
 }
