@@ -1,10 +1,14 @@
 /**
  * Find the index of the matching close tag in `html` for a given `tagName`, correctly handling
  * nested elements of the same type. Returns -1 if no matching close tag is found.
+ *
+ * @param {string} html
+ * @param {string} tagName
+ * @returns {number}
  */
 export function findMatchingCloseTag(html: string, tagName: string): number {
-  const openRe = new RegExp(String.raw`<${tagName}(?:\s[^>]*)?>`, 'g')
-  const closeRe = new RegExp(`</${tagName}>`, 'g')
+  const openRe = new RegExp(String.raw`<${tagName}(?:\s[^>]*)?>`, 'gv')
+  const closeRe = new RegExp(`</${tagName}>`, 'gv')
   let depth = 1
   let pos = 0
 

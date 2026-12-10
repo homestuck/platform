@@ -2,6 +2,7 @@
 
 import type { VariantProps } from 'class-variance-authority'
 
+import * as React from 'react'
 import { useMemo } from 'react'
 
 import { cva } from 'class-variance-authority'
@@ -76,6 +77,7 @@ function Field({
 }: React.ComponentProps<'div'> & VariantProps<typeof fieldVariants>) {
   return (
     <div
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
       role="group"
       data-slot="field"
       data-orientation={orientation}
@@ -137,13 +139,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<'p'>) {
   )
 }
 
-function FieldSeparator({
-  children,
-  className,
-  ...props
-}: React.ComponentProps<'div'> & {
-  children?: React.ReactNode
-}) {
+function FieldSeparator({ children, className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="field-separator"
@@ -154,13 +150,13 @@ function FieldSeparator({
       )}
       {...props}>
       <Separator className="absolute inset-0 top-1/2" />
-      {children && (
+      {children ? (
         <span
           className="bg-background text-muted-foreground relative mx-auto block w-fit px-2"
           data-slot="field-separator-content">
           {children}
         </span>
-      )}
+      ) : null}
     </div>
   )
 }
@@ -184,7 +180,7 @@ function FieldError({
 
     const uniqueErrors = [...new Map(errors.map((error) => [error?.message, error])).values()]
 
-    if (uniqueErrors?.length == 1) {
+    if (uniqueErrors?.length === 1) {
       return uniqueErrors[0]?.message
     }
 

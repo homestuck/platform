@@ -21,14 +21,6 @@
       "path": "./packages/env"
     },
     {
-      "name": "@homestuck/oxfmt-config — Oxc Code Formatter Configurations",
-      "path": "./packages/oxfmt-config"
-    },
-    {
-      "name": "@homestuck/oxlint-config — Oxc Code Linter Configurations",
-      "path": "./packages/oxlint-config"
-    },
-    {
       "name": "@homestuck/styles — TailwindCSS Styles Library",
       "path": "./packages/styles"
     },
@@ -36,10 +28,7 @@
       "name": "@homestuck/tokens — W3C DTCG Design Tokens Library",
       "path": "./packages/tokens"
     },
-    {
-      "name": "@homestuck/tsconfig — Typescript Configurations",
-      "path": "./packages/tsconfig"
-    },
+
     {
       "name": "@homestuck/types — Shared Types Library",
       "path": "./packages/types"
@@ -51,6 +40,18 @@
     {
       "name": "@homestuck/utils — Shared Utilities Library",
       "path": "./packages/utils"
+    },
+        {
+      "name": "@homestuck/format-config — Formatter Configurations",
+      "path": "./tooling/format-config"
+    },
+    {
+      "name": "@homestuck/lint-config — Linter Configurations",
+      "path": "./tooling/lint-config"
+    },
+    {
+      "name": "@homestuck/tsconfig — Typescript Configurations",
+      "path": "./tooling/tsconfig"
     },
   ]
 }

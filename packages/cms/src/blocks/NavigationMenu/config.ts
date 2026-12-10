@@ -19,6 +19,6 @@ export const NavigationMenu = {
   slug: 'navigationMenu',
 } as const satisfies Block
 
-export * from './Dropdown/config'
-export * from './Link/config'
-export * from './List/config'
+export { NavigationMenuDropdown } from './Dropdown/config'
+export { NavigationMenuLink } from './Link/config'
+export { NavigationMenuList } from './List/config'

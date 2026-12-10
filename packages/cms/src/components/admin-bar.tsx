@@ -51,11 +51,11 @@ export const AdminBar: React.FC<{
           collectionSlug={collection}
           logo={<Title />}
           onAuthChange={onAuthChange}
+          // oxlint-disable-next-line typescript/strict-void-return
           onPreviewExit={async () => {
-            await fetch('/preview?action=exit').then(() => {
-              router.push('/')
-              router.refresh()
-            })
+            await fetch('/preview?action=exit')
+            router.push('/')
+            router.refresh()
           }}
           style={{
             backgroundColor: 'transparent',

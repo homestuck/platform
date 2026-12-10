@@ -4,7 +4,7 @@ export default {
   categories: {
     correctness: 'error',
     nursery: 'off',
-    pedantic: 'off',
+    pedantic: 'warn',
     perf: 'warn',
     restriction: 'off',
     style: 'off',
@@ -185,7 +185,18 @@ export default {
       },
     },
   ],
-  plugins: ['eslint', 'import', 'jsdoc', 'node', 'oxc', 'typescript', 'unicorn', 'vitest'],
+  plugins: [
+    'eslint',
+    'import',
+    'jest',
+    'jsdoc',
+    'node',
+    'oxc',
+    'promise',
+    'typescript',
+    'unicorn',
+    'vitest',
+  ],
   rules: {
     // #region ESLint
     /* correctness */
@@ -205,9 +216,12 @@ export default {
     ],
 
     /* pedantic */
+    'max-lines': 'off',
+    'max-lines-per-function': 'off',
     'no-array-constructor': 'error',
     'no-case-declarations': 'error',
     'no-fallthrough': 'error',
+    'no-inline-comments': 'off',
     'no-prototype-builtins': 'error',
     'no-redeclare': 'error',
 
@@ -250,6 +264,9 @@ export default {
     'import/no-anonymous-default-export': 'warn',
     'import/no-duplicates': 'error',
 
+    /* pedantic */
+    'import/max-dependencies': 'off',
+
     /* suspicious */
     'import/no-unassigned-import': [
       'warn',
@@ -257,6 +274,11 @@ export default {
         allow: ['**/*.css'],
       },
     ],
+    // #endregion
+
+    // #region Oxc
+    /* restriction */
+    'oxc/no-barrel-file': 'error',
     // #endregion
 
     // #region RegExp
@@ -344,6 +366,7 @@ export default {
       },
     ],
     'typescript/ban-tslint-comment': 'error',
+    'typescript/ban-types': 'off',
     'typescript/no-confusing-void-expression': [
       'error',
       {
@@ -383,6 +406,13 @@ export default {
       },
     ],
     'typescript/return-await': ['error', 'error-handling-correctness-only'],
+    'typescript/strict-boolean-expressions': 'off',
+    'typescript/switch-exhaustiveness-check': [
+      'warn',
+      {
+        considerDefaultExhaustiveForUnions: true,
+      },
+    ],
 
     /* restriction */
     'typescript/no-dynamic-delete': 'error',
@@ -567,6 +597,9 @@ export default {
     // #region Vite+
     'vite-plus/prefer-vite-plus-imports': 'error',
     // #endregion
+
+    // Temp rules
+    'typescript/prefer-readonly-parameter-types': 'off',
   },
   settings: {
     react: {
@@ -576,6 +609,9 @@ export default {
       componentImports: ['^@homestuck/ui(/|$)'],
       ui: '@homestuck/ui',
       variantFunctions: ['variants'],
+    },
+    vitest: {
+      typecheck: true,
     },
   },
 } as const satisfies OxlintConfig

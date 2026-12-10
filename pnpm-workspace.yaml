@@ -12,7 +12,7 @@ catalog:
   '@t3-oss/env-core': ^0.13.11
   '@terrazzo/cli': ^2.11.0
   '@turbo/gen': ^2.11.14
-  '@types/node': ^26.6.11
+  '@types/node': ^26.6.12
   '@unpunnyfuns/swatchbook-addon': ^2.3.1
   'chromatic': ^18.18.1
   'class-variance-authority': ^0.7.1
@@ -130,6 +130,7 @@ overrides:
 packages:
   - 'apps/*'
   - 'packages/*'
+  - 'tooling/*'
 permissions:
   payload:
     skills: false

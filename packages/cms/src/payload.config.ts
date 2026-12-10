@@ -1,7 +1,6 @@
 import type { Config } from 'payload'
 
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { sharpTransformer } from '@payloadcms/transformer-sharp'
@@ -19,9 +18,6 @@ import { jobsConfig as jobs } from './jobs/config'
 import { pluginConfigs as plugins } from './plugins/config'
 import { storageConfigs as storage } from './storage/config'
 import { getServerURL } from './utils/getServerURL'
-
-const filename = fileURLToPath(import.meta.url)
-const dirname = path.dirname(filename)
 
 export const payloadConfig = (overrides: Partial<Config> = {}) =>
   buildConfig(
@@ -51,7 +47,7 @@ export const payloadConfig = (overrides: Partial<Config> = {}) =>
         secret: payloadEnv.PAYLOAD_PRIVATE_SECRET,
         storage,
         typescript: {
-          outputFile: path.resolve(dirname, 'payload.types.ts'),
+          outputFile: path.resolve(import.meta.dirname, 'payload.types.ts'),
         },
         upload: {
           transformers: [

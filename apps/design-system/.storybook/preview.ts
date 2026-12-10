@@ -43,8 +43,8 @@ export default definePreview({
     controls: {
       exclude: ['className'],
       matchers: {
-        color: /(background|color)$/i,
-        date: /date$/i,
+        color: /(background|color)$/iu,
+        date: /date$/iu,
       },
       sort: 'requiredFirst',
     },

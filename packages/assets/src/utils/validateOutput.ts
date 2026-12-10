@@ -27,11 +27,11 @@ export function validateOutput(): boolean {
     const isComponent = !skipFiles.has(file)
 
     // Check for TypeScript-only syntax in .js files
-    if (/\bimport\s+type\b/.test(content)) {
+    if (/\bimport\s+type\b/u.test(content)) {
       console.error(`  FAIL: ${file} contains "import type"`)
       errors++
     }
-    if (/\bexport\s+type\s*\{/.test(content)) {
+    if (/\bexport\s+type\s*\{/u.test(content)) {
       console.error(`  FAIL: ${file} contains "export type {}"`)
       errors++
     }
@@ -43,7 +43,7 @@ export function validateOutput(): boolean {
 
     if (isComponent) {
       // Check for raw JSX syntax (should use createElement)
-      if (/return\s*(?:\(\s*)?<[a-zA-Z]/.test(content)) {
+      if (/return\s*(?:\(\s*)?<[a-zA-Z]/u.test(content)) {
         console.error(`  FAIL: ${file} contains raw JSX syntax (should use createElement)`)
         errors++
       }
@@ -61,13 +61,13 @@ export function validateOutput(): boolean {
       }
 
       // Check for DOCTYPE declarations
-      if (/<!DOCTYPE/i.test(content)) {
+      if (/<!DOCTYPE/iu.test(content)) {
         console.error(`  FAIL: ${file} contains DOCTYPE declaration`)
         errors++
       }
 
       // Check for inline <style> blocks
-      if (/<style[\s>]/i.test(content)) {
+      if (/<style[\s>]/iu.test(content)) {
         console.error(`  FAIL: ${file} contains <style> element`)
         errors++
       }

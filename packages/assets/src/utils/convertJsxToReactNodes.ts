@@ -12,11 +12,14 @@ import { findMatchingCloseTag } from './findMatchingCloseTag'
  *
  * Supports self-closing tags, nested same-type elements (e.g. nested <g>), and text nodes (e.g.
  * <text>Hello</text>).
+ *
+ * @param {string} jsxInner - The JSX string to convert.
+ * @returns {(CjsNode | string)[]} The JSX converted to a plain-object tree.
  */
 export function convertJsxToReactNodes(jsxInner: string): (CjsNode | string)[] {
   const nodes: (CjsNode | string)[] = []
   // eslint-disable-next-line regexp/no-super-linear-backtracking
-  const tagRe = /<([a-z][a-z0-9:.-]*)([^>]*?)(\/?)>/gi
+  const tagRe = /<([a-z][a-z0-9:.\-]*)([^>]*?)(\/?)>/giv
 
   let remaining = jsxInner
 
@@ -40,7 +43,7 @@ export function convertJsxToReactNodes(jsxInner: string): (CjsNode | string)[] {
 
     // Parse attributes from the raw attr string
     const props: Record<string, Record<string, string> | string> = {}
-    const attrRe = /([a-z][\w:-]*)=["']([^"']*)["']/gi
+    const attrRe = /([a-z][\w:-]*)=["']([^"']*)["']/giu
     let attrMatch: null | RegExpExecArray
     while ((attrMatch = attrRe.exec(attrsRaw)) !== null) {
       const attrName = attrMatch[1] ?? ''

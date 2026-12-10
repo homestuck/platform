@@ -115,8 +115,11 @@ export function generateEsmComponent(icon: RawSVG, parsed: null | ParsedSVG): st
  * Such icons MUST namespace their ids per render. SVG ids share the document scope, so when several
  * icons that each declare e.g. id="a" render on the same page, every url(#a) resolves to whichever
  * definition appears first in the DOM, corrupting the colors of the others.
+ *
+ * @param {ParsedSVG} svg - The SVG to evaluate.
+ * @returns {boolean} `true` if SVG requires namespaced ids.
  */
 function isIdNamespaceRequired(svg: ParsedSVG): boolean {
   const json = JSON.stringify(svg.variants)
-  return json.includes('url(#') || json.includes('"id":') || /"(?:xlink:)?href":"#/.test(json)
+  return json.includes('url(#') || json.includes('"id":') || /"(?:xlink:)?href":"#/v.test(json)
 }

@@ -1,9 +1,9 @@
 {
-  "name": "@homestuck/oxfmt-config",
+  "name": "@homestuck/format-config",
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./index.ts"
+    ".": "./oxfmt.config.ts"
   },
   "scripts": {
     "clean": "rm -rf .turbo node_modules",

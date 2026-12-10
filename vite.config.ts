@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite-plus'
 
-import oxfmtConfig from '@homestuck/oxfmt-config'
-import oxlintConfig from '@homestuck/oxlint-config'
+import oxfmtConfig from '@homestuck/format-config'
+import oxlintConfig from '@homestuck/lint-config'
+
+import { nextOverrides } from './tooling/lint/oxlint.next'
 
 export default defineConfig({
   fmt: {
@@ -44,8 +46,22 @@ export default defineConfig({
         },
       },
       {
-        files: ['packages/ui/src/components/**'],
-        rules: { 'shadcn/no-restyle': 'off' },
+        files: ['apps/design-system', 'apps/web/**', 'packages/cms/**', 'packages/ui/**'],
+        ...nextOverrides,
+        rules: {
+          ...nextOverrides.rules,
+          // Temporarily disabling these rules
+          'jsx-a11y/anchor-is-valid': 'off',
+          'jsx-a11y/click-events-have-key-events': 'off',
+          'jsx-a11y/interactive-supports-focus': 'off',
+          'jsx-a11y/no-noninteractive-element-interactions': 'off',
+          'jsx-a11y/prefer-tag-over-role': 'off',
+          'nextjs/inline-script-id': 'off',
+          'react/exhaustive-deps': 'off',
+          'react/set-state-in-effect': 'off',
+        },
+
+        // rules: { 'shadcn/no-restyle': 'off' },
       },
     ],
   },
@@ -55,7 +71,8 @@ export default defineConfig({
     },
   },
   staged: {
-    '*': 'vp check --fix',
+    '*': 'vp check',
+    // '*': 'vp check --fix',
   },
   // test: {
   //   projects: [
@@ -80,4 +97,4 @@ export default defineConfig({
   //     // }
   //   ],
   // },
-})
+} as const)

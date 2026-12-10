@@ -1,8 +1,12 @@
+import type { HTMLDataAttribute } from '@homestuck/types'
+
 /**
- * Type guard to narrow an argument as an HTML data attribute.
+ * Checks if a value is an HTML `data-*` attribute.
  *
- * @param value The value to verify as an HTML data attribute.
+ * @param {unknown} value - The value to check.
+ * @returns {value is HTMLDataAttribute} `true` if the value is an HTML `data-*` attribute,
+ *   otherwise `false`.
  */
-export function isHTMLDataAttribute(value: unknown): value is `data-${string}` {
+export function isHTMLDataAttribute(value: unknown): value is HTMLDataAttribute {
   return typeof value === 'string' && value.startsWith('data-')
 }

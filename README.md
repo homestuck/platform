@@ -26,11 +26,11 @@ monorepo:
 
 ### Tooling
 
-- [`@homestuck/oxfmt-config`](./packages/oxfmt-config) — Shared Oxfmt configuration for consistent
+- [`@homestuck/format-config`](./tooling/format-config) — Shared Oxfmt configuration for consistent
   formatting.
-- [`@homestuck/oxlint-config`](./packages/oxlint-config) — Shared Oxlint configurations for
-  consistent linting.
-- [`@homestuck/tsconfig`](./packages/tsconfig) — Shared TypeScript compiler configurations.
+- [`@homestuck/lint-config`](./tooling/lint-config) — Shared Oxlint configurations for consistent
+  linting.
+- [`@homestuck/tsconfig`](./tooling/tsconfig) — Shared TypeScript compiler configurations.
 
 ### Packages
 

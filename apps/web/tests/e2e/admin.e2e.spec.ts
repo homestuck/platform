@@ -37,7 +37,7 @@ test.describe('Admin Panel', () => {
 
   test('can navigate to edit view', async () => {
     await page.goto('http://localhost:3000/admin/collections/users/create')
-    await expect(page).toHaveURL(/\/admin\/collections\/users\/[\w-]+/)
+    await expect(page).toHaveURL(/\/admin\/collections\/users\/[\w-]+/u)
     const editViewArtifact = page.locator('input[name="email"]')
     await expect(editViewArtifact).toBeVisible()
   })

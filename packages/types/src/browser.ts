@@ -8,4 +8,6 @@ export type CSSSelector = {
   [selector: string]: CSSProperties | CSSSelector
 }
 
+export type HTMLDataAttribute = `data-${string}`
+
 export type { CSSSelector as CSSStyleSheet }

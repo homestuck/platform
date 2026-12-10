@@ -35,7 +35,7 @@ export const disableAnimation = (nonce?: string) => {
 }
 
 export function isThemeMode(value?: unknown): value is ThemeMode {
-  return typeof value == 'string' && ['light', 'dark', 'system'].includes(value)
+  return typeof value === 'string' && ['light', 'dark', 'system'].includes(value)
 }
 
 export function updateElementDataAttribute(

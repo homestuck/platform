@@ -3,11 +3,12 @@ import type { Tuple } from '@homestuck/types'
 /**
  * @template T - The type of the tuple to map.
  * @template U - The type to which each element of `T` will be mapped.
- * @param items - The tuple to map.
- * @param count - The number of tuple elements to map
- * @param mapFn - The function to execute for each element in the tuple.
- * @param fallbackFn - A fallback function to execute when `count` is greater than the length of
- *   `items`.
+ * @param {T} items - The tuple to map.
+ * @param {N} count - The number of tuple elements to map
+ * @param {(item: T[number], index: keyof T) => U} mapFn - The function to execute for each element
+ *   in the tuple.
+ * @param {(index: number) => U} fallbackFn - A fallback function to execute when `count` is greater
+ *   than the length of `items`.
  * @returns {Tuple<U, N>} - A mapped tuple.
  */
 export const mapTuple = <T extends readonly unknown[], U, N extends number = T['length']>(

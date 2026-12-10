@@ -1,6 +1,9 @@
 {
-  "name": "@homestuck/oxlint-config",
+  "name": "@homestuck/lint-config",
   "private": true,
+  "files": [
+    "*.ts"
+  ],
   "type": "module",
   "imports": {
     "#overrides/*": "./overrides/*.ts",

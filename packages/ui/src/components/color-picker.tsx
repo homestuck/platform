@@ -209,6 +209,9 @@ function colorFromChannels(space: ColorPickerColorSpace, channels: Triple, alpha
  * Reads a CSS color: hex with 3, 4, 6 or 8 digits, `#` optional; named colors; modern or comma
  * `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()`, `color()`, `hsb()` and
  * `hsv()`. Unsupported values, `var()` and `currentColor` included, are `null`.
+ *
+ * @param {string | null | undefined} input
+ * @returns {Colord | null}
  */
 export function parseColor(input: string | null | undefined): Colord | null {
   if (input === null || input === undefined) return null
@@ -248,6 +251,10 @@ function parseWithBrowser(text: string): Colord | null {
 /**
  * Writes a color in a format. HEX gains a fourth byte and the others a `/ alpha` only when the
  * color is translucent. Colord stores sRGB, so conversions clip out-of-gamut colors to sRGB.
+ *
+ * @param {Colord} color
+ * @param {ColorPickerFormat} format
+ * @returns {string}
  */
 export function formatColor(color: Colord, format: ColorPickerFormat): string {
   switch (format) {
@@ -268,6 +275,10 @@ export function formatColor(color: Colord, format: ColorPickerFormat): string {
 /**
  * The WCAG 2 contrast ratio, 1 to 21. A translucent foreground is laid over the background, and a
  * translucent background over white. `null` when either color does not parse.
+ *
+ * @param {string | Colord} foreground
+ * @param {string | Colord} background
+ * @returns {number | null}
  */
 export function getContrastRatio(
   foreground: string | Colord,
@@ -284,6 +295,10 @@ export function getContrastRatio(
  * Light text also has to reach 3:1 by WCAG 2, the AA bar for large text and icons, so orange-500
  * and sky-500 take dark text. A translucent background is laid over white, as in
  * `getContrastRatio`. `null` when the background does not parse.
+ *
+ * @param {string | Colord} background
+ * @param {{ light?: string; dark?: string }} themeModeForeground
+ * @returns {string | null}
  */
 export function getForegroundColor(
   background: string | Colord,
@@ -313,8 +328,11 @@ const HUE_NAMES: [number, string][] = [
 
 /**
  * A rough English name: "dark vibrant blue", "light gray". Swap it through `i18n.functions`.
+ *
+ * @param {Colord} color
+ * @returns {string}
  */
-function nameColor(color: Colord) {
+function nameColor(color: Colord): string {
   const [lightness, chroma, hue] = toSpace(color, 'oklch')
   const l = lightness / 100
   if (chroma < 0.025) {
@@ -359,6 +377,9 @@ export const DEFAULT_COLOR_PICKER_I18N: ColorPickerI18nConfig = {
 
 /**
  * Merges per section, so an override can carry one key without restating the rest.
+ *
+ * @param {ColorPickerI18nOverrides | undefined} overrides
+ * @returns {ColorPickerI18nConfig}
  */
 export function mergeColorPickerI18n(overrides?: ColorPickerI18nOverrides): ColorPickerI18nConfig {
   if (!overrides?.labels && !overrides?.functions) {
@@ -572,6 +593,8 @@ export type ColorPickerApi = {
 
 /**
  * The picker's state and actions, inside a `ColorPicker`.
+ *
+ * @returns {ColorPickerApi}
  */
 export function useColorPicker(): ColorPickerApi {
   const context = useColorPickerContext('useColorPicker')
@@ -928,6 +951,9 @@ export type ColorPickerSwatchProps = Omit<React.ComponentProps<'span'>, 'color'>
 
 /**
  * A color chip: the value in a trigger, or any color in a table or a legend.
+ *
+ * @param {ColorPickerSwatchProps} *
+ * @returns
  */
 export function ColorPickerSwatch({
   color: colorProp,
@@ -962,6 +988,9 @@ export type ColorPickerValueProps = Omit<React.ComponentProps<'span'>, 'children
 
 /**
  * The value as text, or the placeholder. For custom trigger content.
+ *
+ * @param {ColorPickerValueProps} *
+ * @returns
  */
 export function ColorPickerValue({ placeholder, className, ...props }: ColorPickerValueProps) {
   const context = useColorPickerContext('ColorPickerValue')
@@ -987,6 +1016,9 @@ export type ColorPickerTriggerProps = React.ComponentProps<typeof Button> & {
 
 /**
  * A shadcn Button that opens the picker. Children replace the swatch, value and chevron.
+ *
+ * @param {ColorPickerTriggerProps} *
+ * @returns
  */
 export function ColorPickerTrigger({
   className,
