@@ -4,18 +4,28 @@ import { cn } from 'cn'
 
 const createIcon =
   (baseClassName: string, pathSizes: { 16: string; 24: string }) =>
-  ({ className, size = 24 }: { readonly className?: string; readonly size?: 16 | 24 }) => (
-    <svg
-      className={cn([baseClassName, className])}
-      fill="none"
-      height={size}
-      viewBox={`0 0 ${String(size)} ${String(size)}`}
-      width={size}
-      strokeLinecap="round"
-      xmlns="http://www.w3.org/2000/svg">
-      <path clipRule="evenodd" d={pathSizes[size]} fill="currentColor" fillRule="evenodd" />
-    </svg>
-  )
+  ({
+    className,
+    sizeVariant = 'default',
+  }: {
+    readonly className?: string
+    readonly sizeVariant?: 'default' | 'small'
+  }) => {
+    const size = sizeVariant === 'small' ? 16 : 24
+    return (
+      <svg
+        className={cn([baseClassName, className])}
+        fill="none"
+        height={size}
+        viewBox={`0 0 ${String(size)} ${String(size)}`}
+        width={size}
+        strokeLinecap="round"
+        xmlns="http://www.w3.org/2000/svg">
+        <path clipRule="evenodd" d={pathSizes[size]} fill="currentColor" fillRule="evenodd" />
+      </svg>
+    )
+  }
+createIcon.displayName = 'Icon'
 
 export const PageIcon = createIcon('icon icon--page', {
   16: 'M3 3h10a1 1 0 011 1v8a1 1 0 01-1 1h-10a1 1 0 01-1-1v-8a1 1 0 011-1zM3.5 4a.5.5 0 00-.5.5v.5h1v-1h-.5zM5 4v1h1v-1h-1zM7 4v1h6v-.5a.5.5 0 00-.5-.5h-5.5zM3 6v5.5a.5.5 0 00.5.5h9a.5.5 0 00.5-.5v-5.5h-10zM8 6.5a2.5 2.5 0 012.5 2.5 2.5 2.5 0 01-2.5 2.5 2.5 2.5 0 01-2.5-2.5 2.5 2.5 0 012.5-2.5zM8 7a1.5 3.5 0 00-.75 1.75h1.5a1.5 3.5 0 00-.75-1.75zM8 11a1.5 3.5 0 00.75-1.75h-1.5a1.5 3.5 0 00.75 1.75zM6 8.75h.75a1.5 3.5 0 01.75-1.75 3 3.5 0 00-1.5 1.75zM9.25 8.75h.75a3 3.5 0 00-1.5-1.75 1.5 3.5 0 01.75 1.75zM6.75 9.25h-.75a3 3.5 0 001.5 1.75 1.5 3.5 0 01-.75-1.75zM10 9.25h-.75a1.5 3.5 0 01-.75 1.75 3 3.5 0 001.5-1.75z',

@@ -65,6 +65,7 @@ export const ThemeScript = React.memo(
     )
   },
 )
+ThemeScript.displayName = 'ThemeScript'
 
 const Theme = ({
   themeAttribute = 'data-theme',
@@ -261,7 +262,7 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
   const context = React.useContext(ThemeContext)
 
   // Ignore nested context providers, just passthrough children
-  if (context) return <>{props.children}</>
+  if (context) return props.children
 
   return <Theme {...props} />
 }

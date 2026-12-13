@@ -1,4 +1,6 @@
-import { RenderBlocks } from '@homestuck/cms/blocks'
+import * as React from 'react'
+
+import { BlocksRenderer } from '@homestuck/cms/blocks'
 
 import { getCachedDocumentBySlug } from '#utils/getDocument'
 
@@ -9,7 +11,5 @@ type PageProps = {
 export async function Page({ slug }: PageProps) {
   const page = await getCachedDocumentBySlug('pages', slug)
 
-  const { layout = [] } = page ?? {}
-
-  return layout && layout?.length > 0 ? <RenderBlocks blocks={layout} /> : null
+  return page?.layout && page.layout?.length > 0 ? <BlocksRenderer blocks={page.layout} /> : null
 }

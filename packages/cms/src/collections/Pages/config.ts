@@ -17,9 +17,7 @@ import { revalidateCollection } from '#hooks/revalidateCollection'
 import { validateIsNotSelf } from '#hooks/validateIsNotSelf'
 import { t } from '#i18n'
 
-import { PAGES_HIERARCHY_ICON_COMPONENT_PATH } from './constants'
-
-// import { PAGES_HIERARCHY_ICON_COMPONENT_PATH } from './constants'
+import { PAGES_ICON_COMPONENT_PATH } from './constants'
 
 const sidebarFieldsGroup: UnnamedGroupField = {
   admin: {
@@ -73,6 +71,9 @@ export const Pages = {
     read: everyoneAccess,
   },
   admin: {
+    components: {
+      Icon: PAGES_ICON_COMPONENT_PATH,
+    },
     useAsTitle: 'title',
   },
   authorship: false,
@@ -92,12 +93,6 @@ export const Pages = {
     },
   ],
   hierarchy: {
-    admin: {
-      components: {
-        Icon: PAGES_HIERARCHY_ICON_COMPONENT_PATH,
-        SmallIcon: PAGES_HIERARCHY_ICON_COMPONENT_PATH,
-      },
-    },
     allowHasMany: false,
     parentFieldName: 'parentPage',
     slugField: 'slug',

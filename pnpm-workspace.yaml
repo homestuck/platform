@@ -7,14 +7,14 @@ catalog:
   '@commitlint/config-conventional': ^21.3.0
   '@commitlint/config-pnpm-scopes': ^21.3.0
   '@dotenvx/dotenvx': ^2.38.2
-  '@playwright/test': ^1.65.2
+  '@playwright/test': ^1.66.0
   '@shadcn/lint': ^0.2.5
   '@t3-oss/env-core': ^0.13.11
   '@terrazzo/cli': ^2.11.0
   '@turbo/gen': ^2.11.14
   '@types/node': ^26.6.12
   '@unpunnyfuns/swatchbook-addon': ^2.3.1
-  'chromatic': ^18.18.1
+  'chromatic': ^18.19.1
   'class-variance-authority': ^0.7.1
   'cn': ^0.5.2
   'colord': ^2.14.1
@@ -23,9 +23,9 @@ catalog:
   'eslint-plugin-regexp': ^3.3.3
   'graphql': ^16.15.0
   'inflection': ^3.0.2
-  'jsdom': ^31.0.1
+  'jsdom': ^31.1.0
   'lint-staged': ^17.7.0
-  'playwright': ^1.65.2
+  'playwright': ^1.66.0
   'postcss': ^8.5.34
   'remark-gfm': ^4.0.1
   'style-dictionary': ^5.8.0
@@ -40,22 +40,22 @@ catalogs:
     'next-sitemap': ^4.2.3
     'next-themes': ^0.4.6
   payload:
-    '@payloadcms/admin-bar': 4.0.0-beta.13
-    '@payloadcms/db-mongodb': 4.0.0-beta.13
-    '@payloadcms/graphql': 4.0.0-beta.13
-    '@payloadcms/next': 4.0.0-beta.13
-    '@payloadcms/richtext-lexical': 4.0.0-beta.13
-    '@payloadcms/plugin-form-builder': 4.0.0-beta.13
-    '@payloadcms/plugin-redirects': 4.0.0-beta.13
-    '@payloadcms/plugin-search': 4.0.0-beta.13
-    '@payloadcms/plugin-seo': 4.0.0-beta.13
-    '@payloadcms/storage-s3': 4.0.0-beta.13
-    '@payloadcms/transformer-sharp': 4.0.0-beta.13
-    '@payloadcms/translations': 4.0.0-beta.13
-    '@payloadcms/typescript-plugin': 4.0.0-beta.13
-    '@payloadcms/ui': 4.0.0-beta.13
+    '@payloadcms/admin-bar': 4.0.0-beta.14
+    '@payloadcms/db-mongodb': 4.0.0-beta.14
+    '@payloadcms/graphql': 4.0.0-beta.14
+    '@payloadcms/next': 4.0.0-beta.14
+    '@payloadcms/richtext-lexical': 4.0.0-beta.14
+    '@payloadcms/plugin-form-builder': 4.0.0-beta.14
+    '@payloadcms/plugin-redirects': 4.0.0-beta.14
+    '@payloadcms/plugin-search': 4.0.0-beta.14
+    '@payloadcms/plugin-seo': 4.0.0-beta.14
+    '@payloadcms/storage-s3': 4.0.0-beta.14
+    '@payloadcms/transformer-sharp': 4.0.0-beta.14
+    '@payloadcms/translations': 4.0.0-beta.14
+    '@payloadcms/typescript-plugin': 4.0.0-beta.14
+    '@payloadcms/ui': 4.0.0-beta.14
     'oxlint-plugin-payload': ^0.1.0
-    'payload': 4.0.0-beta.13
+    'payload': 4.0.0-beta.14
   react:
     '@base-ui/react': ^1.9.0
     '@testing-library/react': ^16.3.3
@@ -71,13 +71,13 @@ catalogs:
     'sonner': ^2.0.8
   storybook:
     '@storybook-community/storybook-dark-mode': ^8.0.0
-    '@storybook/addon-a11y': ^11.0.3
-    '@storybook/addon-docs': ^11.0.3
-    '@storybook/addon-links': ^11.0.3
-    '@storybook/addon-themes': ^11.0.3
-    '@storybook/addon-vitest': ^11.0.3
-    '@storybook/nextjs-vite': ^11.0.3
-    'storybook': ^11.0.3
+    '@storybook/addon-a11y': ^11.0.4
+    '@storybook/addon-docs': ^11.0.4
+    '@storybook/addon-links': ^11.0.4
+    '@storybook/addon-themes': ^11.0.4
+    '@storybook/addon-vitest': ^11.0.4
+    '@storybook/nextjs-vite': ^11.0.4
+    'storybook': ^11.0.4
   tailwindcss:
     '@tailwindcss/turbopack': ^4.3.5
     '@tailwindcss/vite': ^4.3.5
@@ -121,6 +121,11 @@ minimumReleaseAgeExclude:
   - vite
   - vite-plugin-*
   - vite-plus
+  - '@playwright/test@1.66.0'
+  - jsdom@31.1.0
+  - lru-cache@11.6.0
+  - playwright-core@1.66.0
+  - playwright@1.66.0
 nodeVersion: 26.14.0
 overrides:
   'storybook@*>vite-plus:peer': catalog:vite
@@ -139,3 +144,4 @@ versioning:
     'packages/*': alpha
   fixed:
     - ['packages/*']
+virtualStoreDirMaxLength: 120

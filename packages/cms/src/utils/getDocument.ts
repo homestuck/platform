@@ -47,6 +47,8 @@ export const getCachedDocumentBySlug = async <TSlug extends SlugInCollectionSlug
   depth?: number,
 ) => {
   'use cache'
+  const document = await getDocumentBySlug<TSlug>(collection, slug, depth)
   cacheTag(`${collection}.slug:${slug}`)
-  return await getDocumentBySlug<TSlug>(collection, slug, depth)
+  if (document) cacheTag(`${collection}:${document.id}`)
+  return document
 }

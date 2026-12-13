@@ -1,6 +1,6 @@
 'use client'
 import type { BlockElement } from '#blocks/types'
-import type { FormBlock } from '#payload.types'
+import type { FormBlock as FormBlockProps } from '#payload.types'
 import type { FormFieldBlock, Form as FormType } from '@payloadcms/plugin-form-builder/types'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 
@@ -13,7 +13,7 @@ import { Button } from '@homestuck/ui/button'
 
 import { getClientURL } from '#utils/getClientURL'
 
-import { formFields } from './fields'
+import { formFields } from '../fields'
 
 // export type FormBlock = {
 //   blockName?: string
@@ -23,7 +23,7 @@ import { formFields } from './fields'
 //   introContent?: SerializedEditorState
 // }
 
-export const Form: BlockElement<FormBlock> = (props) => {
+export const FormBlock: BlockElement<FormBlockProps> = (props) => {
   const { enableIntro, form: formFromProps, introContent } = props
 
   const {

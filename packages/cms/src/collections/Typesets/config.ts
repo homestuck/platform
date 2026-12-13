@@ -7,7 +7,7 @@ import { typesetField } from '#fields/typeset'
 import { t } from '#i18n'
 
 import { TYPESET_PREVIEW_FIELD_COMPONENT_PATH } from './constants'
-import { slugifyTypeset as slugify } from './utils/slugifyTypeset'
+import { slugifyTypeset as slugify } from './helpers/slugifyTypeset'
 
 const sidebarFieldsGroup: UnnamedGroupField = {
   admin: {

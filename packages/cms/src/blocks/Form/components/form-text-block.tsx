@@ -6,12 +6,19 @@ import type { FieldErrorsImpl, FieldValues, UseFormRegister } from 'react-hook-f
 import { Field, FieldError, FieldLabel } from '@homestuck/ui/field'
 import { Input } from '@homestuck/ui/input'
 
-export const Text: React.FC<
-  TextField & {
-    errors: Partial<FieldErrorsImpl>
-    register: UseFormRegister<FieldValues>
-  }
-> = ({ name, defaultValue, errors, label, register, required }) => {
+type FormTextBlockProps = TextField & {
+  errors: Partial<FieldErrorsImpl>
+  register: UseFormRegister<FieldValues>
+}
+
+export const FormTextBlock: React.FC<FormTextBlockProps> = ({
+  name,
+  defaultValue,
+  errors,
+  label,
+  register,
+  required,
+}) => {
   return (
     <Field>
       <FieldLabel htmlFor={name}>

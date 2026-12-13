@@ -4,7 +4,7 @@ import React from 'react'
 
 import { BLOCK_CATALOG } from './constants'
 
-export const RenderBlocks: React.FC<{
+export const BlocksRenderer: React.FC<{
   blocks?: BlockData[]
 }> = ({ blocks = [] }) => {
   const hasBlocks = blocks && Array.isArray(blocks) && blocks.length > 0

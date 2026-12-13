@@ -1,6 +1,6 @@
 import type { OxlintOverride } from 'vite-plus/lint'
 
-export const reactOverrides = {
+export const reactOxlintOverrides = {
   jsPlugins: ['eslint-plugin-react-you-might-not-need-an-effect'],
   plugins: ['jsx-a11y', 'react', 'react-perf'],
   rules: {
@@ -101,6 +101,12 @@ export const reactOverrides = {
 
     /* suspicious */
     'react/jsx-no-comment-textnodes': 'error',
+    'react/react-in-jsx-scope': 'off',
+    // #endregion
+
+    // #region React (Performance)
+    /* perf */
+    'react-perf/jsx-no-jsx-as-prop': 'off',
     // #endregion
 
     // #region react-you-might-not-need-an-effect

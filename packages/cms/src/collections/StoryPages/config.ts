@@ -21,10 +21,8 @@ import { updatedByField } from '#fields/updatedBy'
 import { validateIsInteger } from '#hooks/validateIsInteger'
 import { t } from '#i18n'
 
-import { STORY_PAGES_HIERARCHY_ICON_COMPONENT_PATH } from './constants'
-import { slugifyStoryPage } from './utils/slugifyStoryPage'
-
-// import { STORY_PAGES_HIERARCHY_ICON_COMPONENT_PATH } from './constants'
+import { STORY_PAGES_ICON_COMPONENT_PATH } from './constants'
+import { slugifyStoryPage } from './helpers/slugifyStoryPage'
 
 const layoutFieldsTab = {
   fields: [
@@ -96,6 +94,9 @@ export const StoryPages = {
     update: draftDocumentAccess,
   },
   admin: {
+    components: {
+      Icon: STORY_PAGES_ICON_COMPONENT_PATH,
+    },
     defaultColumns: ['title', 'pageNumber', 'updatedAt', 'publishedAt'],
     useAsTitle: 'title',
   },
@@ -113,12 +114,9 @@ export const StoryPages = {
   ],
   hierarchy: {
     admin: {
-      components: {
-        Icon: STORY_PAGES_HIERARCHY_ICON_COMPONENT_PATH,
-        SmallIcon: STORY_PAGES_HIERARCHY_ICON_COMPONENT_PATH,
-      },
       injectSidebarTab: false,
     },
+    allowHasMany: false,
     parentFieldName: 'parentStory',
     // @ts-expect-error --- PayloadCMS bug
     relationTo: ['stories'],

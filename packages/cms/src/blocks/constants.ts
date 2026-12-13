@@ -1,14 +1,14 @@
 import type { BlockCatalog } from './types'
 
-import { Archive as archive } from './Archive/Component'
-import { Form as formBlock } from './Form/Component'
-import { NavigationMenu as navigationMenu } from './NavigationMenu/Component'
-import { NavigationMenuDropdown as navigationMenuDropdown } from './NavigationMenu/Dropdown/Component'
-import { NavigationMenuLink as navigationMenuLink } from './NavigationMenu/Link/Component'
-import { NavigationMenuList as navigationMenuList } from './NavigationMenu/List/Component'
-import { RichText as richText } from './RichText/Component'
-import { Script as script } from './Script/Component'
-import { StoryPage as storyPageBlock } from './StoryPage/Component'
+import { ArchiveBlock as archive } from './Archive/components/archive-block'
+import { FormBlock as formBlock } from './Form/components/form-block'
+import { NavigationMenuBlock as navigationMenu } from './NavigationMenu/components/navigation-menu-block'
+import { NavigationMenuDropdownBlock as navigationMenuDropdown } from './NavigationMenu/components/navigation-menu-dropdown-block'
+import { NavigationMenuLinkBlock as navigationMenuLink } from './NavigationMenu/components/navigation-menu-link-block'
+import { NavigationMenuListBlock as navigationMenuList } from './NavigationMenu/components/navigation-menu-list-block'
+import { RichTextBlock as richText } from './RichText/components/rich-text-block'
+import { ScriptBlock as script } from './Script/components/script-block'
+import { StoryPageBlock as storyPageBlock } from './StoryPage/components/story-page-block'
 
 export const BLOCK_CATALOG = {
   archive,

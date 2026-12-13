@@ -8,7 +8,7 @@ import { slugField } from '#fields/slug'
 import { titleField } from '#fields/title'
 import { t } from '#i18n'
 
-import { FOLDERS_HIERARCHY_ICON_COMPONENT_PATH } from './constants'
+import { FOLDERS_ICON_COMPONENT_PATH } from './constants'
 
 export const Folders = {
   access: {
@@ -20,6 +20,9 @@ export const Folders = {
     validate: authenticatedAccess,
   },
   admin: {
+    components: {
+      Icon: FOLDERS_ICON_COMPONENT_PATH,
+    },
     group: 'Uploads',
     useAsTitle: 'name',
   },
@@ -40,10 +43,6 @@ export const Folders = {
   ],
   hierarchy: {
     admin: {
-      components: {
-        Icon: FOLDERS_HIERARCHY_ICON_COMPONENT_PATH,
-        SmallIcon: FOLDERS_HIERARCHY_ICON_COMPONENT_PATH,
-      },
       injectSidebarTab: false,
     },
     allowHasMany: false,

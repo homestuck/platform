@@ -5,9 +5,9 @@ import { Suspense } from 'react'
 import { getPayload } from 'payload'
 
 import { AdminBar } from '@homestuck/cms/components/admin-bar'
-import { WebsiteAppearance } from '@homestuck/cms/globals/WebsiteAppearance'
-import { WebsiteFooter } from '@homestuck/cms/globals/WebsiteFooter'
-import { WebsiteHeader } from '@homestuck/cms/globals/WebsiteHeader'
+import { WebsiteAppearance } from '@homestuck/cms/globals/WebsiteAppearance/components/website-appearance'
+import { WebsiteFooter } from '@homestuck/cms/globals/WebsiteFooter/components/website-footer'
+import { WebsiteHeader } from '@homestuck/cms/globals/WebsiteHeader/components/website-header'
 import { ThemeProvider } from '@homestuck/ui/providers/ThemeProvider'
 
 import configPromise from '#payload.config'

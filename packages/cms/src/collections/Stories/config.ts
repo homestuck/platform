@@ -13,7 +13,7 @@ import { slugField } from '#fields/slug'
 import { titleField } from '#fields/title'
 import { t } from '#i18n'
 
-import { STORIES_HIERARCHY_ICON_COMPONENT_PATH } from './constants'
+import { STORIES_ICON_COMPONENT_PATH } from './constants'
 
 const overviewFieldsTab: UnnamedTab = {
   fields: [
@@ -81,6 +81,9 @@ export const Stories = {
     update: draftDocumentAccess,
   },
   admin: {
+    components: {
+      Icon: STORIES_ICON_COMPONENT_PATH,
+    },
     useAsTitle: 'title',
   },
   fields: [
@@ -93,12 +96,6 @@ export const Stories = {
     },
   ],
   hierarchy: {
-    admin: {
-      components: {
-        Icon: STORIES_HIERARCHY_ICON_COMPONENT_PATH,
-        SmallIcon: STORIES_HIERARCHY_ICON_COMPONENT_PATH,
-      },
-    },
     allowHasMany: false,
     collectionSpecific: true,
     parentFieldName: 'parentStory',
