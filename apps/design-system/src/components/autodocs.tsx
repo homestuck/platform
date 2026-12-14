@@ -6,6 +6,6 @@ export const Autodocs = () => (
     <Subtitle />
     <Description />
     <Primary />
-    <Stories includePrimary={false} title={<></>} />
+    <Stories includePrimary={false} title={undefined} />
   </>
 )

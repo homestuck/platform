@@ -66,9 +66,9 @@ const meta = preview.meta({
   },
   args: { height: 'auto', width: 'auto' },
   render: ({ name, ...args }: SVGComponentProps & { name: SVGKey; variant?: never }) => {
-    if (!(name in catalog)) return <></>
+    if (!(name in catalog)) return <svg />
     const SVGComponent = catalog[name]?.Element
-    if (!SVGComponent) return <></>
+    if (!SVGComponent) return <svg />
     return <SVGComponent {...args} />
   },
   tags: ['!autodocs'],

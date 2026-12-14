@@ -20,7 +20,19 @@ export const Assets = {
     group: 'Uploads',
   },
   authorship: false,
-  fields: [createFolderField({ relationTo: 'folders' })],
+  fields: [
+    createFolderField({ relationTo: 'folders' }),
+    {
+      name: 'assetType',
+      options: [
+        {
+          label: 'Favicon',
+          value: 'favicon',
+        },
+      ],
+      type: 'select',
+    },
+  ],
   labels: {
     plural: t('collections:assets:labelPlural'),
     singular: t('collections:assets:labelSingular'),

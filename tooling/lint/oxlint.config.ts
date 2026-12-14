@@ -25,7 +25,8 @@ export default {
     '**/node_modules/',
     '**/next-env.d.ts',
     '**/pnpm-lock.yaml',
-    'payload.types.ts',
+    '**/src/payload.types.ts', // Auto-generated PayloadCMS typedef file
+    '**/src/app/(payload)/', // Auto-generated PayloadCMS admin panel directory
   ],
   jsPlugins: [
     'eslint-plugin-regexp',

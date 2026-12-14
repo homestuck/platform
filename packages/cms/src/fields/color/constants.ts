@@ -11,4 +11,4 @@ export const COLOR_FORMATS = [
 ] as const
 
 export const COLOR_FIELD_COMPONENT_PATH =
-  '@homestuck/cms/fields/color/components/color-field#ColorField' as const
+  '@homestuck/cms/admin/components/color-field#ColorField' as const

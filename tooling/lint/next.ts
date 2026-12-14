@@ -1,12 +1,8 @@
 import type { OxlintOverride } from 'vite-plus/lint'
 
-import { reactOxlintOverrides } from './react'
-
 export const nextOxlintOverrides = {
-  jsPlugins: reactOxlintOverrides.jsPlugins,
-  plugins: [...reactOxlintOverrides.plugins, 'nextjs'],
+  plugins: ['nextjs'],
   rules: {
-    ...reactOxlintOverrides.rules,
     // #region NextJS
     /* correctness */
     'nextjs/google-font-display': 'warn',

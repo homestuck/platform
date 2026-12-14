@@ -310,6 +310,10 @@
     },
     "website-settings": {
       "label": "Website Settings"
+    },
+    "website-templates": {
+      "description": "The initial values used to populate new documents in a collection.",
+      "label": "Website Templates"
     }
   },
   "plugin-seo": {

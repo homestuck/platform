@@ -1,7 +1,7 @@
 allowBuilds:
   esbuild: true
 catalog:
-  '@changesets/cli': ^3.1.0
+  '@changesets/cli': ^3.2.0
   '@chromatic-com/storybook': ^5.6.1
   '@commitlint/cli': ^21.3.0
   '@commitlint/config-conventional': ^21.3.0
@@ -23,14 +23,14 @@ catalog:
   'eslint-plugin-regexp': ^3.3.3
   'graphql': ^16.15.0
   'inflection': ^3.0.2
-  'jsdom': ^31.1.0
+  'jsdom': ^31.3.0
   'lint-staged': ^17.7.0
   'playwright': ^1.66.0
-  'postcss': ^8.5.34
+  'postcss': ^8.5.35
   'remark-gfm': ^4.0.1
   'style-dictionary': ^5.8.0
   'style-dictionary-utils': ^6.0.1
-  'tsx': ^4.23.15
+  'tsx': ^4.23.16
   'turbo': ^2.11.14
   'typescript': ^7.0.2
   'zod': ^4.6.7
@@ -63,21 +63,21 @@ catalogs:
     '@types/react-dom': ^19.3.0
     'babel-plugin-react-compiler': ^1.0.0
     'cmdk': ^1.1.1
-    'lucide-react': ^1.89.0
+    'lucide-react': ^1.91.0
     'react': ^19.3.1
-    'react-day-picker': ^10.0.2
+    'react-day-picker': ^10.0.3
     'react-dom': ^19.3.1
     'react-hook-form': ^7.93.0
     'sonner': ^2.0.8
   storybook:
     '@storybook-community/storybook-dark-mode': ^8.0.0
-    '@storybook/addon-a11y': ^11.0.4
-    '@storybook/addon-docs': ^11.0.4
-    '@storybook/addon-links': ^11.0.4
-    '@storybook/addon-themes': ^11.0.4
-    '@storybook/addon-vitest': ^11.0.4
-    '@storybook/nextjs-vite': ^11.0.4
-    'storybook': ^11.0.4
+    '@storybook/addon-a11y': ^11.0.5
+    '@storybook/addon-docs': ^11.0.5
+    '@storybook/addon-links': ^11.0.5
+    '@storybook/addon-themes': ^11.0.5
+    '@storybook/addon-vitest': ^11.0.5
+    '@storybook/nextjs-vite': ^11.0.5
+    'storybook': ^11.0.5
   tailwindcss:
     '@tailwindcss/turbopack': ^4.3.5
     '@tailwindcss/vite': ^4.3.5
@@ -99,6 +99,7 @@ minimumReleaseAgeExclude:
   - '@next/*'
   - '@oxfmt/*'
   - '@payloadcms/*'
+  - '@playwright/*'
   - '@storybook/*'
   - '@tailwindcss/*'
   - '@terrazzo/*'
@@ -109,11 +110,15 @@ minimumReleaseAgeExclude:
   - '@voidzero-dev/*'
   - chromatic
   - eslint-plugin-react-you-might-not-need-an-effect
+  - jsdom
+  - lru-cache
   - lucide-react
   - next
   - oxfmt
   - oxlint
   - payload
+  - playwright
+  - playwright-*
   - storybook
   - tailwindcss
   - turbo
@@ -121,14 +126,8 @@ minimumReleaseAgeExclude:
   - vite
   - vite-plugin-*
   - vite-plus
-  - '@playwright/test@1.66.0'
-  - jsdom@31.1.0
-  - lru-cache@11.6.0
-  - playwright-core@1.66.0
-  - playwright@1.66.0
 nodeVersion: 26.14.0
 overrides:
-  'storybook@*>vite-plus:peer': catalog:vite
   'vite@*': catalog:vite
   'vite-tsconfig-paths': next
   'vitest@*': catalog:vite

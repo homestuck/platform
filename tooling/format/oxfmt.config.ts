@@ -18,7 +18,10 @@ export default {
   endOfLine: 'lf',
   experimentalOperatorPosition: 'end',
   htmlWhitespaceSensitivity: 'css',
-  ignorePatterns: ['payload.types.ts'],
+  ignorePatterns: [
+    '**/src/payload.types.ts', // Auto-generated PayloadCMS typedef file
+    '**/src/app/(payload)/', // Auto-generated PayloadCMS admin panel directory
+  ],
   insertFinalNewline: true,
   jsdoc: {
     addDefaultToDescription: true,

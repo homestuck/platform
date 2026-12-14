@@ -3,11 +3,7 @@ import type { CustomTranslationsKeys, CustomTranslationsObject } from '#i18n/typ
 
 import { useTranslation } from '@payloadcms/ui'
 
-export const GlobalDescription = ({
-  translationKey,
-}: {
-  translationKey: CustomTranslationsKeys
-}) => {
+export const Description = ({ translationKey }: { translationKey: CustomTranslationsKeys }) => {
   const { t } = useTranslation<CustomTranslationsObject, CustomTranslationsKeys>()
 
   return t(translationKey)

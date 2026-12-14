@@ -16,7 +16,9 @@ describe('API', () => {
   it('fetches users', async () => {
     const users = await payload.find({
       collection: 'users',
+      depth: 0,
       overrideAccess: true,
+      select: {},
     })
     expect(users).toBeDefined()
   })

@@ -21,13 +21,13 @@
     "#utils/*": "./src/utils/*.ts"
   },
   "exports": {
+    "./admin/components/*": "./src/admin/components/*.tsx",
     "./payload.config": "./src/payload.config.ts",
     "./payload.types": "./src/payload.types.ts",
     "./blocks": "./src/blocks/blocks-renderer.tsx",
     "./blocks/*": "./src/blocks/*.tsx",
     "./collections/*": "./src/collections/*.tsx",
     "./components/*": "./src/components/*.tsx",
-    "./fields/*": "./src/fields/*.tsx",
     "./globals/*": "./src/globals/*.tsx",
     "./styles/*": "./src/styles/*"
   },

@@ -2,42 +2,41 @@ import { defineConfig } from 'vite-plus'
 
 import oxfmtConfig from '@homestuck/format-config'
 import oxlintConfig from '@homestuck/lint-config'
+import { payloadOxlintOverrides } from '@homestuck/lint-config/payload'
+import { reactOxlintOverrides } from '@homestuck/lint-config/react'
 
 import { nextOxlintOverrides } from './tooling/lint/next'
 
 export default defineConfig({
-  fmt: {
-    ...oxfmtConfig,
-    ignorePatterns: [...oxfmtConfig.ignorePatterns, 'apps/web/src/app/(payload)/**'],
-  },
+  fmt: oxfmtConfig,
   lint: {
     ...oxlintConfig,
-    ignorePatterns: [...oxlintConfig.ignorePatterns, 'apps/web/src/app/(payload)/**'],
     options: { reportUnusedDisableDirectives: 'warn', typeAware: true, typeCheck: true },
     overrides: [
+      // Enforce kebab case filenames within component libraries/directories
       {
-        files: ['packages/cms/src/**'],
-        jsPlugins: [{ name: 'payload', specifier: 'oxlint-plugin-payload' }],
+        files: ['{packages,apps}/**/components/**'],
         rules: {
-          'payload/no-find-without-depth': 'error',
-          'payload/no-find-without-select': 'error',
-          'payload/no-missing-override-access': 'error',
-          'payload/prefer-explicit-populate': 'error',
-          'payload/require-user-with-override-false': 'error',
+          'unicorn/filename-case': [
+            'error',
+            {
+              case: 'kebabCase',
+              ignore: ['^.*DOM.*$', '^.*URL.*$', '^.*CSS.*$', '^.*HTML.*$'],
+            },
+          ],
         },
       },
       {
-        files: ['apps/design-system', 'apps/web/**', 'packages/cms/**', 'packages/ui/**'],
-        ...nextOxlintOverrides,
+        files: ['apps/design-system/**', 'apps/web/**', 'packages/cms/**', 'packages/ui/**'],
+        ...reactOxlintOverrides,
         rules: {
-          ...nextOxlintOverrides.rules,
+          ...reactOxlintOverrides.rules,
           // Temporarily disabling these rules
           'jsx-a11y/anchor-is-valid': 'off',
           'jsx-a11y/click-events-have-key-events': 'off',
           'jsx-a11y/interactive-supports-focus': 'off',
           'jsx-a11y/no-noninteractive-element-interactions': 'off',
           'jsx-a11y/prefer-tag-over-role': 'off',
-          'nextjs/inline-script-id': 'off',
           'react-perf/jsx-no-new-array-as-prop': 'off',
           'react-perf/jsx-no-new-function-as-prop': 'off',
           'react-perf/jsx-no-new-object-as-prop': 'off',
@@ -51,21 +50,19 @@ export default defineConfig({
           'react/no-object-type-as-default-prop': 'off',
           'react/set-state-in-effect': 'off',
         },
-
-        // rules: { 'shadcn/no-restyle': 'off' },
       },
-      // Enforce kebab case filenames within component libraries
       {
-        files: ['{packages,apps}/**/components/**'],
+        files: ['apps/design-system/**', 'apps/web/**', 'packages/cms/**', 'packages/ui/**'],
+        ...nextOxlintOverrides,
         rules: {
-          'unicorn/filename-case': [
-            'error',
-            {
-              case: 'kebabCase',
-              ignore: ['^.*DOM.*$', '^.*URL.*$', '^.*CSS.*$', '^.*HTML.*$'],
-            },
-          ],
+          ...nextOxlintOverrides.rules,
+          // Temporarily disabling these rules
+          'nextjs/inline-script-id': 'off',
         },
+      },
+      {
+        files: ['apps/web/**', 'packages/cms/src/**'],
+        ...payloadOxlintOverrides,
       },
     ],
     rules: {

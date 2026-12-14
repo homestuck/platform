@@ -1,1 +1,1 @@
-export const PAGES_ICON_COMPONENT_PATH = '@homestuck/cms/components/admin/icons#PageIcon' as const
+export const PAGES_ICON_COMPONENT_PATH = '@homestuck/cms/admin/components/icons#PageIcon' as const

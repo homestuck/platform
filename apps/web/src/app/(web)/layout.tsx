@@ -20,6 +20,12 @@ const getWebsiteMetadata = async () => {
     config: configPromise,
   })
   const websiteMetadata = await payload.findGlobal({
+    depth: 0,
+    overrideAccess: true,
+    select: {
+      description: true,
+      title: true,
+    },
     slug: 'website-metadata',
   })
   return websiteMetadata

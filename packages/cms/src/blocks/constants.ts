@@ -20,4 +20,4 @@ export const BLOCK_CATALOG = {
   richText,
   script,
   storyPageBlock,
-} as const satisfies BlockCatalog
+} as const satisfies Omit<BlockCatalog, 'templateVariable'>

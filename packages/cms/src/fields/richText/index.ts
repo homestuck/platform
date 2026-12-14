@@ -18,6 +18,7 @@ export const richTextField: RichTextField = ({
 } = {}) =>
   deepMerge<PayloadRichTextField>(
     {
+      admin: {},
       editor: lexicalEditor({
         features: ({ rootFeatures }) => [...rootFeatures, ...editorFeaturesOverrides],
       }),

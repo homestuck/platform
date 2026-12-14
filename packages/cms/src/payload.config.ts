@@ -4,7 +4,6 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
-import { sharpTransformer } from '@payloadcms/transformer-sharp'
 import { buildConfig, deepMerge } from 'payload'
 
 import { env as payloadEnv } from '@homestuck/env/payload'
@@ -18,6 +17,7 @@ import { localization, i18nConfig as i18n } from './i18n/config'
 import { jobsConfig as jobs } from './jobs/config'
 import { pluginConfigs as plugins } from './plugins/config'
 import { storageConfigs as storage } from './storage/config'
+import { uploadConfig as upload } from './upload/config'
 import { getServerURL } from './utils/getServerURL'
 
 // oxlint-disable-next-line unicorn/prefer-import-meta-properties
@@ -55,54 +55,7 @@ export const payloadConfig = (overrides: Partial<Config> = {}) =>
         typescript: {
           outputFile: path.resolve(dirname, 'payload.types.ts'),
         },
-        upload: {
-          transformers: [
-            sharpTransformer({
-              collections: {
-                icons: {
-                  variants: [
-                    {
-                      height: 16,
-                      name: '16x16',
-                      position: 'centre',
-                      width: 16,
-                    },
-                    {
-                      height: 32,
-                      name: '32x32',
-                      position: 'centre',
-                      width: 32,
-                    },
-                    {
-                      height: 48,
-                      name: '48x48',
-                      position: 'centre',
-                      width: 48,
-                    },
-                    {
-                      height: 180,
-                      name: 'apple-touch-icon-180x180',
-                      position: 'centre',
-                      width: 180,
-                    },
-                    {
-                      height: 192,
-                      name: 'android-chrome-192x192',
-                      position: 'centre',
-                      width: 192,
-                    },
-                    {
-                      height: 512,
-                      name: 'android-chrome-512x512',
-                      position: 'centre',
-                      width: 512,
-                    },
-                  ],
-                },
-              },
-            }),
-          ],
-        },
+        upload,
       } satisfies Config,
       overrides,
     ),

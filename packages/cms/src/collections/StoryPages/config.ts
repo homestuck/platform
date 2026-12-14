@@ -1,10 +1,4 @@
-import type {
-  CollectionConfig,
-  NamedTab,
-  NumberField,
-  UnnamedGroupField,
-  UnnamedTab,
-} from 'payload'
+import type { CollectionConfig, NamedTab, NumberField, UnnamedGroupField } from 'payload'
 
 import { createFolderField } from 'payload'
 
@@ -28,12 +22,23 @@ const layoutFieldsTab = {
   fields: [
     richTextField({
       overrides: {
-        name: 'layout',
+        name: 'header',
+      },
+    }),
+    richTextField({
+      overrides: {
+        name: 'content',
+      },
+    }),
+    richTextField({
+      overrides: {
+        name: 'footer',
       },
     }),
   ],
   label: t('tabs:layout:label'),
-} as const satisfies UnnamedTab
+  name: 'layout',
+} as const satisfies NamedTab
 
 const navigationFieldsTab = {
   fields: [],

@@ -147,6 +147,17 @@ export type LexicalNodes_7262A34B =
   | SerializedLineBreakNode
   | SerializedParagraphNode<LexicalNodes_7262A34B>
   | SerializedHeadingNode<LexicalNodes_7262A34B>;
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LexicalNodes_2E039E83".
+ */
+export type LexicalNodes_2E039E83 =
+  | SerializedTextNode
+  | SerializedTabNode
+  | SerializedLineBreakNode
+  | SerializedParagraphNode<LexicalNodes_2E039E83>
+  | SerializedInlineBlockNode<TemplateVariableBlock>
+  | SerializedHeadingNode<LexicalNodes_2E039E83>;
 
 export interface Config {
   auth: {
@@ -162,6 +173,7 @@ export interface Config {
     richText: RichTextBlock;
     script: ScriptBlock;
     storyPageBlock: StoryPageBlock;
+    templateVariable: TemplateVariableBlock_9D90C9C5;
   };
   collections: {
     assets: Asset;
@@ -234,6 +246,7 @@ export interface Config {
     'website-appearance': WebsiteAppearance;
     'website-header': WebsiteHeader;
     'website-footer': WebsiteFooter;
+    'website-templates': WebsiteTemplates;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
@@ -241,6 +254,7 @@ export interface Config {
     'website-appearance': WebsiteAppearanceSelect<false> | WebsiteAppearanceSelect<true>;
     'website-header': WebsiteHeaderSelect<false> | WebsiteHeaderSelect<true>;
     'website-footer': WebsiteFooterSelect<false> | WebsiteFooterSelect<true>;
+    'website-templates': WebsiteTemplatesSelect<false> | WebsiteTemplatesSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'en-US';
@@ -427,6 +441,7 @@ export interface Folder {
 export interface Asset {
   id: string;
   parent?: (string | null) | Folder;
+  assetType?: 'favicon' | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -515,76 +530,6 @@ export interface Icon {
     prefix?: string | null;
     _objectKey?: string | null;
     _stored?: boolean | null;
-  };
-  focalX?: number | null;
-  focalY?: number | null;
-  variants?: {
-    '16x16'?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-      prefix?: string | null;
-      _objectKey?: string | null;
-      _stored?: boolean | null;
-    };
-    '32x32'?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-      prefix?: string | null;
-      _objectKey?: string | null;
-      _stored?: boolean | null;
-    };
-    '48x48'?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-      prefix?: string | null;
-      _objectKey?: string | null;
-      _stored?: boolean | null;
-    };
-    'apple-touch-icon-180x180'?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-      prefix?: string | null;
-      _objectKey?: string | null;
-      _stored?: boolean | null;
-    };
-    'android-chrome-192x192'?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-      prefix?: string | null;
-      _objectKey?: string | null;
-      _stored?: boolean | null;
-    };
-    'android-chrome-512x512'?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-      prefix?: string | null;
-      _objectKey?: string | null;
-      _stored?: boolean | null;
-    };
   };
 }
 /**
@@ -684,7 +629,11 @@ export interface StoryPage {
     relationTo: 'users';
     value: string | User;
   } | null;
-  layout?: LexicalRichText<LexicalNodes_7262A34B> | null;
+  layout?: {
+    header?: LexicalRichText<LexicalNodes_7262A34B> | null;
+    content?: LexicalRichText<LexicalNodes_7262A34B> | null;
+    footer?: LexicalRichText<LexicalNodes_7262A34B> | null;
+  };
   navigation?: {};
   updatedAt: string;
   createdAt: string;
@@ -971,6 +920,19 @@ export interface StoryPageBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'storyPageBlock';
+}
+/**
+ * Multiple blocks resolve to the `TemplateVariableBlock` interface with different fields, so a content hash is appended to keep the generated types stable and unambiguous. Set a unique `interfaceName` on the block to choose the name yourself. See https://payloadcms.com/docs/typescript/generating-types#block-interface-name-collisions
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TemplateVariableBlock_9D90C9C5".
+ */
+export interface TemplateVariableBlock_9D90C9C5 {
+  fieldPath?: string | null;
+  value?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'templateVariable';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1514,6 +1476,7 @@ export interface PayloadMigration {
  */
 export interface AssetsSelect<T extends boolean = true> {
   parent?: T;
+  assetType?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;
@@ -1633,90 +1596,6 @@ export interface IconsSelect<T extends boolean = true> {
         prefix?: T;
         _objectKey?: T;
         _stored?: T;
-      };
-  focalX?: T;
-  focalY?: T;
-  variants?:
-    | T
-    | {
-        '16x16'?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-              prefix?: T;
-              _objectKey?: T;
-              _stored?: T;
-            };
-        '32x32'?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-              prefix?: T;
-              _objectKey?: T;
-              _stored?: T;
-            };
-        '48x48'?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-              prefix?: T;
-              _objectKey?: T;
-              _stored?: T;
-            };
-        'apple-touch-icon-180x180'?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-              prefix?: T;
-              _objectKey?: T;
-              _stored?: T;
-            };
-        'android-chrome-192x192'?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-              prefix?: T;
-              _objectKey?: T;
-              _stored?: T;
-            };
-        'android-chrome-512x512'?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-              prefix?: T;
-              _objectKey?: T;
-              _stored?: T;
-            };
       };
 }
 /**
@@ -1855,7 +1734,13 @@ export interface StoryPagesSelect<T extends boolean = true> {
   publishedAt?: T;
   createdBy?: T;
   updatedBy?: T;
-  layout?: T;
+  layout?:
+    | T
+    | {
+        header?: T;
+        content?: T;
+        footer?: T;
+      };
   navigation?: T | {};
   updatedAt?: T;
   createdAt?: T;
@@ -2287,14 +2172,6 @@ export interface WebsiteMetadata {
   title: string;
   description: string;
   image?: (string | null) | Asset;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (string | null) | Asset;
-  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2409,6 +2286,21 @@ export interface WebsiteFooter {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "website-templates".
+ */
+export interface WebsiteTemplates {
+  id: string;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+  storyTemplate?: {
+    richText?: LexicalRichText<LexicalNodes_2E039E83> | null;
+  };
+  storyPageTemplate?: {
+    layout?: {};
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
 export interface PayloadJobsStat {
@@ -2434,13 +2326,6 @@ export interface WebsiteMetadataSelect<T extends boolean = true> {
   title?: T;
   description?: T;
   image?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2560,6 +2445,25 @@ export interface WebsiteFooterSelect<T extends boolean = true> {
   layout?: T | {};
   updatedAt?: T;
   createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "website-templates_select".
+ */
+export interface WebsiteTemplatesSelect<T extends boolean = true> {
+  createdAt?: T;
+  updatedAt?: T;
+  storyTemplate?:
+    | T
+    | {
+        richText?: T;
+      };
+  storyPageTemplate?:
+    | T
+    | {
+        layout?: T | {};
+      };
   globalType?: T;
 }
 /**
@@ -2745,6 +2649,16 @@ export interface TaskSchedulePublish {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TemplateVariableBlock".
+ */
+export interface TemplateVariableBlock {
+  id: string;
+  blockType: 'templateVariable';
+  fieldPath?: string | null;
+  value?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {
@@ -2822,6 +2736,20 @@ export interface LexicalRichText<TNode> {
     version: number;
   };
 }
+
+export type SerializedBlockNode<TFields extends { blockType: string }> = TFields extends unknown ? {
+  type: 'block';
+  format: LexicalElementFormat;
+  /** @deprecated Ignored when loading. Typed as required only to match Lexical's types: rich text sent through the API, CLI or MCP may not contain it. */
+  version: number;
+  fields: { id: string; blockName?: string | null } & Omit<TFields, 'id' | 'blockName'>;
+} : never;
+export type SerializedInlineBlockNode<TFields extends { blockType: string }> = TFields extends unknown ? {
+  type: 'inlineBlock';
+  /** @deprecated Ignored when loading. Typed as required only to match Lexical's types: rich text sent through the API, CLI or MCP may not contain it. */
+  version: number;
+  fields: { id: string } & Omit<TFields, 'id'>;
+} : never;
 
 
 declare module 'payload' {

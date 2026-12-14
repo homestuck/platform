@@ -45,7 +45,7 @@ export const WebsiteMetadata = {
     MetaDescriptionField({
       hasGenerateFn: false,
       overrides: {
-        defaultValue: 'Default description for a PayloadCMS Website.',
+        defaultValue: 'A boilerplate PayloadCMS Website.',
         required: true,
       },
     }),
