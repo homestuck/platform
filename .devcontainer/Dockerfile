@@ -13,7 +13,7 @@ RUN sudo apt-get update \
 RUN sudo curl -fsSL https://ohmyposh.dev/install.sh \
   | sudo bash -s -- -d /usr/local/bin
 
-COPY theme.omp.json /usr/local/share/theme.omp.json
+COPY .devcontainer/theme.omp.json /usr/local/share/theme.omp.json
 
 RUN echo 'eval "$(oh-my-posh init zsh --config '\''/usr/local/share/theme.omp.json'\'')"' >> ~/.zshrc
 

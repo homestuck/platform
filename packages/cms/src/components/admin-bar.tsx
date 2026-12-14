@@ -51,7 +51,6 @@ export const AdminBar: React.FC<{
           collectionSlug={collection}
           logo={<Title />}
           onAuthChange={onAuthChange}
-          // oxlint-disable-next-line typescript/strict-void-return
           onPreviewExit={async () => {
             await fetch('/preview?action=exit')
             router.push('/')

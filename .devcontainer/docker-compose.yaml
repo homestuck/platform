@@ -1,20 +1,43 @@
 services:
   app:
-    build:
-      context: ..
-      dockerfile: .devcontainer/Dockerfile
-    volumes:
-      # Syncs your codebase workspace
-      - ..:/workspace:cached
-      # Persists the pnpm 12 high-performance cache store
-      - pnpm-store:/node_modules/.pnpm-store
-    # Set the working directory inside the container
-    working_dir: /workspaces/${localWorkspaceFolderBasename}
-    # environment:
-    #   # Explicitly state the exact path to align with pnpm v12 architecture
-    #   - PNPM_CONFIG_STORE_DIR=/workspace/node_modules/.pnpm-store
-
+    # build:
+    #   context: ..
+    #   dockerfile: .devcontainer/Dockerfile
+    image: ghcr.io/voidzero-dev/vite-plus:latest
+    user: vp
     # Overrides default command so things don't shut down after the process ends.
     command: sleep infinity
+    #   # Explicitly state the exact path to align with pnpm v12 architecture
+    #   - PNPM_CONFIG_STORE_DIR=/workspace/node_modules/.pnpm-store
+    depends_on:
+      - mongo
+    environment:
+      PNPM_STORE_DIR: /home/vp/.local/share/pnpm/store
+      MONGODB_URI: mongodb://root:password@mongo:27017/platform?authSource=admin
+    volumes:
+      # Syncs your codebase workspace
+      - ..:/workspaces/platform:cached
+      # Persists the pnpm 12 high-performance cache store
+      - pnpm-store:/home/vp/.local/share/pnpm/store
+      - vp-cache:/home/vp/.vite-plus
+
+  mongo:
+    image: mongo:latest
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: platform
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--eval', "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
 volumes:
+  mongo-data:
   pnpm-store:
+  vp-cache:

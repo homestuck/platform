@@ -1,17 +1,19 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the
 // README at: https://github.com/devcontainers/templates/tree/main/src/docker-outside-of-docker
 {
-  "name": "Vite+ Monorepo",
-  "dockerFile": "Dockerfile",
+  "name": "Vite+ & MongoDB Monorepo",
+  "dockerComposeFile": "docker-compose.yaml",
+  "workspaceFolder": "/workspaces/platform",
   "remoteUser": "vp",
+  "service": "app",
   "features": {
     "ghcr.io/devcontainers/features/git:1": {},
-    "ghcr.io/stuartleeks/dev-container-features/shell-history:0": {},
-    "ghcr.io/devcontainers-extra/features/act:1": {},
-    "ghcr.io/devcontainers-extra/features/zsh-plugins:0": {
-      "omzPlugins": "https://github.com/zsh-users/zsh-autosuggestions",
-      "plugins": "ssh-agent"
-    }
+    // "ghcr.io/stuartleeks/dev-container-features/shell-history:0": {},
+    "ghcr.io/devcontainers-extra/features/act:1": {}
+    // "ghcr.io/devcontainers-extra/features/zsh-plugins:0": {
+    //   "omzPlugins": "https://github.com/zsh-users/zsh-autosuggestions",
+    //   "plugins": "ssh-agent"
+    // }
   },
   "mounts": [
     "source=pnpm-store-cache,target=/home/vp/.local/share/pnpm/store,type=volume",
@@ -29,10 +31,12 @@
         "mikestead.dotenv",
         "GitHub.codespaces",
         "GitHub.vscode-pull-request-github",
+        "github.vscode-github-actions",
         "yzhang.markdown-all-in-one",
         "DavidAnson.vscode-markdownlint",
         "PKief.material-icon-theme",
         "unifiedjs.vscode-mdx",
+        "mongodb.mongodb-vscode",
         "oxc.oxc-vscode",
         "ms-playwright.playwright",
         "YoavBls.pretty-ts-errors",
@@ -49,9 +53,7 @@
       }
     }
   },
-  // Configure tool-specific properties.
-  // "dockerComposeFile": ["docker-compose.yaml"],
-  "forwardPorts": [3000, 5173, 6006],
+  "forwardPorts": [3000, 5173, 6006, 27017],
   "portsAttributes": {
     "3000": {
       "label": "Next.js application port",
@@ -63,6 +65,10 @@
     },
     "6006": {
       "label": "Storybook application port",
+      "onAutoForward": "notify"
+    },
+    "27017": {
+      "label": "MongoDB port",
       "onAutoForward": "notify"
     }
   },

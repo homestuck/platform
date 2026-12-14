@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "payload build",
-    "dev": "next dev",
+    "dev": "next dev -H 0.0.0.0",
     "devsafe": "rm -rf .next && next dev",
     "format": "vp fmt",
     "generate:importmap": "payload generate:importmap",

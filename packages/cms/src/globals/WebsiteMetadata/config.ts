@@ -37,11 +37,17 @@ export const WebsiteMetadata = {
     MetaTitleField({
       hasGenerateFn: false,
       overrides: {
+        defaultValue: 'PayloadCMS Website',
         minLength: 1,
+        required: true,
       },
     }),
     MetaDescriptionField({
       hasGenerateFn: false,
+      overrides: {
+        defaultValue: 'Default description for a PayloadCMS Website.',
+        required: true,
+      },
     }),
     MetaImageField({
       hasGenerateFn: false,

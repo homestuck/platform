@@ -2284,9 +2284,17 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface WebsiteMetadata {
   id: string;
   favicon?: (string | null) | Icon;
-  title?: string | null;
-  description?: string | null;
+  title: string;
+  description: string;
   image?: (string | null) | Asset;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Asset;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2426,6 +2434,13 @@ export interface WebsiteMetadataSelect<T extends boolean = true> {
   title?: T;
   description?: T;
   image?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
