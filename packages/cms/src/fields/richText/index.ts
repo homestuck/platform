@@ -1,4 +1,4 @@
-import type { FeatureProviderServer } from '@payloadcms/richtext-lexical'
+import type { FeatureProviderServer, LexicalEditorArgs } from '@payloadcms/richtext-lexical'
 import type { RichTextField as PayloadRichTextField } from 'payload'
 
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
@@ -9,11 +9,13 @@ export type RichTextField = (args?: Args) => PayloadRichTextField
 type Args = {
   // oxlint-disable-next-line typescript/no-explicit-any
   editorFeaturesOverrides?: FeatureProviderServer<any, any, any>[]
+  lexicalEditorOverrides?: Partial<LexicalEditorArgs>
   overrides?: Partial<PayloadRichTextField>
 }
 
 export const richTextField: RichTextField = ({
   editorFeaturesOverrides = [],
+  lexicalEditorOverrides = {},
   overrides = {},
 } = {}) =>
   deepMerge<PayloadRichTextField>(
@@ -21,6 +23,7 @@ export const richTextField: RichTextField = ({
       admin: {},
       editor: lexicalEditor({
         features: ({ rootFeatures }) => [...rootFeatures, ...editorFeaturesOverrides],
+        ...lexicalEditorOverrides,
       }),
       label: false,
       localized: false,

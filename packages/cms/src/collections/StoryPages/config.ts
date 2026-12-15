@@ -1,5 +1,12 @@
-import type { CollectionConfig, NamedTab, NumberField, UnnamedGroupField } from 'payload'
+import type {
+  CollectionConfig,
+  NamedTab,
+  NumberField,
+  UnnamedGroupField,
+  UnnamedTab,
+} from 'payload'
 
+import { BlocksFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { createFolderField } from 'payload'
 
 import { authenticatedAccess } from '#access/authenticated'
@@ -15,30 +22,72 @@ import { updatedByField } from '#fields/updatedBy'
 import { validateIsInteger } from '#hooks/validateIsInteger'
 import { t } from '#i18n'
 
-import { STORY_PAGES_ICON_COMPONENT_PATH } from './constants'
+import {
+  STORY_PAGES_ICON_COMPONENT_PATH,
+  STORY_PAGES_LAYOUT_BEFORE_INPUT_COMPONENT_PATH,
+  STORY_PAGES_LAYOUT_VIEWS_PATH,
+} from './constants'
 import { slugifyStoryPage } from './helpers/slugifyStoryPage'
+import { populateComputedTitle } from './hooks/populateComputedTitle'
 
 const layoutFieldsTab = {
   fields: [
+    // {
+    //   defaultValue: 'auto',
+    //   name: 'containerSize',
+    //   type: 'text',
+    // },
+    // {
+    //   fields: [
+    //     {
+    //       name: 'parentContainerSize',
+    //       required: true,
+    //       type: 'text',
+    //     },
+    //     {
+    //       name: 'containerSize',
+    //       required: true,
+    //       type: 'text',
+    //     },
+    //   ],
+    //   label: 'Additional Container Sizes',
+    //   name: 'containerSizeOverrides',
+    //   type: 'array',
+    // },
     richTextField({
       overrides: {
-        name: 'header',
-      },
-    }),
-    richTextField({
-      overrides: {
-        name: 'content',
-      },
-    }),
-    richTextField({
-      overrides: {
-        name: 'footer',
+        admin: {
+          components: {
+            beforeInput: [STORY_PAGES_LAYOUT_BEFORE_INPUT_COMPONENT_PATH],
+          },
+        },
+        defaultValue: {},
+        editor: lexicalEditor({
+          admin: {
+            hideAddBlockButton: true,
+            hideDraggableBlockElement: true,
+            hideGutter: true,
+            hideInsertParagraphAtEnd: true,
+          },
+          features: () => [
+            BlocksFeature({
+              blocks: ['storyPageBlock'],
+              inlineBlocks: [],
+            }),
+            // FixedToolbarFeature({
+            //   applyToFocusedEditor: true,
+            //   disableIfParentHasFixedToolbar: true,
+            // }),
+          ],
+          views: STORY_PAGES_LAYOUT_VIEWS_PATH,
+        }),
+        name: 'layout',
       },
     }),
   ],
   label: t('tabs:layout:label'),
-  name: 'layout',
-} as const satisfies NamedTab
+  // name: 'layout',
+} as const satisfies UnnamedTab
 
 const navigationFieldsTab = {
   fields: [],
@@ -102,11 +151,23 @@ export const StoryPages = {
     components: {
       Icon: STORY_PAGES_ICON_COMPONENT_PATH,
     },
-    defaultColumns: ['title', 'pageNumber', 'updatedAt', 'publishedAt'],
-    useAsTitle: 'title',
+    defaultColumns: ['computedTitle', 'pageNumber', 'updatedAt', 'publishedAt'],
+    group: false,
+    useAsTitle: 'computedTitle',
   },
   fields: [
     titleField(),
+    {
+      admin: {
+        hidden: true,
+        readOnly: true,
+      },
+      hooks: {
+        afterRead: [populateComputedTitle],
+      },
+      name: 'computedTitle',
+      type: 'text',
+    },
     createFolderField({
       relationTo: 'stories',
       required: true,

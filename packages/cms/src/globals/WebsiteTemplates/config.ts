@@ -33,7 +33,30 @@ const storyTemplateTab: NamedTab = {
 const storyPageTemplateTab: NamedTab = {
   fields: [
     {
-      fields: [],
+      fields: [
+        {
+          blocks: ['storyPageHeader'],
+          maxRows: 1,
+          minRows: 1,
+          name: 'header',
+          type: 'blocks',
+        },
+        {
+          blocks: ['storyPageContent'],
+          maxRows: 1,
+          minRows: 1,
+          name: 'content',
+          type: 'blocks',
+        },
+        {
+          blocks: ['storyPageFooter'],
+          maxRows: 1,
+          minRows: 1,
+          name: 'footer',
+          type: 'blocks',
+        },
+      ],
+      label: false,
       name: 'layout',
       type: 'group',
     },

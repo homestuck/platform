@@ -42,7 +42,7 @@ const sidebarFieldsGroup: UnnamedGroupField = {
 const layoutFieldsTab = {
   fields: [
     {
-      blocks: ['richText', 'formBlock'],
+      blocks: ['richText', 'formBlock', 'storyPageBlock'],
       name: 'layout',
       type: 'blocks',
     },

@@ -10,7 +10,7 @@ import {
 } from './NavigationMenu/config'
 import { RichText } from './RichText/config'
 import { Script } from './Script/config'
-import { StoryPage } from './StoryPage/config'
+import { StoryPage, StoryPageHeader, StoryPageContent, StoryPageFooter } from './StoryPage/config'
 import { TemplateVariable } from './TemplateVariable/config'
 
 export const blockConfigs = [
@@ -23,6 +23,9 @@ export const blockConfigs = [
   RichText,
   Script,
   StoryPage,
+  StoryPageHeader,
+  StoryPageContent,
+  StoryPageFooter,
   TemplateVariable,
 ] as const satisfies Block[]
 

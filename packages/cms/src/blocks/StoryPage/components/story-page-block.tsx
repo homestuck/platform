@@ -1,6 +1,10 @@
 import type { BlockElement } from '#blocks/types'
 import type { StoryPageBlock as StoryPageBlockProps } from '#payload.types'
 
-export const StoryPageBlock: BlockElement<StoryPageBlockProps> = () => {
-  return <div></div>
-}
+import { Card } from '@homestuck/ui/card'
+
+import { RichText } from '#components/rich-text'
+
+export const StoryPageBlock: BlockElement<StoryPageBlockProps> = ({ layout }) => (
+  <Card>{layout && <RichText data={layout} />}</Card>
+)

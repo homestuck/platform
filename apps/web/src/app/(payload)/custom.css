@@ -10,3 +10,7 @@
   --text-mono-family: "Consolas";
   --font-family-mono: "Consolas";
 }
+
+.table {
+  display: block;
+}

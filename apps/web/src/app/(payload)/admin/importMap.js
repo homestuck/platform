@@ -13,6 +13,9 @@ import { StoryIcon as StoryIcon_f8436ca71dc8ce59934f095c7fcf1762 } from '@homest
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
+import { storyPageViews as storyPageViews_abc2d7a7d062d08fa714cbafa780317a } from '@homestuck/cms/collections/StoryPages/views'
+import { BlocksFeatureClient as BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { IndentFeatureClient as IndentFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { AlignFeatureClient as AlignFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { HeadingFeatureClient as HeadingFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
@@ -23,16 +26,19 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { StoryPageHeaderLexicalBlock as StoryPageHeaderLexicalBlock_37d687c2dbc4b05db70eb99593aa1c36 } from '@homestuck/cms/blocks/StoryPage/components/story-page-header-lexical-block'
+import { StoryPageContentLexicalBlock as StoryPageContentLexicalBlock_30f97fe06101cae4ddb58685469c8a83 } from '@homestuck/cms/blocks/StoryPage/components/story-page-content-lexical-block'
+import { StoryPageFooterLexicalBlock as StoryPageFooterLexicalBlock_7a92d2963445d8b05e8f101b26f61ef3 } from '@homestuck/cms/blocks/StoryPage/components/story-page-footer-lexical-block'
+import { StoryPageLexicalBlock as StoryPageLexicalBlock_1ee954aa0ff33531cff40643329419f3 } from '@homestuck/cms/blocks/StoryPage/components/story-page-lexical-block'
+import { WebsiteAppearance as WebsiteAppearance_ebec590bedd00b175dc402c607539bf4 } from '@homestuck/cms/globals/WebsiteAppearance/components/website-appearance'
 import { StoryPageIcon as StoryPageIcon_f8436ca71dc8ce59934f095c7fcf1762 } from '@homestuck/cms/admin/components/icons'
 import { TagIcon as TagIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { TypesetPreviewField as TypesetPreviewField_ac3961c36de50d15d6c5a28bfc89156c } from '@homestuck/cms/admin/components/typeset-preview-field'
-import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { WebsiteAppearancePreviewField as WebsiteAppearancePreviewField_04d27edc388d725b29bd486810107b1b } from '@homestuck/cms/admin/components/website-appearance-preview-field'
 import { Description as Description_e27e50cbe194d78f45113ccd216d3e79 } from '@homestuck/cms/admin/components/description'
-import { BlocksFeatureClient as BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { TemplateVariableFieldPathField as TemplateVariableFieldPathField_b44fd1b01355573de61c9d59e0dddf74 } from '@homestuck/cms/admin/components/template-variable-field-path-field'
 import { TemplateVariableLexicalBlock as TemplateVariableLexicalBlock_5e158f31329b09e754a9e8922a1eda56 } from '@homestuck/cms/blocks/TemplateVariable/components/template-variable-lexical-block'
 import { HierarchySidebarTabServer as HierarchySidebarTabServer_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
@@ -60,6 +66,9 @@ export const importMap = {
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#LexicalDiffComponent": LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e,
+  "@homestuck/cms/collections/StoryPages/views#storyPageViews": storyPageViews_abc2d7a7d062d08fa714cbafa780317a,
+  "@payloadcms/richtext-lexical/client#BlocksFeatureClient": BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient": FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#IndentFeatureClient": IndentFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#AlignFeatureClient": AlignFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#HeadingFeatureClient": HeadingFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
@@ -70,16 +79,19 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@homestuck/cms/blocks/StoryPage/components/story-page-header-lexical-block#StoryPageHeaderLexicalBlock": StoryPageHeaderLexicalBlock_37d687c2dbc4b05db70eb99593aa1c36,
+  "@homestuck/cms/blocks/StoryPage/components/story-page-content-lexical-block#StoryPageContentLexicalBlock": StoryPageContentLexicalBlock_30f97fe06101cae4ddb58685469c8a83,
+  "@homestuck/cms/blocks/StoryPage/components/story-page-footer-lexical-block#StoryPageFooterLexicalBlock": StoryPageFooterLexicalBlock_7a92d2963445d8b05e8f101b26f61ef3,
+  "@homestuck/cms/blocks/StoryPage/components/story-page-lexical-block#StoryPageLexicalBlock": StoryPageLexicalBlock_1ee954aa0ff33531cff40643329419f3,
+  "@homestuck/cms/globals/WebsiteAppearance/components/website-appearance#WebsiteAppearance": WebsiteAppearance_ebec590bedd00b175dc402c607539bf4,
   "@homestuck/cms/admin/components/icons#StoryPageIcon": StoryPageIcon_f8436ca71dc8ce59934f095c7fcf1762,
   "@payloadcms/ui#TagIcon": TagIcon_3817bf644402e67bfe6577f60ef982de,
   "@homestuck/cms/admin/components/typeset-preview-field#TypesetPreviewField": TypesetPreviewField_ac3961c36de50d15d6c5a28bfc89156c,
-  "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient": FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@homestuck/cms/admin/components/website-appearance-preview-field#WebsiteAppearancePreviewField": WebsiteAppearancePreviewField_04d27edc388d725b29bd486810107b1b,
   "@homestuck/cms/admin/components/description#Description": Description_e27e50cbe194d78f45113ccd216d3e79,
-  "@payloadcms/richtext-lexical/client#BlocksFeatureClient": BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@homestuck/cms/admin/components/template-variable-field-path-field#TemplateVariableFieldPathField": TemplateVariableFieldPathField_b44fd1b01355573de61c9d59e0dddf74,
   "@homestuck/cms/blocks/TemplateVariable/components/template-variable-lexical-block#TemplateVariableLexicalBlock": TemplateVariableLexicalBlock_5e158f31329b09e754a9e8922a1eda56,
   "@payloadcms/ui/rsc#HierarchySidebarTabServer": HierarchySidebarTabServer_ab83ff7e88da8d3530831f296ec4756a,
