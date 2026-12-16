@@ -19,6 +19,7 @@ export default {
   experimentalOperatorPosition: 'end',
   htmlWhitespaceSensitivity: 'css',
   ignorePatterns: [
+    'pnpm-workspace.yaml',
     '**/src/payload.types.ts', // Auto-generated PayloadCMS typedef file
     '**/src/app/(payload)/', // Auto-generated PayloadCMS admin panel directory
   ],
