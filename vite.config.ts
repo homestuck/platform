@@ -4,9 +4,20 @@ import oxfmtConfig from '@homestuck/oxfmt-config'
 import oxlintConfig from '@homestuck/oxlint-config'
 
 export default defineConfig({
-  fmt: oxfmtConfig,
+  // Not formatted, as on feat-cms: the long catalog lines would otherwise fail `vp check`.
+  fmt: {
+    ...oxfmtConfig,
+    ignorePatterns: [...(oxfmtConfig.ignorePatterns ?? []), 'pnpm-workspace.yaml'],
+  },
   lint: {
     ...oxlintConfig,
+    // Generated API report, and the example and starter apps, which install their own dependencies.
+    ignorePatterns: [
+      ...(oxlintConfig.ignorePatterns ?? []),
+      'packages/sdk/api/',
+      'packages/sdk/example/',
+      'packages/sdk/starter/',
+    ],
     options: { reportUnusedDisableDirectives: 'warn', typeAware: true, typeCheck: true },
   },
   run: {
