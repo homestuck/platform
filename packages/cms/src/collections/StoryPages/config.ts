@@ -149,7 +149,7 @@ export const StoryPages = {
   },
   admin: {
     components: {
-      Icon: STORY_PAGES_ICON_COMPONENT_PATH,
+      // Icon: STORY_PAGES_ICON_COMPONENT_PATH,
     },
     defaultColumns: ['computedTitle', 'pageNumber', 'updatedAt', 'publishedAt'],
     group: false,

@@ -1,26 +1,18 @@
 {
-  "[javascript]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode"
-  },
-  "[javascriptreact]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode"
-  },
   "[svg]": {
     "editor.defaultFormatter": "redhat.vscode-xml"
   },
-  "[typescript]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode"
-  },
-  "[typescriptreact]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode"
-  },
+  "cSpell.diagnosticLevel": "Hint",
   "cSpell.words": [
     "Alternian",
     "cmdk",
+    "colord",
     "commitlint",
     "esbuild",
     "griftress",
+    "homestuck",
     "imode",
+    "jsdom",
     "lookarounds",
     "lucide",
     "nextjs",
@@ -30,6 +22,7 @@
     "oxlintcache",
     "payloadcms",
     "rightsholders",
+    "shadcn",
     "sonner",
     "swatchbook",
     "tavvy",
@@ -38,6 +31,8 @@
     "turbopack",
     "unpunnyfuns",
     "vite",
+    "vitejs",
+    "vitest",
     "voidzero",
     "vrissy"
   ],
@@ -45,20 +40,13 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.oxc": "explicit"
   },
-  "workbench.editor.customLabels.patterns": {
-    "**/app/**/page.tsx": "${dirname(1)}/${dirname}/page.tsx",
-    "**/app/**/layout.tsx": "${dirname(1)}/${dirname}/layout.tsx",
-    "**/app/**/loading.tsx": "${dirname(1)}/${dirname}/loading.tsx",
-    "**/app/**/error.tsx": "${dirname(1)}/${dirname}/error.tsx",
-    "**/app/**/not-found.tsx": "${dirname(1)}/${dirname}/not-found.tsx",
-    "**/app/**/template.tsx": "${dirname(1)}/${dirname}/template.tsx",
-    "**/app/**/default.tsx": "${dirname(1)}/${dirname}/default.tsx",
-    "**/app/**/route.ts": "${dirname(1)}/${dirname}/route.ts"
-  },
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
   "editor.formatOnSaveMode": "file",
   "editor.tabSize": 2,
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
   "files.exclude": {
     "**/.DS_Store": true,
     "**/.cache": true,
@@ -72,9 +60,8 @@
   },
   "files.insertFinalNewline": true,
   "js/ts.experimental.useTsgo": true,
-  "js/ts.tsdk.path": "node_modules/typescript",
+  "js/ts.tsdk.path": "./node_modules/tsrs/tsdk",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
-  "remote.autoForwardPortsSource": "process",
   "oxc.disableNestedConfig": true,
   "oxc.enable.oxfmt": true,
   "oxc.enable.oxlint": true,
@@ -82,6 +69,7 @@
   "oxc.fmt.disableNestedConfig": true,
   "oxc.requireConfig": true,
   "oxc.trace.server": "verbose",
+  "remote.autoForwardPortsSource": "process",
   "tailwindCSS.classAttributes": ["class", "className", "ngClass", "class:list"],
   "tailwindCSS.classFunctions": ["clsx", "cn", "cva", "tw", "twMerge"],
   "tailwindCSS.experimental.configFile": {
@@ -91,5 +79,9 @@
     "packages/cms/src/styles/globals.css": "packages/cms/src/**",
     "packages/styles/src/styles/tailwind/globals.css": "packages/styles/src/**",
     "packages/ui/src/styles/globals.css": "packages/ui/src/**"
+  },
+  "workbench.editor.customLabels.patterns": {
+    "**/app/**/{page,layout,loading,error,not-found,template,default,route}.{ts,tsx}": "${dirname(1)}/${dirname}/${filename}.${extname}",
+    "**/cms/src/{blocks,collections,fields,globals}/**/{config,constants,fields,index,types}.{d.ts,ts,tsx}": "${dirname}/${filename}.${extname}"
   }
 }

@@ -72,7 +72,7 @@ export const Pages = {
   },
   admin: {
     components: {
-      Icon: PAGES_ICON_COMPONENT_PATH,
+      // Icon: PAGES_ICON_COMPONENT_PATH,
     },
     useAsTitle: 'title',
   },

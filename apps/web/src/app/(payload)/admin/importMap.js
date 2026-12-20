@@ -41,6 +41,7 @@ import { WebsiteAppearancePreviewField as WebsiteAppearancePreviewField_04d27edc
 import { Description as Description_e27e50cbe194d78f45113ccd216d3e79 } from '@homestuck/cms/admin/components/description'
 import { TemplateVariableFieldPathField as TemplateVariableFieldPathField_b44fd1b01355573de61c9d59e0dddf74 } from '@homestuck/cms/admin/components/template-variable-field-path-field'
 import { TemplateVariableLexicalBlock as TemplateVariableLexicalBlock_5e158f31329b09e754a9e8922a1eda56 } from '@homestuck/cms/blocks/TemplateVariable/components/template-variable-lexical-block'
+import { CollectionIcon as CollectionIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { HierarchySidebarTabServer as HierarchySidebarTabServer_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { WelcomeWidget as WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { CollectionCards as CollectionCards_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
@@ -94,6 +95,7 @@ export const importMap = {
   "@homestuck/cms/admin/components/description#Description": Description_e27e50cbe194d78f45113ccd216d3e79,
   "@homestuck/cms/admin/components/template-variable-field-path-field#TemplateVariableFieldPathField": TemplateVariableFieldPathField_b44fd1b01355573de61c9d59e0dddf74,
   "@homestuck/cms/blocks/TemplateVariable/components/template-variable-lexical-block#TemplateVariableLexicalBlock": TemplateVariableLexicalBlock_5e158f31329b09e754a9e8922a1eda56,
+  "@payloadcms/ui#CollectionIcon": CollectionIcon_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/ui/rsc#HierarchySidebarTabServer": HierarchySidebarTabServer_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#WelcomeWidget": WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#CollectionCards": CollectionCards_ab83ff7e88da8d3530831f296ec4756a,

@@ -11,7 +11,11 @@ export default defineConfig({
   fmt: oxfmtConfig,
   lint: {
     ...oxlintConfig,
-    options: { reportUnusedDisableDirectives: 'warn', typeAware: true, typeCheck: true },
+    options: {
+      reportUnusedDisableDirectives: 'warn',
+      typeAware: true,
+      typeCheck: true,
+    },
     overrides: [
       // Enforce kebab case filenames within component libraries/directories
       {
@@ -87,7 +91,7 @@ export default defineConfig({
     },
   },
   staged: {
-    '*': 'vp check',
+    '*': 'vp check --no-error-on-unmatched-pattern',
     // '*': 'vp check --fix',
   },
   // test: {

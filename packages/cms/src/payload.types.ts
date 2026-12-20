@@ -640,7 +640,6 @@ export interface Panel {
  */
 export interface StoryPage {
   id: string;
-  _order?: string | null;
   parentStory: string | Story;
   title: string;
   computedTitle?: string | null;
@@ -1018,6 +1017,13 @@ export interface Permission {
  */
 export interface Post {
   id: string;
+  condition: {
+    type: 'cookie' | 'localStorage' | 'theme';
+    localStorageKey?: string | null;
+    cookieName?: string | null;
+    operator?: ('exists' | 'not_exists' | 'equals' | 'not_equals') | null;
+    theme?: (string | null) | Theme;
+  };
   publishedAt?: string | null;
   title: string;
   slug: string;
@@ -1032,50 +1038,6 @@ export interface Post {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "roles".
- */
-export interface Role {
-  id: string;
-  /**
-   * The unique name of this role (e.g., "Admin", "Editor", "Viewer").
-   */
-  name: string;
-  createdBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "tags".
- */
-export interface Tag {
-  id: string;
-  _h_tags?: (string | null) | Tag;
-  title: string;
-  publishedAt?: string | null;
-  createdBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-  _h_slugPath?: string | null;
-  _h_titlePath?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1163,6 +1125,50 @@ export interface Theme {
   } | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "roles".
+ */
+export interface Role {
+  id: string;
+  /**
+   * The unique name of this role (e.g., "Admin", "Editor", "Viewer").
+   */
+  name: string;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags".
+ */
+export interface Tag {
+  id: string;
+  _h_tags?: (string | null) | Tag;
+  title: string;
+  publishedAt?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+  _h_slugPath?: string | null;
+  _h_titlePath?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1723,6 +1729,15 @@ export interface PermissionsSelect<T extends boolean = true> {
  * via the `definition` "posts_select".
  */
 export interface PostsSelect<T extends boolean = true> {
+  condition?:
+    | T
+    | {
+        type?: T;
+        localStorageKey?: T;
+        cookieName?: T;
+        operator?: T;
+        theme?: T;
+      };
   publishedAt?: T;
   title?: T;
   slug?: T;
@@ -1777,7 +1792,6 @@ export interface StoriesSelect<T extends boolean = true> {
  * via the `definition` "story-pages_select".
  */
 export interface StoryPagesSelect<T extends boolean = true> {
-  _order?: T;
   parentStory?: T;
   title?: T;
   computedTitle?: T;

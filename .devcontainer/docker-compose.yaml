@@ -1,3 +1,4 @@
+name: homestuck-platform
 services:
   app:
     # build:

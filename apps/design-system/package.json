@@ -54,7 +54,7 @@
     "storybook": "catalog:storybook",
     "tailwindcss": "catalog:tailwindcss",
     "tw-animate-css": "catalog:tailwindcss",
-    "typescript": "catalog:typescript-compat",
+    "typescript": "catalog:",
     "vite": "catalog:vite",
     "vitest": "catalog:vite"
   }

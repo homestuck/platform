@@ -103,8 +103,24 @@
       "label": "Color",
       "pickerLabel": "Choose a color"
     },
+    "condition.cookieName": {
+      "description": "The Name of the browser cookie item to check.",
+      "label": "Browser Cookie Name"
+    },
+    "condition.localStorageKey": {
+      "description": "The Key of the Local Storage item to check.",
+      "label": "Condition Key"
+    },
+    "condition.theme": {
+      "description": "The theme to check for the conditional query.",
+      "label": "Theme"
+    },
+    "condition.type": {
+      "description": "The type of item that the conditional query checks.",
+      "label": "Condition Type"
+    },
     "cssStyles": {
-      "description": "A set of CSS rules to be used as a stylesheet that modify the visual presentation and layout appearance.",
+      "description": "A set of CSS rules to be used as a style sheet that modify the visual presentation and layout appearance.",
       "label": "CSS Styles"
     },
     "description": {
@@ -293,6 +309,9 @@
   "globals": {
     "website-appearance": {
       "label": "Website Appearance"
+    },
+    "website-browser-storage": {
+      "label": "Website Browser Storage"
     },
     "website-configuration": {
       "label": "Website Configuration"

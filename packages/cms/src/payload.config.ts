@@ -1,3 +1,4 @@
+import type { User } from '#payload.types'
 import type { Config } from 'payload'
 
 import path from 'node:path'
@@ -6,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { buildConfig, deepMerge } from 'payload'
 
+import { env as nodeEnv } from '@homestuck/env/node'
 import { env as payloadEnv } from '@homestuck/env/payload'
 
 import { blockConfigs as blocks } from './blocks/config'
@@ -25,11 +27,29 @@ const filename = fileURLToPath(import.meta.url)
 // oxlint-disable-next-line unicorn/prefer-import-meta-properties
 const dirname = path.dirname(filename)
 
+const IS_DEV = nodeEnv.NODE_ENV === 'development'
+
+const DEV_USER = {
+  displayName: 'Admin',
+  email: 'admin@admin.com',
+  isGlobalAdmin: true,
+  password: 'admin',
+} as const satisfies Omit<User, 'id' | 'updatedAt' | 'createdAt' | 'collection'>
+
 export const payloadConfig = (overrides: Partial<Config> = {}) =>
   buildConfig(
     deepMerge(
       {
         admin: {
+          autoLogin: IS_DEV
+            ? {
+                email: DEV_USER.email,
+                password: DEV_USER.password,
+                // Set to false to skip the login screen completely;
+                // set to true to prefill credentials and still click "Login"
+                prefillOnly: false,
+              }
+            : false,
           user: 'users',
         },
         auth: {
@@ -49,6 +69,27 @@ export const payloadConfig = (overrides: Partial<Config> = {}) =>
         jobs,
         llmInstructions: false,
         localization,
+        // Create the dev admin user on startup if no users exist
+        onInit: async (payload) => {
+          if (!IS_DEV) return
+
+          const existingUsers = await payload.find({
+            collection: 'users',
+            depth: 0,
+            limit: 1,
+            overrideAccess: true,
+            select: {},
+          })
+
+          if (existingUsers.totalDocs === 0) {
+            const devUser = await payload.create({
+              collection: 'users',
+              data: DEV_USER,
+              overrideAccess: true,
+            })
+            payload.logger.info(`Created dev admin user: ${devUser.email}`)
+          }
+        },
         plugins,
         secret: payloadEnv.PAYLOAD_PRIVATE_SECRET,
         storage,
