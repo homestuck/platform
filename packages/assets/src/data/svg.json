@@ -203,6 +203,28 @@
       "light": "chat-bubble/light.svg"
     }
   },
+  "class-knight": {
+    "aliases": [],
+    "categories": ["Classes"],
+    "copyright": "(c) 2026 Homestuck, Inc.",
+    "slug": "class-knight",
+    "title": "Knight Class",
+    "variants": {
+      "default": "class/knight/default.svg",
+      "icon": "class/knight/icon.svg"
+    }
+  },
+  "class-page": {
+    "aliases": [],
+    "categories": ["Classes"],
+    "copyright": "(c) 2026 Homestuck, Inc.",
+    "slug": "class-page",
+    "title": "Page Class",
+    "variants": {
+      "default": "class/page/default.svg",
+      "icon": "class/page/icon.svg"
+    }
+  },
   "fraf-crab-apple": {
     "aliases": [],
     "categories": ["FRAF"],
