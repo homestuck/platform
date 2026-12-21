@@ -103,21 +103,29 @@
       "label": "Color",
       "pickerLabel": "Choose a color"
     },
-    "condition.cookieName": {
-      "description": "The Name of the browser cookie item to check.",
-      "label": "Browser Cookie Name"
+    "condition": {
+      "description": "A logical or relational expression to evaluate.",
+      "label": "Condition"
     },
-    "condition.localStorageKey": {
-      "description": "The Key of the Local Storage item to check.",
-      "label": "Condition Key"
+    "condition.operator": {
+      "description": "The query command used to evaluate for this condition.",
+      "label": "Operator"
     },
-    "condition.theme": {
-      "description": "The theme to check for the conditional query.",
-      "label": "Theme"
+    "condition.source": {
+      "description": "The source item to evaluate for this condition. For accessing a specific property value in a source object, use a dot notation key. (e.g., `foo.bar`)",
+      "label": "Source"
+    },
+    "condition.relationshipTarget": {
+      "description": "The target document for the operator to evaluate against for this condition.",
+      "label": "Target"
     },
     "condition.type": {
-      "description": "The type of item that the conditional query checks.",
-      "label": "Condition Type"
+      "description": "The type of item to evaluate for this condition.",
+      "label": "Type"
+    },
+    "condition.textTarget": {
+      "description": "The target text value for the operator to evaluate against for this condition.",
+      "label": "Target"
     },
     "cssStyles": {
       "description": "A set of CSS rules to be used as a style sheet that modify the visual presentation and layout appearance.",

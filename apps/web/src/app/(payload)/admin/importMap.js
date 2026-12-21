@@ -8,7 +8,8 @@ import { FolderIcon as FolderIcon_3817bf644402e67bfe6577f60ef982de } from '@payl
 import { MetaTitleComponent as MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { OverviewComponent as OverviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
-import { PageIcon as PageIcon_f8436ca71dc8ce59934f095c7fcf1762 } from '@homestuck/cms/admin/components/icons'
+import { DiagramIcon as DiagramIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
+import { ConditionFieldLabel as ConditionFieldLabel_483ebf52fb0187ce55951bb0810b0957 } from '@homestuck/cms/admin/components/condition-field-label'
 import { StoryIcon as StoryIcon_f8436ca71dc8ce59934f095c7fcf1762 } from '@homestuck/cms/admin/components/icons'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -31,7 +32,6 @@ import { StoryPageContentLexicalBlock as StoryPageContentLexicalBlock_30f97fe061
 import { StoryPageFooterLexicalBlock as StoryPageFooterLexicalBlock_7a92d2963445d8b05e8f101b26f61ef3 } from '@homestuck/cms/blocks/StoryPage/components/story-page-footer-lexical-block'
 import { StoryPageLexicalBlock as StoryPageLexicalBlock_1ee954aa0ff33531cff40643329419f3 } from '@homestuck/cms/blocks/StoryPage/components/story-page-lexical-block'
 import { WebsiteAppearance as WebsiteAppearance_ebec590bedd00b175dc402c607539bf4 } from '@homestuck/cms/globals/WebsiteAppearance/components/website-appearance'
-import { StoryPageIcon as StoryPageIcon_f8436ca71dc8ce59934f095c7fcf1762 } from '@homestuck/cms/admin/components/icons'
 import { TagIcon as TagIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { TypesetPreviewField as TypesetPreviewField_ac3961c36de50d15d6c5a28bfc89156c } from '@homestuck/cms/admin/components/typeset-preview-field'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
@@ -62,7 +62,8 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaTitleComponent": MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#MetaDescriptionComponent": MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#OverviewComponent": OverviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
-  "@homestuck/cms/admin/components/icons#PageIcon": PageIcon_f8436ca71dc8ce59934f095c7fcf1762,
+  "@payloadcms/ui#DiagramIcon": DiagramIcon_3817bf644402e67bfe6577f60ef982de,
+  "@homestuck/cms/admin/components/condition-field-label#ConditionFieldLabel": ConditionFieldLabel_483ebf52fb0187ce55951bb0810b0957,
   "@homestuck/cms/admin/components/icons#StoryIcon": StoryIcon_f8436ca71dc8ce59934f095c7fcf1762,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -85,7 +86,6 @@ export const importMap = {
   "@homestuck/cms/blocks/StoryPage/components/story-page-footer-lexical-block#StoryPageFooterLexicalBlock": StoryPageFooterLexicalBlock_7a92d2963445d8b05e8f101b26f61ef3,
   "@homestuck/cms/blocks/StoryPage/components/story-page-lexical-block#StoryPageLexicalBlock": StoryPageLexicalBlock_1ee954aa0ff33531cff40643329419f3,
   "@homestuck/cms/globals/WebsiteAppearance/components/website-appearance#WebsiteAppearance": WebsiteAppearance_ebec590bedd00b175dc402c607539bf4,
-  "@homestuck/cms/admin/components/icons#StoryPageIcon": StoryPageIcon_f8436ca71dc8ce59934f095c7fcf1762,
   "@payloadcms/ui#TagIcon": TagIcon_3817bf644402e67bfe6577f60ef982de,
   "@homestuck/cms/admin/components/typeset-preview-field#TypesetPreviewField": TypesetPreviewField_ac3961c36de50d15d6c5a28bfc89156c,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,

@@ -1019,10 +1019,13 @@ export interface Post {
   id: string;
   condition: {
     type: 'cookie' | 'localStorage' | 'theme';
-    localStorageKey?: string | null;
-    cookieName?: string | null;
+    source?: string | null;
     operator?: ('exists' | 'not_exists' | 'equals' | 'not_equals') | null;
-    theme?: (string | null) | Theme;
+    relationshipTarget?: {
+      relationTo: 'themes';
+      value: string | Theme;
+    } | null;
+    textTarget?: string | null;
   };
   publishedAt?: string | null;
   title: string;
@@ -1733,10 +1736,10 @@ export interface PostsSelect<T extends boolean = true> {
     | T
     | {
         type?: T;
-        localStorageKey?: T;
-        cookieName?: T;
+        source?: T;
         operator?: T;
-        theme?: T;
+        relationshipTarget?: T;
+        textTarget?: T;
       };
   publishedAt?: T;
   title?: T;
