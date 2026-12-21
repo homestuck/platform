@@ -1,10 +1,4 @@
-import type {
-  CollectionConfig,
-  NamedTab,
-  RelationshipField,
-  UnnamedGroupField,
-  UnnamedTab,
-} from 'payload'
+import type { CollectionConfig, NamedTab, UnnamedGroupField, UnnamedTab } from 'payload'
 
 import { MetaDescriptionField, MetaTitleField, OverviewField } from '@payloadcms/plugin-seo/fields'
 
@@ -14,7 +8,6 @@ import { slugField } from '#fields/slug'
 import { titleField } from '#fields/title'
 import { urlField } from '#fields/url'
 import { revalidateCollection } from '#hooks/revalidateCollection'
-import { validateIsNotSelf } from '#hooks/validateIsNotSelf'
 import { t } from '#i18n'
 
 import { PAGES_ICON_COMPONENT_PATH } from './constants'
@@ -27,14 +20,14 @@ const sidebarFieldsGroup: UnnamedGroupField = {
     slugField(),
     publishedAtField(),
     urlField(),
-    {
-      filterOptions: ({ id }) => ({ id: { not_equals: id } }),
-      hasMany: false,
-      name: 'parent',
-      relationTo: 'pages',
-      type: 'relationship',
-      validate: validateIsNotSelf,
-    } as const satisfies RelationshipField,
+    // {
+    //   filterOptions: ({ id }) => ({ id: { not_equals: id } }),
+    //   hasMany: false,
+    //   name: 'parent',
+    //   relationTo: 'pages',
+    //   type: 'relationship',
+    //   validate: validateIsNotSelf,
+    // } as const satisfies RelationshipField,
   ],
   type: 'group',
 } as const
@@ -72,7 +65,7 @@ export const Pages = {
   },
   admin: {
     components: {
-      // Icon: PAGES_ICON_COMPONENT_PATH,
+      Icon: PAGES_ICON_COMPONENT_PATH,
     },
     useAsTitle: 'title',
   },
@@ -94,7 +87,7 @@ export const Pages = {
   ],
   hierarchy: {
     allowHasMany: false,
-    parentFieldName: 'parentPage',
+    parentFieldName: 'parent',
     slugField: 'slug',
   },
   hooks: {
@@ -104,6 +97,7 @@ export const Pages = {
     plural: t('collections:pages:labelPlural'),
     singular: t('collections:pages:labelSingular'),
   },
+  select: ({ select }) => (select ? { ...select, _h_slugPath: true } : undefined),
   slug: 'pages',
   versions: {
     drafts: {

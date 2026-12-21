@@ -16,6 +16,7 @@
     "#hooks/*": "./src/hooks/*.ts",
     "#payload.types": "./src/payload.types.ts",
     "#payload.config": "./src/payload.config.ts",
+    "#providers/*": "./src/providers/*.ts",
     "#i18n": "./src/i18n/index.ts",
     "#i18n/*": "./src/i18n/*.ts",
     "#utils/*": "./src/utils/*.ts"
@@ -29,7 +30,9 @@
     "./collections/*": "./src/collections/*.tsx",
     "./components/*": "./src/components/*.tsx",
     "./globals/*": "./src/globals/*.tsx",
-    "./styles/*": "./src/styles/*"
+    "./providers/*": "./src/providers/*/index.tsx",
+    "./styles/*": "./src/styles/*",
+    "./utils/*": "./src/utils/*.ts"
   },
   "scripts": {
     "clean": "rm -rf .turbo node_modules",

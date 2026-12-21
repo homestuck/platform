@@ -1,12 +1,16 @@
-import { BlocksRenderer } from '#blocks'
-import { getCachedGlobal } from '#utils/getGlobal'
+'use client'
 
-export async function WebsiteHeader() {
-  const { layout } = await getCachedGlobal('website-header', 1)
+import { useHeader } from '@homestuck/cms/providers/WebsiteLayoutProvider'
+
+import { BlocksRenderer } from '#blocks'
+
+export function WebsiteHeader() {
+  const { header } = useHeader()
+
   return (
     <header
       className={'group/header @container/header flex w-full flex-col items-center justify-center'}>
-      {layout ? <BlocksRenderer blocks={layout} /> : null}
+      {header ? <BlocksRenderer blocks={header} /> : null}
     </header>
   )
 }

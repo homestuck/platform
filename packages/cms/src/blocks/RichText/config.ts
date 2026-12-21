@@ -17,8 +17,13 @@ export const RichText = {
           inlineBlocks: [],
         }),
       ],
+      lexicalEditorOverrides: {
+        admin: {
+          hideInsertParagraphAtEnd: true,
+        },
+      },
       overrides: {
-        label: 'Content',
+        label: false,
       },
     }),
   ],

@@ -1,10 +1,5 @@
-import type {
-  CollectionConfig,
-  NamedTab,
-  NumberField,
-  UnnamedGroupField,
-  UnnamedTab,
-} from 'payload'
+import type { StoryPage } from '#payload.types'
+import type { CollectionConfig, NamedTab, NumberField, UnnamedGroupField } from 'payload'
 
 import { BlocksFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { createFolderField } from 'payload'
@@ -14,11 +9,13 @@ import { draftDocumentAccess } from '#access/draftDocument'
 import { everyoneAccess } from '#access/everyone'
 import { globalAdminAccess } from '#access/globalAdmin'
 import { createdByField } from '#fields/createdBy'
+import { headerOverridesField } from '#fields/headerOverrides'
 import { publishedAtField } from '#fields/publishedAt'
 import { richTextField } from '#fields/richText'
 import { slugField } from '#fields/slug'
 import { titleField } from '#fields/title'
 import { updatedByField } from '#fields/updatedBy'
+import { urlField } from '#fields/url'
 import { validateIsInteger } from '#hooks/validateIsInteger'
 import { t } from '#i18n'
 
@@ -32,28 +29,13 @@ import { populateComputedTitle } from './hooks/populateComputedTitle'
 
 const layoutFieldsTab = {
   fields: [
-    // {
-    //   defaultValue: 'auto',
-    //   name: 'containerSize',
-    //   type: 'text',
-    // },
-    // {
-    //   fields: [
-    //     {
-    //       name: 'parentContainerSize',
-    //       required: true,
-    //       type: 'text',
-    //     },
-    //     {
-    //       name: 'containerSize',
-    //       required: true,
-    //       type: 'text',
-    //     },
-    //   ],
-    //   label: 'Additional Container Sizes',
-    //   name: 'containerSizeOverrides',
-    //   type: 'array',
-    // },
+    headerOverridesField({
+      overrides: {
+        admin: {
+          condition: (data: Partial<StoryPage>) => Boolean(data?.enableLayoutOverrides),
+        },
+      },
+    }),
     richTextField({
       overrides: {
         admin: {
@@ -61,7 +43,6 @@ const layoutFieldsTab = {
             beforeInput: [STORY_PAGES_LAYOUT_BEFORE_INPUT_COMPONENT_PATH],
           },
         },
-        defaultValue: {},
         editor: lexicalEditor({
           admin: {
             hideAddBlockButton: true,
@@ -74,20 +55,16 @@ const layoutFieldsTab = {
               blocks: ['storyPageBlock'],
               inlineBlocks: [],
             }),
-            // FixedToolbarFeature({
-            //   applyToFocusedEditor: true,
-            //   disableIfParentHasFixedToolbar: true,
-            // }),
           ],
           views: STORY_PAGES_LAYOUT_VIEWS_PATH,
         }),
-        name: 'layout',
+        name: 'content',
       },
     }),
   ],
   label: t('tabs:layout:label'),
-  // name: 'layout',
-} as const satisfies UnnamedTab
+  name: 'layout',
+} as const satisfies NamedTab
 
 const navigationFieldsTab = {
   fields: [],
@@ -101,12 +78,18 @@ const sidebarFields = [
       position: 'sidebar',
     },
     fields: [
-      slugField({
-        overrides: {
-          slugify: slugifyStoryPage,
-          useAsSlug: undefined,
-        },
-      }),
+      {
+        fields: [
+          slugField({
+            overrides: {
+              slugify: slugifyStoryPage,
+              useAsSlug: undefined,
+            },
+          }),
+          urlField(),
+        ],
+        type: 'row',
+      },
       {
         admin: {
           step: 1,
@@ -118,25 +101,39 @@ const sidebarFields = [
         validate: validateIsInteger,
       } satisfies NumberField,
       publishedAtField(),
+      {
+        admin: {
+          description:
+            "Enables manual layout override controls for the website's global Header and/or Footer.",
+        },
+        label: 'Enable Layout Overrides?',
+        name: 'enableLayoutOverrides',
+        type: 'checkbox',
+      },
+      {
+        fields: [
+          createdByField({
+            overrides: {
+              admin: {
+                position: 'sidebar',
+                width: '50%',
+              },
+            },
+          }),
+          updatedByField({
+            overrides: {
+              admin: {
+                position: 'sidebar',
+                width: '50%',
+              },
+            },
+          }),
+        ],
+        type: 'row',
+      },
     ],
     type: 'group',
   } as const satisfies UnnamedGroupField,
-  createdByField({
-    overrides: {
-      admin: {
-        hidden: false,
-        position: 'sidebar',
-      },
-    },
-  }),
-  updatedByField({
-    overrides: {
-      admin: {
-        hidden: false,
-        position: 'sidebar',
-      },
-    },
-  }),
 ]
 
 export const StoryPages = {
@@ -149,12 +146,13 @@ export const StoryPages = {
   },
   admin: {
     components: {
-      // Icon: STORY_PAGES_ICON_COMPONENT_PATH,
+      Icon: STORY_PAGES_ICON_COMPONENT_PATH,
     },
     defaultColumns: ['computedTitle', 'pageNumber', 'updatedAt', 'publishedAt'],
     group: false,
     useAsTitle: 'computedTitle',
   },
+  authorship: false, // Disabling authorship to manually define fields for sidebar
   fields: [
     titleField(),
     {

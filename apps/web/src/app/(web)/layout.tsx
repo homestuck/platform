@@ -8,11 +8,13 @@ import { AdminBar } from '@homestuck/cms/components/admin-bar'
 import { WebsiteAppearance } from '@homestuck/cms/globals/WebsiteAppearance/components/website-appearance'
 import { WebsiteFooter } from '@homestuck/cms/globals/WebsiteFooter/components/website-footer'
 import { WebsiteHeader } from '@homestuck/cms/globals/WebsiteHeader/components/website-header'
+import { WebsiteLayoutProvider } from '@homestuck/cms/providers/WebsiteLayoutProvider'
+import { getCachedGlobal } from '@homestuck/cms/utils/getGlobal'
+
+import './globals.css'
 import { ThemeProvider } from '@homestuck/ui/providers/ThemeProvider'
 
 import configPromise from '#payload.config'
-
-import './globals.css'
 
 const getWebsiteMetadata = async () => {
   'use cache'
@@ -46,33 +48,39 @@ type Props = {
 
 export default async function RootLayout({ children }: Props) {
   const { isEnabled } = await draftMode()
+
+  const [{ layout: header }, { layout: footer }] = await Promise.all([
+    getCachedGlobal('website-header', 1),
+    getCachedGlobal('website-footer', 1),
+  ])
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <ThemeProvider
-          themeModeAttribute={'class'}
-          themeAttribute={'data-theme-mode'}
-          disableTransitionOnChange>
-          <WebsiteAppearance />
-          <Suspense>
-            <AdminBar
-              adminBarProps={{
-                preview: isEnabled,
-              }}
-            />
-          </Suspense>
-          <WebsiteHeader />
-          <main
-            className={
-              'bg-background text-foreground @container/main flex grow flex-col items-center justify-start'
-            }>
-            {children}
-          </main>
-          <WebsiteFooter />
-        </ThemeProvider>
+        <WebsiteLayoutProvider initialHeader={header} initialFooter={footer}>
+          <ThemeProvider
+            themeModeAttribute={'class'}
+            themeAttribute={'data-theme-mode'}
+            disableTransitionOnChange>
+            <WebsiteAppearance />
+            {/* <Suspense>
+              <AdminBar
+                adminBarProps={{
+                  preview: isEnabled,
+                }}
+              />
+            </Suspense> */}
+            <WebsiteHeader />
+            <main
+              className={
+                'bg-background text-foreground @container/main flex grow flex-col items-center justify-start'
+              }>
+              {children}
+            </main>
+            <WebsiteFooter />
+          </ThemeProvider>
+        </WebsiteLayoutProvider>
       </body>
     </html>
   )
 }
-
-export const instant = false

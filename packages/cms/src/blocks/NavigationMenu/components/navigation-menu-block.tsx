@@ -8,6 +8,7 @@ import { BlocksRenderer } from '#blocks'
 export const NavigationMenuBlock: BlockElement<NavigationMenuBlockProps> = ({ content }) =>
   content ? (
     <NavigationMenuPrimitive>
+      <p>This is a test header!!!</p>
       <BlocksRenderer blocks={content} />
     </NavigationMenuPrimitive>
   ) : null

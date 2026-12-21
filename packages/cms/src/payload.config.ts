@@ -18,6 +18,7 @@ import { globalConfigs as globals } from './globals/config'
 import { localization, i18nConfig as i18n } from './i18n/config'
 import { jobsConfig as jobs } from './jobs/config'
 import { pluginConfigs as plugins } from './plugins/config'
+import { seed } from './scripts/seed'
 import { storageConfigs as storage } from './storage/config'
 import { uploadConfig as upload } from './upload/config'
 import { getServerURL } from './utils/getServerURL'
@@ -69,27 +70,11 @@ export const payloadConfig = (overrides: Partial<Config> = {}) =>
         jobs,
         llmInstructions: false,
         localization,
-        // Create the dev admin user on startup if no users exist
-        onInit: async (payload) => {
-          if (!IS_DEV) return
-
-          const existingUsers = await payload.find({
-            collection: 'users',
-            depth: 0,
-            limit: 1,
-            overrideAccess: true,
-            select: {},
-          })
-
-          if (existingUsers.totalDocs === 0) {
-            const devUser = await payload.create({
-              collection: 'users',
-              data: DEV_USER,
-              overrideAccess: true,
-            })
-            payload.logger.info(`Created dev admin user: ${devUser.email}`)
-          }
-        },
+        onInit: async (payload) =>
+          await seed(payload, {
+            env: nodeEnv.NODE_ENV,
+            initialUser: DEV_USER,
+          }),
         plugins,
         secret: payloadEnv.PAYLOAD_PRIVATE_SECRET,
         storage,

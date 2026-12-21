@@ -24,17 +24,19 @@ type LinkProps = {
   reference?: ReferenceDocument | null
 }
 
-export const Link: React.FC<LinkProps> = ({
-  appearance = 'inline',
-  type,
-  children,
-  className,
-  label,
-  newTab,
-  reference,
-  url,
-  size,
-}) => {
+export const Link: React.FC<LinkProps> = (props) => {
+  const {
+    appearance = 'inline',
+    type,
+    children,
+    className,
+    label,
+    newTab,
+    reference,
+    url,
+    size,
+  } = props
+
   const href =
     type === 'custom'
       ? url

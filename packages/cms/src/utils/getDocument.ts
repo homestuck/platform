@@ -25,6 +25,7 @@ async function getDocumentBySlug<TSlug extends SlugInCollectionSlug>(
     docs: [doc],
   } = await payload.find({
     collection,
+    context: { computeHierarchyPaths: true },
     depth,
     limit: 1,
     overrideAccess: false,

@@ -13,6 +13,7 @@ async function getGlobal<T extends Global>(slug: T, depth = 1): Promise<DataFrom
   const payload = await getPayload({ config: configPromise })
 
   const global = await payload.findGlobal({
+    context: { computeHierarchyPaths: true },
     depth,
     overrideAccess: false,
     select: undefined,

@@ -391,7 +391,6 @@ export interface Story {
   _status?: ('draft' | 'published') | null;
   _h_slugPath?: string | null;
   _h_titlePath?: string | null;
-  hierarchyType?: ('folders' | 'panels' | 'story-pages')[] | null;
   _h_contents?: {
     docs?: (
       | {
@@ -644,8 +643,13 @@ export interface StoryPage {
   title: string;
   computedTitle?: string | null;
   slug: string;
+  url?: string | null;
   pageNumber: number;
   publishedAt?: string | null;
+  /**
+   * Enables manual layout override controls for the website's global Header and/or Footer.
+   */
+  enableLayoutOverrides?: boolean | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -654,7 +658,15 @@ export interface StoryPage {
     relationTo: 'users';
     value: string | User;
   } | null;
-  layout?: LexicalRichText<LexicalNodes_0480DB41> | null;
+  layout?: {
+    headerOverrides?: {
+      mode: 'inherit' | 'replace' | 'hide' | 'affix';
+      layout?: (NavigationMenuBlock | RichTextBlock)[] | null;
+      beforeHeader?: RichTextBlock[] | null;
+      afterHeader?: RichTextBlock[] | null;
+    };
+    content?: LexicalRichText<LexicalNodes_0480DB41> | null;
+  };
   navigation?: {};
   updatedAt: string;
   createdAt: string;
@@ -664,16 +676,53 @@ export interface StoryPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NavigationMenuBlock".
+ */
+export interface NavigationMenuBlock {
+  content?: NavigationMenuListBlock[] | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'navigationMenu';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NavigationMenuListBlock".
+ */
+export interface NavigationMenuListBlock {
+  items?: (NavigationMenuLinkBlock | NavigationMenuDropdownBlock)[] | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'navigationMenuList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NavigationMenuLinkBlock".
+ */
+export interface NavigationMenuLinkBlock {
+  link: {
+    type: 'reference' | 'custom';
+    reference?: {
+      relationTo: 'pages';
+      value: string | Page;
+    } | null;
+    url?: string | null;
+    newTab?: boolean | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'navigationMenuLink';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
 export interface Page {
   id: string;
-  parentPage?: (string | null) | Page;
+  parent?: (string | null) | Page;
   title: string;
   slug: string;
   publishedAt?: string | null;
   url?: string | null;
-  parent?: (string | null) | Page;
   layout?: (RichTextBlock | FormBlock | StoryPageBlock)[] | null;
   meta?: {
     title?: string | null;
@@ -880,44 +929,6 @@ export interface StoryPageBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'storyPageBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "NavigationMenuBlock".
- */
-export interface NavigationMenuBlock {
-  content?: NavigationMenuListBlock[] | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'navigationMenu';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "NavigationMenuListBlock".
- */
-export interface NavigationMenuListBlock {
-  items?: (NavigationMenuLinkBlock | NavigationMenuDropdownBlock)[] | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'navigationMenuList';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "NavigationMenuLinkBlock".
- */
-export interface NavigationMenuLinkBlock {
-  link: {
-    type: 'reference' | 'custom';
-    reference?: {
-      relationTo: 'pages';
-      value: string | Page;
-    } | null;
-    url?: string | null;
-    newTab?: boolean | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'navigationMenuLink';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1662,12 +1673,11 @@ export interface IconsSelect<T extends boolean = true> {
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
-  parentPage?: T;
+  parent?: T;
   title?: T;
   slug?: T;
   publishedAt?: T;
   url?: T;
-  parent?: T;
   layout?: T | {};
   meta?:
     | T
@@ -1787,7 +1797,6 @@ export interface StoriesSelect<T extends boolean = true> {
   _status?: T;
   _h_slugPath?: T;
   _h_titlePath?: T;
-  hierarchyType?: T;
   _h_contents?: T;
 }
 /**
@@ -1799,11 +1808,25 @@ export interface StoryPagesSelect<T extends boolean = true> {
   title?: T;
   computedTitle?: T;
   slug?: T;
+  url?: T;
   pageNumber?: T;
   publishedAt?: T;
+  enableLayoutOverrides?: T;
   createdBy?: T;
   updatedBy?: T;
-  layout?: T;
+  layout?:
+    | T
+    | {
+        headerOverrides?:
+          | T
+          | {
+              mode?: T;
+              layout?: T | {};
+              beforeHeader?: T | {};
+              afterHeader?: T | {};
+            };
+        content?: T;
+      };
   navigation?: T | {};
   updatedAt?: T;
   createdAt?: T;

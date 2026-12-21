@@ -18,6 +18,12 @@ export const updatedByField: UpdatedByField = ({ overrides = {} } = {}) =>
         access: {
           read: globalAdminAccess,
         },
+        admin: {
+          allowCreate: false,
+          allowEdit: false,
+          hidden: false,
+          readOnly: true,
+        },
       },
     }),
     overrides,

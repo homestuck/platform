@@ -1,6 +1,7 @@
-import type { CollectionBeforeReadHook } from 'payload'
+import type { CollectionBeforeOperationHook } from 'payload'
 
-export const computeHierarchyPaths: CollectionBeforeReadHook = ({ context }) => ({
-  ...context,
-  computeHierarchyPaths: true,
-})
+export const computeHierarchyPaths: CollectionBeforeOperationHook = ({ args, context }) => {
+  context.computeHierarchyPaths = true
+
+  return args
+}
