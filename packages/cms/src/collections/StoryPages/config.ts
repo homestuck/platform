@@ -48,7 +48,6 @@ const layoutFieldsTab = {
           admin: {
             hideAddBlockButton: true,
             hideDraggableBlockElement: true,
-            hideGutter: true,
             hideInsertParagraphAtEnd: true,
           },
           features: () => [

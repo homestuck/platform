@@ -77,6 +77,7 @@ export const payloadConfig = (overrides: Partial<Config> = {}) =>
           }),
         plugins,
         secret: payloadEnv.PAYLOAD_PRIVATE_SECRET,
+        serverURL: payloadEnv.PUBLIC_URL,
         storage,
         typescript: {
           outputFile: path.resolve(dirname, 'payload.types.ts'),

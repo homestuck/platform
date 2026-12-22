@@ -1,5 +1,6 @@
 import type { Plugin } from 'payload'
 
+import { betterEditorPlugin } from './betterEditor/config'
 import { formBuilderPlugin } from './formBuilder/config'
 import { redirectsPlugin } from './redirects/config'
 import { searchPlugin } from './search/config'
@@ -10,4 +11,5 @@ export const pluginConfigs = [
   redirectsPlugin(),
   searchPlugin(),
   seoPlugin(),
+  betterEditorPlugin(),
 ] as const satisfies Plugin[]

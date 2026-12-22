@@ -67,6 +67,9 @@ export const Pages = {
     components: {
       Icon: PAGES_ICON_COMPONENT_PATH,
     },
+    // The toggle appears once this returns a non-empty URL.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    preview: (doc) => (doc?.slug ? `/${doc.slug as string}` : ''),
     useAsTitle: 'title',
   },
   authorship: false,
@@ -86,9 +89,7 @@ export const Pages = {
     },
   ],
   hierarchy: {
-    allowHasMany: false,
     parentFieldName: 'parent',
-    slugField: 'slug',
   },
   hooks: {
     afterChange: [revalidateCollection],

@@ -45,6 +45,7 @@ export const WebsiteHeader = {
       },
     },
     group: 'Website Configuration',
+    preview: () => '/preview?global=website-header',
   },
   authorship: false,
   fields: [

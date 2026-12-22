@@ -7,7 +7,9 @@
   "imports": {
     "#components/*": "./src/components/*.tsx",
     "#hooks/*": "./src/hooks/*.ts",
-    "#ui/*": "./src/components/*.tsx"
+    "#providers/*": "./src/providers/*/index.tsx",
+    "#ui/*": "./src/components/*.tsx",
+    "#utils": "./src/lib/utils.ts"
   },
   "exports": {
     "./providers/*": "./src/providers/*/index.tsx",
@@ -26,6 +28,7 @@
     "@base-ui/react": "catalog:react",
     "@homestuck/styles": "workspace:^",
     "@homestuck/utils": "workspace:^",
+    "@radix-ui/react-slot": "^1.5.4",
     "class-variance-authority": "catalog:",
     "cmdk": "catalog:react",
     "cn": "catalog:",

@@ -1,9 +1,9 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
   "aliases": {
-    "components": "@homestuck/ui",
-    "hooks": "@homestuck/ui/hooks",
-    "ui": "@homestuck/ui",
+    "components": "#components",
+    "hooks": "#hooks",
+    "ui": "#ui",
     "utils": "@homestuck/utils"
   },
   "rsc": true,

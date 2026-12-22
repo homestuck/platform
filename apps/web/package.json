@@ -40,6 +40,7 @@
     "lucide-react": "catalog:react",
     "next": "catalog:nextjs",
     "payload": "catalog:payload",
+    "payload-better-editor": "catalog:payload",
     "react": "catalog:react",
     "react-dom": "catalog:react",
     "react-hook-form": "catalog:react",

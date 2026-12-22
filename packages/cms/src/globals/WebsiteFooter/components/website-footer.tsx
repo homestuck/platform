@@ -1,12 +1,15 @@
-import { BlocksRenderer } from '#blocks'
-import { getCachedGlobal } from '#utils/getGlobal'
+'use client'
 
-export async function WebsiteFooter() {
-  const { layout } = await getCachedGlobal('website-footer')
+import { useFooter } from '@homestuck/cms/providers/WebsiteLayoutProvider'
+
+import { BlocksRenderer } from '#blocks'
+
+export function WebsiteFooter() {
+  const { footer } = useFooter()
   return (
     <footer
       className={'group/footer @container/footer flex w-full flex-col items-center justify-center'}>
-      {layout ? <BlocksRenderer blocks={layout} /> : null}
+      {footer ? <BlocksRenderer blocks={footer} /> : null}
       {'Footer'}
     </footer>
   )

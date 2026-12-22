@@ -10,6 +10,8 @@ import { themeField } from '#fields/theme'
 import { titleField } from '#fields/title'
 import { t } from '#i18n'
 
+import { THEMES_ICON_COMPONENT_PATH } from './constants'
+
 // const sidebarFieldsGroup: UnnamedGroupField = {
 //   admin: {
 //     position: 'sidebar',
@@ -28,6 +30,9 @@ export const Themes = {
     validate: authenticatedAccess,
   },
   admin: {
+    components: {
+      Icon: THEMES_ICON_COMPONENT_PATH,
+    },
     useAsTitle: 'title',
   },
   defaultPopulate: {
