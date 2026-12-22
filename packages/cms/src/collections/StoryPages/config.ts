@@ -9,6 +9,7 @@ import { draftDocumentAccess } from '#access/draftDocument'
 import { everyoneAccess } from '#access/everyone'
 import { globalAdminAccess } from '#access/globalAdmin'
 import { createdByField } from '#fields/createdBy'
+import { footerOverridesField } from '#fields/footerOverrides'
 import { headerOverridesField } from '#fields/headerOverrides'
 import { publishedAtField } from '#fields/publishedAt'
 import { richTextField } from '#fields/richText'
@@ -59,6 +60,13 @@ const layoutFieldsTab = {
           views: STORY_PAGES_LAYOUT_VIEWS_PATH,
         }),
         name: 'content',
+      },
+    }),
+    footerOverridesField({
+      overrides: {
+        admin: {
+          condition: (data: Partial<StoryPage>) => Boolean(data?.enableLayoutOverrides),
+        },
       },
     }),
   ],

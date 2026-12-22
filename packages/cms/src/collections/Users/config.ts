@@ -2,6 +2,8 @@ import type { CollectionConfig } from 'payload'
 
 import { t } from '#i18n'
 
+import { USERS_ICON_COMPONENT_PATH } from './constants'
+
 export const Users: CollectionConfig = {
   access: {
     // admin: LoggedInAccess,
@@ -12,6 +14,9 @@ export const Users: CollectionConfig = {
     // update: (args) => GlobalAdminAccess(args) || SelfAccess(args),
   },
   admin: {
+    components: {
+      Icon: USERS_ICON_COMPONENT_PATH,
+    },
     defaultColumns: ['displayName', 'email'],
     group: 'Access Control',
     useAsTitle: 'displayName',

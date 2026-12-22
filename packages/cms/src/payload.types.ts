@@ -666,6 +666,12 @@ export interface StoryPage {
       afterHeader?: RichTextBlock[] | null;
     };
     content?: LexicalRichText<LexicalNodes_0480DB41> | null;
+    footerOverrides?: {
+      mode: 'inherit' | 'replace' | 'hide' | 'affix';
+      layout?: (NavigationMenuBlock | RichTextBlock)[] | null;
+      beforeFooter?: RichTextBlock[] | null;
+      afterFooter?: RichTextBlock[] | null;
+    };
   };
   navigation?: {};
   updatedAt: string;
@@ -1826,6 +1832,14 @@ export interface StoryPagesSelect<T extends boolean = true> {
               afterHeader?: T | {};
             };
         content?: T;
+        footerOverrides?:
+          | T
+          | {
+              mode?: T;
+              layout?: T | {};
+              beforeFooter?: T | {};
+              afterFooter?: T | {};
+            };
       };
   navigation?: T | {};
   updatedAt?: T;
