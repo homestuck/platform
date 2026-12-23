@@ -61,7 +61,7 @@ const Theme = ({
 
       enable?.()
     },
-    [nonce],
+    [nonce, dataAttribute, disableTransitionOnChange],
   )
 
   // localStorage event handling

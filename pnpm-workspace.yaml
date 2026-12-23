@@ -2,7 +2,7 @@ allowBuilds:
   esbuild: true
 catalog:
   '@changesets/cli': ^3.2.0
-  '@chromatic-com/storybook': ^5.6.1
+  '@chromatic-com/storybook': ^5.6.2
   '@commitlint/cli': ^21.3.0
   '@commitlint/config-conventional': ^21.3.0
   '@commitlint/config-pnpm-scopes': ^21.3.0
@@ -19,7 +19,7 @@ catalog:
   'cn': ^0.5.2
   'colord': ^2.14.1
   'date-fns': ^4.4.0
-  'eslint-plugin-react-you-might-not-need-an-effect': ^1.4.0
+  'eslint-plugin-react-you-might-not-need-an-effect': ^1.4.1
   'eslint-plugin-regexp': ^3.3.3
   'graphql': ^16.15.0
   'inflection': ^3.0.2
@@ -41,22 +41,22 @@ catalogs:
     'next-sitemap': ^4.2.3
     'next-themes': ^0.4.6
   payload:
-    '@payloadcms/admin-bar': 4.0.0-beta.15
-    '@payloadcms/db-mongodb': 4.0.0-beta.15
-    '@payloadcms/graphql': 4.0.0-beta.15
-    '@payloadcms/next': 4.0.0-beta.15
-    '@payloadcms/richtext-lexical': 4.0.0-beta.15
-    '@payloadcms/plugin-form-builder': 4.0.0-beta.15
-    '@payloadcms/plugin-redirects': 4.0.0-beta.15
-    '@payloadcms/plugin-search': 4.0.0-beta.15
-    '@payloadcms/plugin-seo': 4.0.0-beta.15
-    '@payloadcms/storage-s3': 4.0.0-beta.15
-    '@payloadcms/transformer-sharp': 4.0.0-beta.15
-    '@payloadcms/translations': 4.0.0-beta.15
-    '@payloadcms/typescript-plugin': 4.0.0-beta.15
-    '@payloadcms/ui': 4.0.0-beta.15
+    '@payloadcms/admin-bar': beta
+    '@payloadcms/db-mongodb': beta
+    '@payloadcms/graphql': beta
+    '@payloadcms/next': beta
+    '@payloadcms/richtext-lexical': beta
+    '@payloadcms/plugin-form-builder': beta
+    '@payloadcms/plugin-redirects': beta
+    '@payloadcms/plugin-search': beta
+    '@payloadcms/plugin-seo': beta
+    '@payloadcms/storage-s3': beta
+    '@payloadcms/transformer-sharp': beta
+    '@payloadcms/translations': beta
+    '@payloadcms/typescript-plugin': beta
+    '@payloadcms/ui': beta
     'oxlint-plugin-payload': ^0.1.0
-    'payload': 4.0.0-beta.15
+    'payload': beta
     'payload-better-editor': ^1.6.0
   react:
     '@base-ui/react': ^1.10.0
@@ -73,20 +73,20 @@ catalogs:
     'sonner': ^2.0.8
   storybook:
     '@storybook-community/storybook-dark-mode': ^8.0.0
-    '@storybook/addon-a11y': ^11.0.7
-    '@storybook/addon-docs': ^11.0.7
-    '@storybook/addon-links': ^11.0.7
-    '@storybook/addon-themes': ^11.0.7
-    '@storybook/addon-vitest': ^11.0.7
-    '@storybook/nextjs-vite': ^11.0.7
-    'storybook': ^11.0.7
+    '@storybook/addon-a11y': ^11.1.0
+    '@storybook/addon-docs': ^11.1.0
+    '@storybook/addon-links': ^11.1.0
+    '@storybook/addon-themes': ^11.1.0
+    '@storybook/addon-vitest': ^11.1.0
+    '@storybook/nextjs-vite': ^11.1.0
+    'storybook': ^11.1.0
   tailwindcss:
     '@tailwindcss/turbopack': ^4.3.5
     '@tailwindcss/vite': ^4.3.5
     'tailwindcss': ^4.3.5
     'tw-animate-css': ^1.5.0
   vite:
-    '@vitejs/plugin-react': 6.3.1
+    '@vitejs/plugin-react': ^6.4.0
     '@vitest/browser-playwright': 5.1.2
     '@vitest/coverage-v8': 5.1.2
     'vite': npm:@voidzero-dev/vite-plus-core@8.4.4001
@@ -129,6 +129,8 @@ minimumReleaseAgeExclude:
   - vite
   - vite-plugin-*
   - vite-plus
+  - '@vitejs/plugin-react@6.4.0'
+  - '@chromatic-com/storybook@5.6.2'
 nodeVersion: 26.15.1
 overrides:
   'vite@*': catalog:vite

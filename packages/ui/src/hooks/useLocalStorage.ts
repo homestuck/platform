@@ -1,18 +1,21 @@
 'use client'
 
-import type { Dispatch, SetStateAction } from 'react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useMemo, useSyncExternalStore } from 'react'
 
-import { useEventCallback } from '@homestuck/ui/hooks/useEventCallback'
-import { useEventListener } from '@homestuck/ui/hooks/useEventListener'
 import { isFunction } from '@homestuck/utils/isFunction'
 
-declare global {
-  // oxlint-disable-next-line typescript/consistent-type-definitions
-  interface WindowEventMap {
-    'local-storage': CustomEvent
-  }
+const LOCAL_STORAGE_EVENT = 'local-storage-sync'
+
+const isCustomEvent = <T>(event: Event): event is CustomEvent<T> => {
+  return event instanceof CustomEvent
 }
+
+function dispatchStorageEvent(key: string) {
+  globalThis.window.dispatchEvent(new CustomEvent(LOCAL_STORAGE_EVENT, { detail: { key } }))
+}
+
+type Deserializer<T> = (raw: string) => T
+// | ((text: string, reviver?: (key: string, value: T, context: { source?: string }) => T) => T)
 
 /**
  * Options for customizing the behavior of serialization and deserialization.
@@ -27,7 +30,7 @@ type UseLocalStorageOptions<T> = {
   /**
    * A function to deserialize the stored value.
    */
-  deserializer?: (value: string) => T
+  deserializer?: (raw: string) => T
   /**
    * If `true` (default), the hook will initialize reading the local storage. In SSR, you should set
    * it to `false`, returning the initial value initially.
@@ -36,8 +39,6 @@ type UseLocalStorageOptions<T> = {
    */
   initializeWithValue?: boolean
 }
-
-const IS_SERVER = globalThis.window === undefined
 
 /**
  * Custom hook that uses the [`localStorage
@@ -62,146 +63,95 @@ const IS_SERVER = globalThis.window === undefined
 export function useLocalStorage<T>(
   key: string,
   initialValue: T | (() => T),
-  options: UseLocalStorageOptions<T> = {},
-): [T, Dispatch<SetStateAction<T>>, () => void] {
-  const { initializeWithValue = true } = options
-
-  const serializer = useCallback<(value: T) => string>(
-    (value) => {
-      if (options.serializer) {
-        return options.serializer(value)
-      }
-
-      return JSON.stringify(value)
-    },
-    [options],
+  options?: UseLocalStorageOptions<T>,
+) {
+  const serialize = options?.serializer ?? JSON.stringify
+  const deserialize: Deserializer<T> = options?.deserializer ?? JSON.parse
+  const resolvedInitialValue = useMemo(
+    () => (isFunction(initialValue) ? initialValue() : initialValue),
+    [initialValue],
   )
 
-  const deserializer = useCallback<(value: string) => T>(
-    (value) => {
-      if (options.deserializer) {
-        return options.deserializer(value)
-      }
-      // Support 'undefined' as a value
-      if (value === 'undefined') {
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        return undefined as unknown as T
+  const subscribe = useCallback(
+    (callback: () => void) => {
+      const handleStorage = (event: StorageEvent) => {
+        if (event.key === key || event.key === null) {
+          callback()
+        }
       }
 
-      const defaultValue = isFunction(initialValue) ? initialValue() : initialValue
-
-      let parsed: unknown
-      try {
-        parsed = JSON.parse(value)
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        return parsed as T
-      } catch (error) {
-        // oxlint-disable-next-line no-console
-        console.error(`Error parsing JSON while reading localStorage key “${key}”:`, error)
+      const handleCustomStorage = (event: Event) => {
+        if (isCustomEvent<{ key: string }>(event) && event.detail?.key === key) {
+          callback()
+        }
       }
-      return defaultValue // Return initialValue if parsing fails
+
+      globalThis.window.addEventListener('storage', handleStorage)
+      globalThis.window.addEventListener(LOCAL_STORAGE_EVENT, handleCustomStorage)
+
+      return () => {
+        globalThis.window.removeEventListener('storage', handleStorage)
+        globalThis.window.removeEventListener(LOCAL_STORAGE_EVENT, handleCustomStorage)
+      }
     },
-    [options, initialValue],
+    [key],
   )
 
-  // Get from local storage then
-  // parse stored json or return initialValue
-  const readValue = useCallback((): T => {
-    const initialValueToUse = isFunction(initialValue) ? initialValue() : initialValue
-
-    // Prevent build error "window is undefined" but keep working
-    if (IS_SERVER) {
-      return initialValueToUse
-    }
-
+  // Return the raw string so React's Object.is check stays stable
+  const getSnapshot = useCallback((): string | null => {
     try {
-      const raw = globalThis.window.localStorage.getItem(key)
-      return raw ? deserializer(raw) : initialValueToUse
-    } catch (error) {
-      // oxlint-disable-next-line no-console
-      console.warn(`Error reading localStorage key “${key}”:`, error)
-      return initialValueToUse
+      return globalThis.window.localStorage.getItem(key)
+    } catch {
+      return null
     }
-  }, [initialValue, key, deserializer])
-
-  const [storedValue, setStoredValue] = useState(() => {
-    if (initializeWithValue) {
-      return readValue()
-    }
-
-    return isFunction(initialValue) ? initialValue() : initialValue
-  })
-
-  // Return a wrapped version of useState's setter function that ...
-  // ... persists the new value to localStorage.
-  const setValue: Dispatch<SetStateAction<T>> = useEventCallback((value) => {
-    // Prevent build error "window is undefined" but keeps working
-    if (IS_SERVER) {
-      // oxlint-disable-next-line no-console
-      console.warn(
-        `Tried setting localStorage key “${key}” even though environment is not a client`,
-      )
-    }
-
-    try {
-      // Allow value to be a function so we have the same API as useState
-      const newValue = isFunction<(prevState: T) => T>(value) ? value(readValue()) : value
-
-      // Save to local storage
-      globalThis.window.localStorage.setItem(key, serializer(newValue))
-
-      // Save state
-      setStoredValue(newValue)
-
-      // We dispatch a custom event so every similar useLocalStorage hook is notified
-      globalThis.window.dispatchEvent(new StorageEvent('local-storage', { key }))
-    } catch (error) {
-      // oxlint-disable-next-line no-console
-      console.warn(`Error setting localStorage key “${key}”:`, error)
-    }
-  })
-
-  const removeValue = useEventCallback(() => {
-    // Prevent build error "window is undefined" but keeps working
-    if (IS_SERVER) {
-      // oxlint-disable-next-line no-console
-      console.warn(
-        `Tried removing localStorage key “${key}” even though environment is not a client`,
-      )
-    }
-
-    const defaultValue = isFunction(initialValue) ? initialValue() : initialValue
-
-    // Remove the key from local storage
-    globalThis.window.localStorage.removeItem(key)
-
-    // Save state with default value
-    setStoredValue(defaultValue)
-
-    // We dispatch a custom event so every similar useLocalStorage hook is notified
-    globalThis.window.dispatchEvent(new StorageEvent('local-storage', { key }))
-  })
-
-  useEffect(() => {
-    setStoredValue(readValue())
   }, [key])
 
-  const handleStorageChange = useCallback(
-    (event: StorageEvent | CustomEvent) => {
-      if ('key' in event && event.key !== key) {
-        return
+  const getServerSnapshot = useCallback((): string | null => null, [])
+
+  const rawValue = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+
+  // Deserialize outside of getSnapshot to avoid infinite re-render loops
+  const value = useMemo<T>(() => {
+    if (rawValue === null) {
+      return resolvedInitialValue
+    }
+    try {
+      return deserialize(rawValue)
+    } catch (error) {
+      // oxlint-disable-next-line no-console
+      console.warn(`Error deserializing localStorage key "${key}":`, error)
+      return resolvedInitialValue
+    }
+  }, [rawValue, resolvedInitialValue, deserialize, key])
+
+  const setValue = useCallback(
+    (updater: T | ((prev: T) => T)) => {
+      try {
+        const currentRaw = globalThis.window.localStorage.getItem(key)
+        const currentValue = currentRaw === null ? resolvedInitialValue : deserialize(currentRaw)
+
+        const nextValue = isFunction<(prev: T) => T>(updater) ? updater(currentValue) : updater
+
+        globalThis.window.localStorage.setItem(key, serialize(nextValue))
+
+        dispatchStorageEvent(key)
+      } catch (error) {
+        // oxlint-disable-next-line no-console
+        console.warn(`Error setting localStorage key "${key}":`, error)
       }
-      setStoredValue(readValue())
     },
-    [key, readValue],
+    [key, resolvedInitialValue, serialize, deserialize],
   )
 
-  // this only works for other documents, not the current one
-  useEventListener('storage', handleStorageChange)
+  const removeValue = useCallback(() => {
+    try {
+      globalThis.window.localStorage.removeItem(key)
+      dispatchStorageEvent(key)
+    } catch (error) {
+      // oxlint-disable-next-line no-console
+      console.warn(`Error removing localStorage key "${key}":`, error)
+    }
+  }, [key])
 
-  // this is a custom event, triggered in writeValueToLocalStorage
-  // See: useLocalStorage()
-  useEventListener('local-storage', handleStorageChange)
-
-  return [storedValue, setValue, removeValue]
+  return [value, setValue, removeValue] as const
 }

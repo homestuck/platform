@@ -3,7 +3,15 @@
 import type { ThemeMode as ThemeModeType, ThemeModeProviderProps, UseThemeModeProps } from './types'
 
 import Script from 'next/script'
-import React from 'react'
+import React, {
+  createContext,
+  memo,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
 
 import { useLocalStorage } from '#hooks/useLocalStorage'
 
@@ -12,12 +20,12 @@ import { disableAnimation } from './helpers/disableAnimation'
 import { getSystemThemeMode } from './helpers/getSystemThemeMode'
 import { script } from './script'
 
-const ThemeModeContext = React.createContext<UseThemeModeProps | undefined>(undefined)
+const ThemeModeContext = createContext<UseThemeModeProps | undefined>(undefined)
 
 const defaultContext: UseThemeModeProps = { setThemeMode: (_) => {} }
 
 // oxlint-disable-next-line react/display-name
-export const ThemeModeScript = React.memo(
+export const ThemeModeScript = memo(
   ({
     storageKey,
     enableSystem,
@@ -44,7 +52,7 @@ export const ThemeModeScript = React.memo(
   },
 )
 
-export const useThemeMode = () => React.useContext(ThemeModeContext) ?? defaultContext
+export const useThemeMode = () => useContext(ThemeModeContext) ?? defaultContext
 
 const ThemeMode = ({
   disableTransitionOnChange = false,
@@ -58,11 +66,11 @@ const ThemeMode = ({
 }: ThemeModeProviderProps) => {
   const [themeMode, setThemeMode] = useLocalStorage<ThemeModeType>(storageKey, defaultThemeMode)
 
-  const [resolvedThemeMode, setResolvedThemeMode] = React.useState(() =>
+  const [resolvedThemeMode, setResolvedThemeMode] = useState(() =>
     themeMode === 'system' ? getSystemThemeMode() : themeMode,
   )
 
-  const applyThemeMode = React.useCallback(
+  const applyThemeMode = useCallback(
     (themeMode?: string) => {
       let resolved = themeMode
       if (!resolved) return
@@ -92,7 +100,7 @@ const ThemeMode = ({
     [nonce],
   )
 
-  const handleMediaQuery = React.useCallback(
+  const handleMediaQuery = useCallback(
     (e: MediaQueryListEvent | MediaQueryList) => {
       const resolved = getSystemThemeMode(e)
       setResolvedThemeMode(resolved)
@@ -101,11 +109,11 @@ const ThemeMode = ({
         applyThemeMode('system')
       }
     },
-    [themeMode],
+    [themeMode, applyThemeMode, enableSystem],
   )
 
   // Always listen to System preference
-  React.useEffect(() => {
+  useEffect(() => {
     const media = globalThis.window.matchMedia(DARK_MEDIA_QUERY)
 
     // oxlint-disable-next-line typescript/no-deprecated --- Intentionally use deprecated listener methods to support iOS & old browsers
@@ -117,7 +125,7 @@ const ThemeMode = ({
   }, [handleMediaQuery])
 
   // localStorage event handling
-  React.useEffect(() => {
+  useEffect(() => {
     const handleStorage = (event: StorageEvent) => {
       if (event.key !== storageKey) {
         return
@@ -137,11 +145,11 @@ const ThemeMode = ({
   }, [setThemeMode])
 
   // Whenever theme or forcedTheme changes, apply it
-  React.useEffect(() => {
+  useEffect(() => {
     applyThemeMode(themeMode)
   }, [themeMode])
 
-  const providerValue = React.useMemo(
+  const providerValue = useMemo(
     () => ({
       resolvedThemeMode: themeMode === 'system' ? resolvedThemeMode : themeMode,
       setThemeMode,
@@ -170,7 +178,7 @@ const ThemeMode = ({
 }
 
 export const ThemeModeProvider = (props: ThemeModeProviderProps) => {
-  const context = React.useContext(ThemeModeContext)
+  const context = useContext(ThemeModeContext)
 
   // Ignore nested context providers, just passthrough children
   if (context) return props.children

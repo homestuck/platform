@@ -1,4 +1,4 @@
-import type { Block, PayloadRequest } from 'payload'
+import type { Block } from 'payload'
 
 import { BlocksFeature, FixedToolbarFeature } from '@payloadcms/richtext-lexical'
 
@@ -11,25 +11,25 @@ import {
   STORY_PAGE_LEXICAL_BLOCK_COMPONENT_PATH,
 } from './constants'
 
-const templateSectionDefault =
-  (section: 'header' | 'content' | 'footer') =>
-  async ({ req }: { req: PayloadRequest }) => {
-    const { storyPageTemplate } = await req.payload.findGlobal({
-      depth: 0,
-      overrideAccess: true,
-      select: {
-        storyPageTemplate: {
-          layout: {
-            [section]: true,
-          },
-        },
-      },
-      slug: 'website-templates',
-    })
+// const templateSectionDefault =
+//   (section: 'header' | 'content' | 'footer') =>
+//   async ({ req }: { req: PayloadRequest }) => {
+//     const { storyPageTemplate } = await req.payload.findGlobal({
+//       depth: 0,
+//       overrideAccess: true,
+//       select: {
+//         storyPageTemplate: {
+//           layout: {
+//             [section]: true,
+//           },
+//         },
+//       },
+//       slug: 'website-templates',
+//     })
 
-    // return websiteTemplates.storyPageTemplate?.layout?.[section] ?? null
-    return null
-  }
+//     // return websiteTemplates.storyPageTemplate?.layout?.[section] ?? null
+//     return null
+//   }
 
 export const StoryPageHeader = {
   admin: {
