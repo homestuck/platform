@@ -1,6 +1,5 @@
-import type { BlockElement } from '#blocks/types'
 import type { ArchiveBlock as ArchiveBlockProps } from '#payload.types'
 
-export const ArchiveBlock: BlockElement<ArchiveBlockProps> = () => {
+export const ArchiveBlock: React.FC<ArchiveBlockProps> = () => {
   return <div></div>
 }

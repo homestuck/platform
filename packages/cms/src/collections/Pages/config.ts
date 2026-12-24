@@ -2,6 +2,8 @@ import type { CollectionConfig, NamedTab, UnnamedGroupField, UnnamedTab } from '
 
 import { MetaDescriptionField, MetaTitleField, OverviewField } from '@payloadcms/plugin-seo/fields'
 
+import { env as payloadEnv } from '@homestuck/env/payload'
+
 import { everyoneAccess } from '#access/everyone'
 import { publishedAtField } from '#fields/publishedAt'
 import { slugField } from '#fields/slug'
@@ -68,8 +70,10 @@ export const Pages = {
       Icon: PAGES_ICON_COMPONENT_PATH,
     },
     // The toggle appears once this returns a non-empty URL.
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    preview: (doc) => (doc?.slug ? `/${doc.slug as string}` : ''),
+    preview: (doc) =>
+      doc?.url && typeof doc.url === 'string'
+        ? `/api/preview?secret=${payloadEnv.PAYLOAD_PRIVATE_SECRET}&path=${doc.url}`
+        : '',
     useAsTitle: 'title',
   },
   authorship: false,

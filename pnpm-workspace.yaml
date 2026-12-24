@@ -65,7 +65,7 @@ catalogs:
     '@types/react-dom': ^19.3.0
     'babel-plugin-react-compiler': ^1.0.0
     'cmdk': ^1.1.1
-    'lucide-react': ^1.95.0
+    'lucide-react': ^1.96.0
     'react': ^19.3.1
     'react-day-picker': ^10.0.3
     'react-dom': ^19.3.1
@@ -92,11 +92,11 @@ catalogs:
     'vite': npm:@voidzero-dev/vite-plus-core@8.4.4001
     'vitest': 5.1.2
     'vite-plus': 1.11.1
-    'vite-tsconfig-paths': 6.1.1
 minimumReleaseAgeExclude:
   - '@base-ui/*'
   - '@bundled-es-modules/glob'
   - '@changesets/*'
+  - '@chromatic-com/*'
   - '@next/*'
   - '@oxfmt/*'
   - '@payloadcms/*'
@@ -107,6 +107,7 @@ minimumReleaseAgeExclude:
   - '@turbo/*'
   - '@types/*'
   - '@unpunnyfuns/*'
+  - '@vitejs/*'
   - '@vitest/*'
   - '@voidzero-dev/*'
   - chromatic
@@ -129,12 +130,9 @@ minimumReleaseAgeExclude:
   - vite
   - vite-plugin-*
   - vite-plus
-  - '@vitejs/plugin-react@6.4.0'
-  - '@chromatic-com/storybook@5.6.2'
 nodeVersion: 26.15.1
 overrides:
   'vite@*': catalog:vite
-  'vite-tsconfig-paths': next
   'vitest@*': catalog:vite
 packages:
   - 'apps/*'

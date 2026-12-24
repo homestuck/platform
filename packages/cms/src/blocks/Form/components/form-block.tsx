@@ -1,5 +1,5 @@
 'use client'
-import type { BlockElement } from '#blocks/types'
+
 import type { FormBlock as FormBlockProps } from '#payload.types'
 import type { FormFieldBlock, Form as FormType } from '@payloadcms/plugin-form-builder/types'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
@@ -23,7 +23,7 @@ import { formFields } from '../fields'
 //   introContent?: SerializedEditorState
 // }
 
-export const FormBlock: BlockElement<FormBlockProps> = (props) => {
+export const FormBlock: React.FC<FormBlockProps> = (props) => {
   const { enableIntro, form: formFromProps, introContent } = props
 
   const {

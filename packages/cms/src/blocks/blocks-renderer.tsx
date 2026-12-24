@@ -2,7 +2,7 @@ import type { BlockData, BlockElement } from './types'
 
 import React from 'react'
 
-import { BLOCK_CATALOG } from './constants'
+import { BLOCK_COMPONENT_MAP } from './constants'
 
 export const BlocksRenderer: React.FC<{
   blocks?: BlockData[]
@@ -15,7 +15,7 @@ export const BlocksRenderer: React.FC<{
         const { blockType } = block
         // @ts-expect-error -- `templateVariable` Block will not have component
         // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        const Block = BLOCK_CATALOG[blockType] as BlockElement<BlockData<typeof blockType>>
+        const Block = BLOCK_COMPONENT_MAP[blockType] as BlockElement<BlockData<typeof blockType>>
         return <Block {...block} key={index} />
       })}
     </React.Fragment>

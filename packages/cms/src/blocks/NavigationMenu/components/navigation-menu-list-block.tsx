@@ -1,4 +1,3 @@
-import type { BlockElement } from '#blocks/types'
 import type { NavigationMenuListBlock as NavigationMenuListBlockProps } from '#payload.types'
 
 import { cn } from 'cn'
@@ -8,7 +7,7 @@ import { NavigationMenuList, NavigationMenuItem } from '@homestuck/ui/navigation
 import { NavigationMenuDropdownBlock } from './navigation-menu-dropdown-block'
 import { NavigationMenuLinkBlock } from './navigation-menu-link-block'
 
-export const NavigationMenuListBlock: BlockElement<NavigationMenuListBlockProps> = ({ items }) =>
+export const NavigationMenuListBlock: React.FC<NavigationMenuListBlockProps> = ({ items }) =>
   items ? (
     <NavigationMenuList className={cn('divide-x divide-white')}>
       {items.map((item, index) => (

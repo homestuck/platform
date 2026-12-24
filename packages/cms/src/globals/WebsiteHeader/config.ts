@@ -1,32 +1,32 @@
-import type { GlobalConfig, UnnamedGroupField } from 'payload'
+import type { GlobalConfig } from 'payload'
 
 import { authenticatedAccess } from '#access/authenticated'
 import { everyoneAccess } from '#access/everyone'
-import { inlineStylesField } from '#fields/inlineStyles'
+// import { inlineStylesField } from '#fields/inlineStyles'
 import { revalidateGlobal } from '#hooks/revalidateGlobal'
 import { t } from '#i18n'
 
 import { WEBSITE_HEADER_DESCRIPTION_COMPONENT_PATH } from './constants'
 
-const sidebarFieldsGroup: UnnamedGroupField = {
-  admin: {
-    position: 'sidebar',
-  },
-  fields: [
-    {
-      fields: [
-        inlineStylesField({
-          overrides: {
-            label: false,
-          },
-        }),
-      ],
-      label: t('fields:inlineStyles:label'),
-      type: 'collapsible',
-    },
-  ],
-  type: 'group',
-} as const
+// const sidebarFieldsGroup: UnnamedGroupField = {
+//   admin: {
+//     position: 'sidebar',
+//   },
+//   fields: [
+//     {
+//       fields: [
+//         inlineStylesField({
+//           overrides: {
+//             label: false,
+//           },
+//         }),
+//       ],
+//       label: t('fields:inlineStyles:label'),
+//       type: 'collapsible',
+//     },
+//   ],
+//   type: 'group',
+// } as const
 
 export const WebsiteHeader = {
   access: {
@@ -45,7 +45,7 @@ export const WebsiteHeader = {
       },
     },
     group: 'Website Configuration',
-    preview: () => '/preview?global=website-header',
+    preview: (_doc) => '/preview?global=website-header',
   },
   authorship: false,
   fields: [
@@ -54,7 +54,7 @@ export const WebsiteHeader = {
       name: 'layout',
       type: 'blocks',
     },
-    sidebarFieldsGroup,
+    // sidebarFieldsGroup,
   ],
   hooks: {
     afterChange: [revalidateGlobal],

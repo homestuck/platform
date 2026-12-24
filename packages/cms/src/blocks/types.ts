@@ -10,3 +10,11 @@ export type BlockConfig<TSlug extends BlockSlug = BlockSlug> = Config['blocks'][
 export type BlockData<TSlug extends BlockSlug = BlockSlug> = BlockConfig<TSlug>
 
 export type BlockElement<TData extends BlockData = BlockData> = (props: TData) => React.ReactNode
+
+export type BlockComponentMap = {
+  [K in BlockSlug]: React.FC<Config['blocks'][K]>
+}
+
+export type BlockProps<T extends BlockSlug = BlockSlug> = Config['blocks'][T]
+
+export type BlockComponent<T extends BlockSlug = BlockSlug> = BlockComponentMap[T]

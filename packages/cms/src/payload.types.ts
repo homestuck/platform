@@ -149,36 +149,25 @@ export type LexicalNodes_7262A34B =
   | SerializedHeadingNode<LexicalNodes_7262A34B>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_2E039E83".
+ * via the `definition` "LexicalNodes_BC77D70D".
  */
-export type LexicalNodes_2E039E83 =
+export type LexicalNodes_BC77D70D =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_2E039E83>
-  | SerializedInlineBlockNode<TemplateVariableBlock>
-  | SerializedHeadingNode<LexicalNodes_2E039E83>;
+  | SerializedParagraphNode<LexicalNodes_BC77D70D>
+  | SerializedBlockNode<StoryPageHeaderBlock | StoryPageContentBlock | StoryPageFooterBlock>
+  | SerializedHeadingNode<LexicalNodes_BC77D70D>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_F98ACC74".
+ * via the `definition` "LexicalNodes_5FF40F04".
  */
-export type LexicalNodes_F98ACC74 =
+export type LexicalNodes_5FF40F04 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_F98ACC74>
-  | SerializedBlockNode<StoryPageHeaderBlock_DF96D7D5 | StoryPageContentBlock_03F7A041 | StoryPageFooterBlock_C4A78F74>
-  | SerializedHeadingNode<LexicalNodes_F98ACC74>;
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_0480DB41".
- */
-export type LexicalNodes_0480DB41 =
-  | SerializedTextNode
-  | SerializedTabNode
-  | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_0480DB41>
-  | SerializedBlockNode<StoryPageBlock_3B87305E>;
+  | SerializedParagraphNode<LexicalNodes_5FF40F04>
+  | SerializedBlockNode<StoryPageBlock_8AE4BE74>;
 
 export interface Config {
   auth: {
@@ -188,16 +177,10 @@ export interface Config {
     archive: ArchiveBlock;
     formBlock: FormBlock;
     navigationMenu: NavigationMenuBlock;
-    navigationMenuDropdown: NavigationMenuDropdownBlock;
-    navigationMenuLink: NavigationMenuLinkBlock;
-    navigationMenuList: NavigationMenuListBlock;
     richText: RichTextBlock;
     script: ScriptBlock;
     storyPageBlock: StoryPageBlock;
-    storyPageHeader: StoryPageHeaderBlock;
-    storyPageContent: StoryPageContentBlock;
-    storyPageFooter: StoryPageFooterBlock;
-    templateVariable: TemplateVariableBlock_9D90C9C5;
+    templateVariable: TemplateVariableBlock;
   };
   collections: {
     assets: Asset;
@@ -667,7 +650,7 @@ export interface StoryPage {
       beforeHeader?: RichTextBlock[] | null;
       afterHeader?: RichTextBlock[] | null;
     };
-    content?: LexicalRichText<LexicalNodes_0480DB41> | null;
+    content?: LexicalRichText<LexicalNodes_5FF40F04> | null;
     footerOverrides?: {
       mode: 'inherit' | 'replace' | 'hide' | 'affix';
       layout?: (NavigationMenuBlock | RichTextBlock)[] | null;
@@ -933,7 +916,7 @@ export interface Textarea {
  * via the `definition` "StoryPageBlock".
  */
 export interface StoryPageBlock {
-  layout?: LexicalRichText<LexicalNodes_F98ACC74> | null;
+  layout?: LexicalRichText<LexicalNodes_BC77D70D> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'storyPageBlock';
@@ -961,41 +944,9 @@ export interface ScriptBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StoryPageHeaderBlock".
+ * via the `definition` "TemplateVariableBlock".
  */
-export interface StoryPageHeaderBlock {
-  content?: LexicalRichText<LexicalNodes_7262A34B> | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'storyPageHeader';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StoryPageContentBlock".
- */
-export interface StoryPageContentBlock {
-  content?: LexicalRichText<LexicalNodes_7262A34B> | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'storyPageContent';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StoryPageFooterBlock".
- */
-export interface StoryPageFooterBlock {
-  content?: LexicalRichText<LexicalNodes_7262A34B> | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'storyPageFooter';
-}
-/**
- * Multiple blocks resolve to the `TemplateVariableBlock` interface with different fields, so a content hash is appended to keep the generated types stable and unambiguous. Set a unique `interfaceName` on the block to choose the name yourself. See https://payloadcms.com/docs/typescript/generating-types#block-interface-name-collisions
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TemplateVariableBlock_9D90C9C5".
- */
-export interface TemplateVariableBlock_9D90C9C5 {
+export interface TemplateVariableBlock {
   fieldPath?: string | null;
   value?: string | null;
   id?: string | null;
@@ -2372,7 +2323,6 @@ export interface WebsiteAppearance {
 export interface WebsiteHeader {
   id: string;
   layout?: NavigationMenuBlock[] | null;
-  inlineStyles?: unknown;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2395,14 +2345,10 @@ export interface WebsiteTemplates {
   createdAt?: string | null;
   updatedAt?: string | null;
   storyTemplate?: {
-    richText?: LexicalRichText<LexicalNodes_2E039E83> | null;
+    richText?: LexicalRichText<LexicalNodes_7262A34B> | null;
   };
   storyPageTemplate?: {
-    layout?: {
-      header?: StoryPageHeaderBlock[] | null;
-      content?: StoryPageContentBlock[] | null;
-      footer?: StoryPageFooterBlock[] | null;
-    };
+    layout?: {};
   };
 }
 /**
@@ -2578,7 +2524,6 @@ export interface WebsiteAppearanceSelect<T extends boolean = true> {
  */
 export interface WebsiteHeaderSelect<T extends boolean = true> {
   layout?: T | {};
-  inlineStyles?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2608,13 +2553,7 @@ export interface WebsiteTemplatesSelect<T extends boolean = true> {
   storyPageTemplate?:
     | T
     | {
-        layout?:
-          | T
-          | {
-              header?: T | {};
-              content?: T | {};
-              footer?: T | {};
-            };
+        layout?: T | {};
       };
   globalType?: T;
 }
@@ -2821,45 +2760,29 @@ export interface TaskSchedulePublish {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TemplateVariableBlock".
+ * via the `definition` "StoryPageHeaderBlock".
  */
-export interface TemplateVariableBlock {
-  id: string;
-  blockType: 'templateVariable';
-  fieldPath?: string | null;
-  value?: string | null;
-}
-/**
- * Multiple blocks resolve to the `StoryPageHeaderBlock` interface with different fields, so a content hash is appended to keep the generated types stable and unambiguous. Set a unique `interfaceName` on the block to choose the name yourself. See https://payloadcms.com/docs/typescript/generating-types#block-interface-name-collisions
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StoryPageHeaderBlock_DF96D7D5".
- */
-export interface StoryPageHeaderBlock_DF96D7D5 {
+export interface StoryPageHeaderBlock {
   id: string;
   blockType: 'storyPageHeader';
   content?: LexicalRichText<LexicalNodes_7262A34B> | null;
   blockName?: string | null;
 }
 /**
- * Multiple blocks resolve to the `StoryPageContentBlock` interface with different fields, so a content hash is appended to keep the generated types stable and unambiguous. Set a unique `interfaceName` on the block to choose the name yourself. See https://payloadcms.com/docs/typescript/generating-types#block-interface-name-collisions
- *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StoryPageContentBlock_03F7A041".
+ * via the `definition` "StoryPageContentBlock".
  */
-export interface StoryPageContentBlock_03F7A041 {
+export interface StoryPageContentBlock {
   id: string;
   blockType: 'storyPageContent';
   content?: LexicalRichText<LexicalNodes_7262A34B> | null;
   blockName?: string | null;
 }
 /**
- * Multiple blocks resolve to the `StoryPageFooterBlock` interface with different fields, so a content hash is appended to keep the generated types stable and unambiguous. Set a unique `interfaceName` on the block to choose the name yourself. See https://payloadcms.com/docs/typescript/generating-types#block-interface-name-collisions
- *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StoryPageFooterBlock_C4A78F74".
+ * via the `definition` "StoryPageFooterBlock".
  */
-export interface StoryPageFooterBlock_C4A78F74 {
+export interface StoryPageFooterBlock {
   id: string;
   blockType: 'storyPageFooter';
   content?: LexicalRichText<LexicalNodes_7262A34B> | null;
@@ -2869,12 +2792,12 @@ export interface StoryPageFooterBlock_C4A78F74 {
  * Multiple blocks resolve to the `StoryPageBlock` interface with different fields, so a content hash is appended to keep the generated types stable and unambiguous. Set a unique `interfaceName` on the block to choose the name yourself. See https://payloadcms.com/docs/typescript/generating-types#block-interface-name-collisions
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StoryPageBlock_3B87305E".
+ * via the `definition` "StoryPageBlock_8AE4BE74".
  */
-export interface StoryPageBlock_3B87305E {
+export interface StoryPageBlock_8AE4BE74 {
   id: string;
   blockType: 'storyPageBlock';
-  layout?: LexicalRichText<LexicalNodes_F98ACC74> | null;
+  layout?: LexicalRichText<LexicalNodes_BC77D70D> | null;
   blockName?: string | null;
 }
 /**
