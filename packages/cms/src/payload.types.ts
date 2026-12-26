@@ -201,6 +201,8 @@ export interface Config {
     users: User;
     forms: Form;
     'form-submissions': FormSubmission;
+    exports: Export;
+    imports: Import;
     redirects: Redirect;
     search: Search;
     'payload-kv': PayloadKv;
@@ -236,6 +238,8 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
+    exports: ExportsSelect<false> | ExportsSelect<true>;
+    imports: ImportsSelect<false> | ImportsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     search: SearchSelect<false> | SearchSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -254,7 +258,6 @@ export interface Config {
     'website-header': WebsiteHeader;
     'website-footer': WebsiteFooter;
     'website-templates': WebsiteTemplates;
-    'better-editor-settings': BetterEditorSetting;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
@@ -263,7 +266,6 @@ export interface Config {
     'website-header': WebsiteHeaderSelect<false> | WebsiteHeaderSelect<true>;
     'website-footer': WebsiteFooterSelect<false> | WebsiteFooterSelect<true>;
     'website-templates': WebsiteTemplatesSelect<false> | WebsiteTemplatesSelect<true>;
-    'better-editor-settings': BetterEditorSettingsSelect<false> | BetterEditorSettingsSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'en-US';
@@ -278,6 +280,8 @@ export interface Config {
   jobs: {
     tasks: {
       createHomePage: TaskCreateHomePage;
+      createCollectionExport: TaskCreateCollectionExport;
+      createCollectionImport: TaskCreateCollectionImport;
       schedulePublish: TaskSchedulePublish;
       inline: {
         input: unknown;
@@ -351,9 +355,8 @@ export interface ArchiveBlock {
  */
 export interface Story {
   id: string;
-  parentStory?: (string | null) | Story;
-  title: string;
   parent?: (string | null) | Folder;
+  title: string;
   slug: string;
   publishedAt?: string | null;
   _h_stories?: (string | null) | Story;
@@ -405,10 +408,9 @@ export interface Story {
  */
 export interface Folder {
   id: string;
-  parent?: (string | null) | Folder;
+  parent?: (string | null) | Story;
   name: string;
   slug: string;
-  parentStory?: (string | null) | Story;
   _h_folders?: (string | null) | Folder;
   updatedAt: string;
   createdAt: string;
@@ -590,7 +592,7 @@ export interface User {
 export interface Panel {
   id: string;
   alt: string;
-  parentStory: string | Story;
+  parent: string | Story;
   storySlug?: string | null;
   prefix?: string | null;
   _objectKey?: string | null;
@@ -624,9 +626,10 @@ export interface Panel {
  */
 export interface StoryPage {
   id: string;
-  parentStory: string | Story;
+  parentStory?: (string | null) | StoryPage;
   title: string;
   computedTitle?: string | null;
+  parent: string | Story;
   slug: string;
   url?: string | null;
   pageNumber: number;
@@ -1197,6 +1200,123 @@ export interface FormSubmission {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "exports".
+ */
+export interface Export {
+  id: string;
+  name?: string | null;
+  format: 'csv' | 'json';
+  limit?: number | null;
+  page?: number | null;
+  sort?: string | null;
+  sortOrder?: ('asc' | 'desc') | null;
+  locale?: ('all' | 'en-US') | null;
+  drafts?: ('yes' | 'no') | null;
+  selectionToUse?: ('currentSelection' | 'currentFilters' | 'all') | null;
+  fields?: string[] | null;
+  collectionSlug: string;
+  where?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  _stored?: boolean | null;
+  _transforms?: UploadTransforms;
+  original?: {
+    filename?: string | null;
+    url?: string | null;
+    mimeType?: string | null;
+    filesize?: number | null;
+    width?: number | null;
+    height?: number | null;
+    prefix?: string | null;
+    _objectKey?: string | null;
+    _stored?: boolean | null;
+  };
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "imports".
+ */
+export interface Import {
+  id: string;
+  collectionSlug: string;
+  importMode?: ('create' | 'update' | 'upsert') | null;
+  matchField?: string | null;
+  status?: ('pending' | 'completed' | 'partial' | 'failed') | null;
+  summary?: {
+    imported?: number | null;
+    updated?: number | null;
+    total?: number | null;
+    issues?: number | null;
+    issueDetails?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  _stored?: boolean | null;
+  _transforms?: UploadTransforms;
+  original?: {
+    filename?: string | null;
+    url?: string | null;
+    mimeType?: string | null;
+    filesize?: number | null;
+    width?: number | null;
+    height?: number | null;
+    prefix?: string | null;
+    _objectKey?: string | null;
+    _stored?: boolean | null;
+  };
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1321,7 +1441,7 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'createHomePage' | 'schedulePublish';
+        taskSlug: 'inline' | 'createHomePage' | 'createCollectionExport' | 'createCollectionImport' | 'schedulePublish';
         taskID: string;
         input:
           | {
@@ -1352,13 +1472,16 @@ export interface PayloadJob {
           | boolean
           | null;
         parent?: {
-          taskSlug?: ('inline' | 'createHomePage' | 'schedulePublish') | null;
+          taskSlug?:
+            | ('inline' | 'createHomePage' | 'createCollectionExport' | 'createCollectionImport' | 'schedulePublish')
+            | null;
           taskID?: string | null;
         };
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'createHomePage' | 'schedulePublish') | null;
+  taskSlug?:
+    ('inline' | 'createHomePage' | 'createCollectionExport' | 'createCollectionImport' | 'schedulePublish') | null;
   queue?: string | null;
   waitUntil?: string | null;
   processingUntil?: string | null;
@@ -1584,7 +1707,6 @@ export interface FoldersSelect<T extends boolean = true> {
   parent?: T;
   name?: T;
   slug?: T;
-  parentStory?: T;
   _h_folders?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1656,7 +1778,7 @@ export interface PagesSelect<T extends boolean = true> {
  */
 export interface PanelsSelect<T extends boolean = true> {
   alt?: T;
-  parentStory?: T;
+  parent?: T;
   storySlug?: T;
   prefix?: T;
   _objectKey?: T;
@@ -1735,9 +1857,8 @@ export interface RolesSelect<T extends boolean = true> {
  * via the `definition` "stories_select".
  */
 export interface StoriesSelect<T extends boolean = true> {
-  parentStory?: T;
-  title?: T;
   parent?: T;
+  title?: T;
   slug?: T;
   publishedAt?: T;
   _h_stories?: T;
@@ -1766,6 +1887,7 @@ export interface StoryPagesSelect<T extends boolean = true> {
   parentStory?: T;
   title?: T;
   computedTitle?: T;
+  parent?: T;
   slug?: T;
   url?: T;
   pageNumber?: T;
@@ -2108,6 +2230,99 @@ export interface FormSubmissionsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "exports_select".
+ */
+export interface ExportsSelect<T extends boolean = true> {
+  name?: T;
+  format?: T;
+  limit?: T;
+  page?: T;
+  sort?: T;
+  sortOrder?: T;
+  locale?: T;
+  drafts?: T;
+  selectionToUse?: T;
+  fields?: T;
+  collectionSlug?: T;
+  where?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  _stored?: T;
+  _transforms?: T;
+  original?:
+    | T
+    | {
+        filename?: T;
+        url?: T;
+        mimeType?: T;
+        filesize?: T;
+        width?: T;
+        height?: T;
+        prefix?: T;
+        _objectKey?: T;
+        _stored?: T;
+      };
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "imports_select".
+ */
+export interface ImportsSelect<T extends boolean = true> {
+  collectionSlug?: T;
+  importMode?: T;
+  matchField?: T;
+  status?: T;
+  summary?:
+    | T
+    | {
+        imported?: T;
+        updated?: T;
+        total?: T;
+        issues?: T;
+        issueDetails?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  _stored?: T;
+  _transforms?: T;
+  original?:
+    | T
+    | {
+        filename?: T;
+        url?: T;
+        mimeType?: T;
+        filesize?: T;
+        width?: T;
+        height?: T;
+        prefix?: T;
+        _objectKey?: T;
+        _stored?: T;
+      };
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects_select".
  */
 export interface RedirectsSelect<T extends boolean = true> {
@@ -2352,46 +2567,6 @@ export interface WebsiteTemplates {
   };
 }
 /**
- * Editor-wide preferences for the Better Editor overlay.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "better-editor-settings".
- */
-export interface BetterEditorSetting {
-  id: string;
-  sidebarPosition?: ('right' | 'left') | null;
-  /**
-   * Override admin.width on sidebar fields so they always span the full row.
-   */
-  forceFullWidthFields?: boolean | null;
-  tabletWidth?: number | null;
-  mobileWidth?: number | null;
-  /**
-   * Hex color (e.g. `#3b82f6`).
-   */
-  hoverColorTopLevel?: string | null;
-  /**
-   * Hex color for blocks nested inside another block.
-   */
-  hoverColorNested?: string | null;
-  /**
-   * Outline thickness in pixels (1–5).
-   */
-  hoverOutlineWidth?: number | null;
-  showHoverToolbar?: boolean | null;
-  hoverToolbarPosition?: ('top-right' | 'top-left' | 'bottom-right' | 'bottom-left') | null;
-  createdBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
@@ -2559,26 +2734,6 @@ export interface WebsiteTemplatesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "better-editor-settings_select".
- */
-export interface BetterEditorSettingsSelect<T extends boolean = true> {
-  sidebarPosition?: T;
-  forceFullWidthFields?: T;
-  tabletWidth?: T;
-  mobileWidth?: T;
-  hoverColorTopLevel?: T;
-  hoverColorNested?: T;
-  hoverOutlineWidth?: T;
-  showHoverToolbar?: T;
-  hoverToolbarPosition?: T;
-  createdBy?: T;
-  updatedBy?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats_select".
  */
 export interface PayloadJobsStatsSelect<T extends boolean = true> {
@@ -2633,6 +2788,8 @@ export interface CollectionQueryWidget {
       | 'users'
       | 'forms'
       | 'form-submissions'
+      | 'exports'
+      | 'imports'
       | 'redirects'
       | 'search';
     where?:
@@ -2676,6 +2833,8 @@ export interface ActivityWidget {
           | 'users'
           | 'forms'
           | 'form-submissions'
+          | 'exports'
+          | 'imports'
           | 'redirects'
           | 'search'
         )[]
@@ -2689,7 +2848,7 @@ export interface ActivityWidget {
  */
 export interface UploadDropzoneWidget {
   data?: {
-    excludedCollections?: ('assets' | 'audio' | 'icons' | 'panels')[] | null;
+    excludedCollections?: ('assets' | 'audio' | 'icons' | 'panels' | 'exports' | 'imports')[] | null;
   };
   width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }
@@ -2699,6 +2858,76 @@ export interface UploadDropzoneWidget {
  */
 export interface TaskCreateHomePage {
   input?: unknown;
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskCreateCollectionExport".
+ */
+export interface TaskCreateCollectionExport {
+  input: {
+    id: string;
+    name: string;
+    batchSize?: number | null;
+    collectionSlug:
+      | 'assets'
+      | 'audio'
+      | 'contributors'
+      | 'folders'
+      | 'icons'
+      | 'pages'
+      | 'panels'
+      | 'permissions'
+      | 'posts'
+      | 'roles'
+      | 'stories'
+      | 'story-pages'
+      | 'tags'
+      | 'themes'
+      | 'typesets'
+      | 'users'
+      | 'forms'
+      | 'form-submissions'
+      | 'exports'
+      | 'imports';
+    drafts?: ('yes' | 'no') | null;
+    exportCollection: string;
+    fields?: string[] | null;
+    format: 'csv' | 'json';
+    limit?: number | null;
+    locale?: string | null;
+    maxLimit?: number | null;
+    page?: number | null;
+    sort?: string | null;
+    userCollection?: string | null;
+    userID?: string | null;
+    where?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+  };
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskCreateCollectionImport".
+ */
+export interface TaskCreateCollectionImport {
+  input: {
+    importId: string;
+    importCollection: string;
+    userID?: string | null;
+    userCollection?: string | null;
+    batchSize?: number | null;
+    debug?: boolean | null;
+    defaultVersionStatus?: ('draft' | 'published') | null;
+    maxLimit?: number | null;
+  };
   output?: unknown;
 }
 /**

@@ -70,10 +70,11 @@ export const Pages = {
       Icon: PAGES_ICON_COMPONENT_PATH,
     },
     // The toggle appears once this returns a non-empty URL.
-    preview: (doc) =>
-      doc?.url && typeof doc.url === 'string'
-        ? `/api/preview?secret=${payloadEnv.PAYLOAD_PRIVATE_SECRET}&path=${doc.url}`
-        : '',
+    // preview: (doc) =>
+    //   doc?.url && typeof doc.url === 'string'
+    //     ? `/api/preview?secret=${payloadEnv.PAYLOAD_PRIVATE_SECRET}&path=${doc.url}`
+    //     : '',
+    preview: (doc) => (doc?.url && typeof doc.url === 'string' ? doc.url : ''),
     useAsTitle: 'title',
   },
   authorship: false,

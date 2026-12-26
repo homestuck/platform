@@ -18,15 +18,15 @@ export const generatePrefix: CollectionBeforeOperationHook<'panels'> = async ({
     newPrefix = [args.data.storySlug, BASE_PREFIX].join('/')
   } else {
     const { slug: storySlug } =
-      typeof args.data.parentStory === 'string'
+      typeof args.data.parent === 'string'
         ? await req.payload.findByID({
             collection: 'stories',
             depth: 0,
-            id: args.data.parentStory,
+            id: args.data.parent,
             overrideAccess: true,
             select: { slug: true },
           })
-        : args.data.parentStory
+        : args.data.parent
 
     newPrefix = [storySlug, BASE_PREFIX].join('/')
   }

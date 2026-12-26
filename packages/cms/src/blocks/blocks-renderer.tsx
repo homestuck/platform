@@ -1,6 +1,8 @@
-import type { BlockData, BlockElement } from './types'
+import type { BlockData } from './types'
 
 import React from 'react'
+
+import { getBlockProps } from 'payload-better-editor/client'
 
 import { BLOCK_COMPONENT_MAP } from './constants'
 
@@ -11,12 +13,19 @@ export const BlocksRenderer: React.FC<{
   if (!hasBlocks) return null
   return (
     <React.Fragment>
-      {blocks.map((block, index) => {
+      {blocks.map((block) => {
         const { blockType } = block
-        // @ts-expect-error -- `templateVariable` Block will not have component
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        const Block = BLOCK_COMPONENT_MAP[blockType] as BlockElement<BlockData<typeof blockType>>
-        return <Block {...block} key={index} />
+        if (blockType in BLOCK_COMPONENT_MAP) {
+          const Block = BLOCK_COMPONENT_MAP[blockType]
+          if (!Block) return null
+          return (
+            <div key={block.id} {...getBlockProps(block)}>
+              {/*  @ts-expect-error --- Expected type mismatch from block props */}
+              <Block {...block} />
+            </div>
+          )
+        }
+        return null
       })}
     </React.Fragment>
   )

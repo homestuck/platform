@@ -53,10 +53,14 @@
       }
     }
   },
-  "forwardPorts": [3000, 5173, 6006, 27017],
+  "forwardPorts": [3000, 4566, 5173, 6006, 27017],
   "portsAttributes": {
     "3000": {
       "label": "Next.js application port",
+      "onAutoForward": "notify"
+    },
+    "4566": {
+      "label": "AWS Emulator",
       "onAutoForward": "notify"
     },
     "5173": {

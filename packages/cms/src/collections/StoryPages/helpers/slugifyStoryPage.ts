@@ -20,7 +20,7 @@ export const slugifyStoryPage: Slugify<StoryPage> = async ({
         })
       : parentStoryFromProps
 
-  const parentStorySlug = parentStory.slug
+  const parentStorySlug = parentStory?.slug ?? ''
 
   return slugify(`${parentStorySlug}-${String(pageNumber)}`)
 }

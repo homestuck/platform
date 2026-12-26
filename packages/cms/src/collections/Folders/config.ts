@@ -42,9 +42,6 @@ export const Folders = {
     createFolderField({ relationTo: 'folders' }),
   ],
   hierarchy: {
-    admin: {
-      injectSidebarTab: false,
-    },
     allowHasMany: false,
     collectionSpecific: true,
     parentFieldName: 'parent',

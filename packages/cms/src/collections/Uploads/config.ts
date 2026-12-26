@@ -1,5 +1,4 @@
 export { Assets } from './Assets/config'
 export { Audio } from './Audio/config'
-export { Folders } from './Folders/config'
 export { Icons } from './Icons/config'
 export { Panels } from './Panels/config'

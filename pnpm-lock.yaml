@@ -302,6 +302,9 @@ catalogs:
     '@payloadcms/plugin-form-builder':
       specifier: beta
       version: 4.0.0-beta.15
+    '@payloadcms/plugin-import-export':
+      specifier: beta
+      version: 4.0.0-beta.15
     '@payloadcms/plugin-redirects':
       specifier: beta
       version: 4.0.0-beta.15
@@ -631,6 +634,9 @@ importers:
       '@payloadcms/plugin-form-builder':
         specifier: catalog:payload
         version: 4.0.0-beta.15(@types/react@19.3.4)(monaco-editor@0.58.0)(payload@4.0.0-beta.15(graphql@16.15.0)(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)
+      '@payloadcms/plugin-import-export':
+        specifier: catalog:payload
+        version: 4.0.0-beta.15(@payloadcms/ui@4.0.0-beta.15(@types/react@19.3.4)(monaco-editor@0.58.0)(payload@4.0.0-beta.15(graphql@16.15.0)(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2))(payload@4.0.0-beta.15(graphql@16.15.0)(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@payloadcms/plugin-redirects':
         specifier: catalog:payload
         version: 4.0.0-beta.15(payload@4.0.0-beta.15(graphql@16.15.0)(typescript@7.1.2))
@@ -750,6 +756,9 @@ importers:
       '@payloadcms/plugin-form-builder':
         specifier: catalog:payload
         version: 4.0.0-beta.15(@types/react@19.3.4)(monaco-editor@0.58.0)(payload@4.0.0-beta.15(graphql@16.15.0)(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)
+      '@payloadcms/plugin-import-export':
+        specifier: catalog:payload
+        version: 4.0.0-beta.15(@payloadcms/ui@4.0.0-beta.15(@types/react@19.3.4)(monaco-editor@0.58.0)(payload@4.0.0-beta.15(graphql@16.15.0)(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2))(payload@4.0.0-beta.15(graphql@16.15.0)(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@payloadcms/plugin-redirects':
         specifier: catalog:payload
         version: 4.0.0-beta.15(payload@4.0.0-beta.15(graphql@16.15.0)(typescript@7.1.2))
@@ -3318,6 +3327,12 @@ packages:
       react: ^19.3.1
       react-dom: ^19.3.1
 
+  '@payloadcms/plugin-import-export@4.0.0-beta.15':
+    resolution: {integrity: sha512-2Cwmd6pSoZmFq+Ylh/TOOt1WWjTzrHTV/RjrNWjdtzD9iKfc63uB0E27Frcy1fZnr4XswkxNd2borEV4DuOaQg==}
+    peerDependencies:
+      '@payloadcms/ui': 4.0.0-beta.15
+      payload: 4.0.0-beta.15
+
   '@payloadcms/plugin-redirects@4.0.0-beta.15':
     resolution: {integrity: sha512-QIM7ezNgppZ/J7xS9h2fY8RVzsgtg2iIzcqw0jxCUet21FTTGfeepL9L/CuxQe6EaDJgGMppUoKd17zXmnJ6TA==}
     peerDependencies:
@@ -4970,6 +4985,12 @@ packages:
 
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
+
+  csv-parse@7.0.2:
+    resolution: {integrity: sha512-uKZghv9UmPkMVLYy//KZ9HFAIJsl7wkhoEdIL0+rhuSY9pZQlhaeGEDPIe+/w7eh81MOql8Q/9+inAGWG6ZHYA==}
+
+  csv-stringify@6.5.2:
+    resolution: {integrity: sha512-RFPahj0sXcmUyjrObAK+DOWtMvMIFV328n4qZJhgX3x2RqkQgOTU2mCUmiFR0CzM6AzChlRSUErjiJeEt8BaQA==}
 
   data-urls@8.0.0:
     resolution: {integrity: sha512-JQUCCK+/CAGbGGx618PlFZMXH81Jtj7t73CHv9dd/zVWvxgGT2zLFRjnKb+Ng46GIwcy+f7f88qd4duqllK+WQ==}
@@ -9469,6 +9490,19 @@ snapshots:
       - supports-color
       - typescript
 
+  '@payloadcms/plugin-import-export@4.0.0-beta.15(@payloadcms/ui@4.0.0-beta.15(@types/react@19.3.4)(monaco-editor@0.58.0)(payload@4.0.0-beta.15(graphql@16.15.0)(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2))(payload@4.0.0-beta.15(graphql@16.15.0)(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@faceless-ui/modal': 3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@payloadcms/translations': 4.0.0-beta.15
+      '@payloadcms/ui': 4.0.0-beta.15(@types/react@19.3.4)(monaco-editor@0.58.0)(payload@4.0.0-beta.15(graphql@16.15.0)(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)
+      csv-parse: 7.0.2
+      csv-stringify: 6.5.2
+      payload: 4.0.0-beta.15(graphql@16.15.0)(typescript@7.1.2)
+      qs-esm: 8.0.1
+    transitivePeerDependencies:
+      - react
+      - react-dom
+
   '@payloadcms/plugin-redirects@4.0.0-beta.15(payload@4.0.0-beta.15(graphql@16.15.0)(typescript@7.1.2))':
     dependencies:
       '@payloadcms/translations': 4.0.0-beta.15
@@ -11112,6 +11146,10 @@ snapshots:
   csstype@3.2.3: {}
 
   csstype@3.2.4: {}
+
+  csv-parse@7.0.2: {}
+
+  csv-stringify@6.5.2: {}
 
   data-urls@8.0.0:
     dependencies:

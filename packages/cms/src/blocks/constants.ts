@@ -9,12 +9,12 @@ import { ScriptBlock } from './Script/components/script-block'
 import { StoryPageBlock } from './StoryPage/components/story-page-block'
 import { TemplateVariableBlock } from './TemplateVariable/components/template-variable-block'
 
-export const BLOCK_COMPONENT_MAP = new Map<BlockSlug, BlockComponent>([
-  ['archive', ArchiveBlock],
-  ['formBlock', FormBlock],
-  ['navigationMenu', NavigationMenuBlock],
-  ['richText', RichTextBlock],
-  ['script', ScriptBlock],
-  ['storyPageBlock', StoryPageBlock],
-  ['templateVariable', TemplateVariableBlock],
-] as const)
+export const BLOCK_COMPONENT_MAP = {
+  archive: ArchiveBlock,
+  formBlock: FormBlock,
+  navigationMenu: NavigationMenuBlock,
+  richText: RichTextBlock,
+  script: ScriptBlock,
+  storyPageBlock: StoryPageBlock,
+  templateVariable: TemplateVariableBlock,
+} as const

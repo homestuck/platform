@@ -96,9 +96,9 @@ export const Stories = {
     },
   ],
   hierarchy: {
-    allowHasMany: false,
+    allowHasMany: true,
     // collectionSpecific: true,
-    parentFieldName: 'parentStory',
+    parentFieldName: 'parent',
     // slugField: 'slug',
   },
   labels: {
