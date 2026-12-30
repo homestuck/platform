@@ -11,6 +11,7 @@ import {
   SubscriptFeature,
   SuperscriptFeature,
   UnderlineFeature,
+  FixedToolbarFeature,
 } from '@payloadcms/richtext-lexical'
 
 export const LEXICAL_EDITOR_ROOT_FEATURES = [
@@ -24,5 +25,9 @@ export const LEXICAL_EDITOR_ROOT_FEATURES = [
   HeadingFeature(),
   AlignFeature(),
   IndentFeature(),
+  FixedToolbarFeature({
+    applyToFocusedEditor: true,
+    disableIfParentHasFixedToolbar: true,
+  }),
   // oxlint-disable-next-line typescript/no-explicit-any
 ] as const satisfies FeatureProviderServer<unknown, any, unknown>[]

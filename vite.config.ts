@@ -55,11 +55,6 @@ export default defineConfig({
       {
         files: ['apps/design-system/**', 'apps/web/**', 'packages/cms/**', 'packages/ui/**'],
         ...nextOxlintOverrides,
-        rules: {
-          ...nextOxlintOverrides.rules,
-          // Temporarily disabling these rules
-          'nextjs/inline-script-id': 'off',
-        },
       },
       {
         files: ['apps/web/**', 'packages/cms/src/**'],
@@ -69,7 +64,7 @@ export default defineConfig({
     rules: {
       ...oxlintConfig.rules,
       // Temporarily disabling these rules
-      'jsdoc/require-param': 'off',
+      // 'jsdoc/require-param': 'off',
       'jsdoc/require-param-description': 'off',
       'jsdoc/require-param-type': 'off',
       'jsdoc/require-returns': 'off',

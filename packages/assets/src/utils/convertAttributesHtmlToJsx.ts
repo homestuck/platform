@@ -8,6 +8,9 @@ import { toCamelCase } from '@homestuck/utils/toCamelCase'
  * - Kebab-case -> camelCase
  * - Removes xmlns (React adds it automatically)
  * - Converts xlink:href -> href (xlink is deprecated)
+ *
+ * @param {string} attr
+ * @param {string} value
  */
 export function convertAttributesHtmlToJsx(attr: string, value: string): null | string {
   // Drop all xmlns declarations — React handles xmlns automatically

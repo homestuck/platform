@@ -5,22 +5,22 @@ export const populateComputedTitle: FieldHook<StoryPage, string | null, unknown>
   data,
   req,
 }) => {
-  const { parentStory, pageNumber, title } = data ?? {}
+  const { parent, pageNumber, title } = data ?? {}
 
-  if (!parentStory || !title || pageNumber === null || pageNumber === undefined) return null
+  if (!parent || !title || pageNumber === null || pageNumber === undefined) return null
 
   const story =
-    typeof parentStory === 'string'
+    typeof parent === 'string'
       ? await req.payload.findByID({
           collection: 'stories',
           depth: 0,
-          id: parentStory,
+          id: parent,
           overrideAccess: true,
           select: {
             title: true,
           },
         })
-      : parentStory
+      : parent
 
   return `${story.title} pg. ${pageNumber} — ${title}`
 }

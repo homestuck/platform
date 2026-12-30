@@ -97,6 +97,7 @@ const ThemeMode = ({
 
       enable?.()
     },
+    // oxlint-disable-next-line react/memo-dependencies
     [nonce],
   )
 
@@ -118,6 +119,7 @@ const ThemeMode = ({
 
     // oxlint-disable-next-line typescript/no-deprecated --- Intentionally use deprecated listener methods to support iOS & old browsers
     media.addListener(handleMediaQuery)
+    // oxlint-disable-next-line react-you-might-not-need-an-effect/no-external-store-subscription
     handleMediaQuery(media)
 
     // oxlint-disable-next-line typescript/no-deprecated --- Intentionally use deprecated listener methods to support iOS & old browsers

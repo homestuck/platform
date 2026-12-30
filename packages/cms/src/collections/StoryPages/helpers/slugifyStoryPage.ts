@@ -4,23 +4,23 @@ import type { Slugify } from 'payload/shared'
 import { slugify } from 'payload/shared'
 
 export const slugifyStoryPage: Slugify<StoryPage> = async ({
-  data: { parentStory: parentStoryFromProps, pageNumber },
+  data: { parent: parentFromProps, pageNumber },
   req,
 }) => {
   const parentStory =
-    typeof parentStoryFromProps === 'string'
+    typeof parentFromProps === 'string'
       ? await req.payload.findByID({
           collection: 'stories',
           depth: 0,
-          id: parentStoryFromProps,
+          id: parentFromProps,
           overrideAccess: true,
           select: {
             slug: true,
           },
         })
-      : parentStoryFromProps
+      : parentFromProps
 
-  const parentStorySlug = parentStory?.slug ?? ''
+  const parentSlug = parentStory?.slug ?? ''
 
-  return slugify(`${parentStorySlug}-${String(pageNumber)}`)
+  return slugify(`${parentSlug}-${String(pageNumber)}`)
 }

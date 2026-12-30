@@ -4,13 +4,13 @@ import type { TextFieldClientProps } from 'payload'
 
 import React, { useMemo } from 'react'
 
-import { SelectInput, FieldLabel, useField, useFormFields } from '@payloadcms/ui'
+import { SelectInput, FieldLabel, useField, useDocumentForm } from '@payloadcms/ui'
 
 export const TemplateVariableFieldPathField: React.FC<TextFieldClientProps> = ({ field, path }) => {
   const { value, setValue } = useField<string>({ path })
 
   // Access all fields in the current document form state
-  const fields = useFormFields(([fields]) => fields)
+  const { fields } = useDocumentForm()
 
   // Dynamically build options from document data (e.g., an array or other blocks)
   const options = useMemo(() => {
@@ -26,10 +26,12 @@ export const TemplateVariableFieldPathField: React.FC<TextFieldClientProps> = ({
       //     value: fieldState.value, // Or use the block's ID if available
       //   })
       // }
-      generatedOptions.push({
-        label: `{{ ${fieldPath} }}`,
-        value: fieldPath,
-      })
+      if (!fieldPath.startsWith('_index')) {
+        generatedOptions.push({
+          label: `{{ ${fieldPath} }}`,
+          value: fieldPath,
+        })
+      }
     }
 
     return generatedOptions

@@ -1,7 +1,5 @@
 import type { CollectionConfig } from 'payload'
 
-import { createFolderField } from 'payload'
-
 import { authenticatedAccess } from '#access/authenticated'
 import { publishedDocumentAccess } from '#access/publishedDocument'
 import { t } from '#i18n'
@@ -21,18 +19,29 @@ export const Assets = {
   },
   authorship: false,
   fields: [
-    createFolderField({ relationTo: 'folders' }),
     {
-      name: 'assetType',
-      options: [
-        {
-          label: 'Favicon',
-          value: 'favicon',
+      admin: {
+        components: {
+          Field: {
+            clientProps: {
+              relationTo: ['folders', 'stories'],
+            },
+            path: '@homestuck/cms/admin/components/parent-field#ParentField',
+          },
         },
-      ],
-      type: 'select',
+      },
+      hasMany: false,
+      name: 'parent',
+      relationTo: ['folders', 'stories'],
+      type: 'relationship',
     },
   ],
+  // hierarchy: {
+  //   admin: {
+  //     injectSidebarTab: false,
+  //   },
+  //   parentFieldName: 'parent',
+  // },
   labels: {
     plural: t('collections:assets:labelPlural'),
     singular: t('collections:assets:labelSingular'),

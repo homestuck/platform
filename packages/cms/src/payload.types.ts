@@ -149,6 +149,17 @@ export type LexicalNodes_7262A34B =
   | SerializedHeadingNode<LexicalNodes_7262A34B>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LexicalNodes_2E039E83".
+ */
+export type LexicalNodes_2E039E83 =
+  | SerializedTextNode
+  | SerializedTabNode
+  | SerializedLineBreakNode
+  | SerializedParagraphNode<LexicalNodes_2E039E83>
+  | SerializedInlineBlockNode<TemplateVariableBlock>
+  | SerializedHeadingNode<LexicalNodes_2E039E83>;
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_BC77D70D".
  */
 export type LexicalNodes_BC77D70D =
@@ -158,16 +169,6 @@ export type LexicalNodes_BC77D70D =
   | SerializedParagraphNode<LexicalNodes_BC77D70D>
   | SerializedBlockNode<StoryPageHeaderBlock | StoryPageContentBlock | StoryPageFooterBlock>
   | SerializedHeadingNode<LexicalNodes_BC77D70D>;
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_5FF40F04".
- */
-export type LexicalNodes_5FF40F04 =
-  | SerializedTextNode
-  | SerializedTabNode
-  | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_5FF40F04>
-  | SerializedBlockNode<StoryPageBlock_8AE4BE74>;
 
 export interface Config {
   auth: {
@@ -180,7 +181,7 @@ export interface Config {
     richText: RichTextBlock;
     script: ScriptBlock;
     storyPageBlock: StoryPageBlock;
-    templateVariable: TemplateVariableBlock;
+    templateVariable: TemplateVariableBlock_9D90C9C5;
   };
   collections: {
     assets: Asset;
@@ -213,7 +214,7 @@ export interface Config {
   };
   collectionsJoins: {
     folders: {
-      _h_contents: 'folders' | 'assets' | 'audio' | 'icons' | 'stories';
+      _h_contents: 'folders' | 'audio' | 'icons';
     };
     stories: {
       _h_contents: 'stories' | 'folders' | 'panels' | 'story-pages';
@@ -355,7 +356,7 @@ export interface ArchiveBlock {
  */
 export interface Story {
   id: string;
-  parent?: (string | null) | Folder;
+  parent?: (string | null) | Story;
   title: string;
   slug: string;
   publishedAt?: string | null;
@@ -379,6 +380,7 @@ export interface Story {
   _status?: ('draft' | 'published') | null;
   _h_slugPath?: string | null;
   _h_titlePath?: string | null;
+  hierarchyType?: ('folders' | 'panels' | 'story-pages')[] | null;
   _h_contents?: {
     docs?: (
       | {
@@ -404,54 +406,19 @@ export interface Story {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "folders".
- */
-export interface Folder {
-  id: string;
-  parent?: (string | null) | Story;
-  name: string;
-  slug: string;
-  _h_folders?: (string | null) | Folder;
-  updatedAt: string;
-  createdAt: string;
-  _h_slugPath?: string | null;
-  _h_titlePath?: string | null;
-  hierarchyType?: ('assets' | 'audio' | 'icons' | 'stories')[] | null;
-  _h_contents?: {
-    docs?: (
-      | {
-          relationTo?: 'folders';
-          value: string | Folder;
-        }
-      | {
-          relationTo?: 'assets';
-          value: string | Asset;
-        }
-      | {
-          relationTo?: 'audio';
-          value: string | Audio;
-        }
-      | {
-          relationTo?: 'icons';
-          value: string | Icon;
-        }
-      | {
-          relationTo?: 'stories';
-          value: string | Story;
-        }
-    )[];
-    hasNextPage?: boolean;
-    totalDocs?: number;
-  };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "assets".
  */
 export interface Asset {
   id: string;
-  parent?: (string | null) | Folder;
-  assetType?: 'favicon' | null;
+  parent?:
+    | ({
+        relationTo: 'folders';
+        value: string | Folder;
+      } | null)
+    | ({
+        relationTo: 'stories';
+        value: string | Story;
+      } | null);
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -476,6 +443,40 @@ export interface Asset {
     prefix?: string | null;
     _objectKey?: string | null;
     _stored?: boolean | null;
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "folders".
+ */
+export interface Folder {
+  id: string;
+  parent?: (string | null) | Story;
+  name: string;
+  slug: string;
+  _h_folders?: (string | null) | Folder;
+  updatedAt: string;
+  createdAt: string;
+  _h_slugPath?: string | null;
+  _h_titlePath?: string | null;
+  hierarchyType?: ('audio' | 'icons')[] | null;
+  _h_contents?: {
+    docs?: (
+      | {
+          relationTo?: 'folders';
+          value: string | Folder;
+        }
+      | {
+          relationTo?: 'audio';
+          value: string | Audio;
+        }
+      | {
+          relationTo?: 'icons';
+          value: string | Icon;
+        }
+    )[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
   };
 }
 /**
@@ -593,7 +594,6 @@ export interface Panel {
   id: string;
   alt: string;
   parent: string | Story;
-  storySlug?: string | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -626,7 +626,6 @@ export interface Panel {
  */
 export interface StoryPage {
   id: string;
-  parentStory?: (string | null) | StoryPage;
   title: string;
   computedTitle?: string | null;
   parent: string | Story;
@@ -646,27 +645,27 @@ export interface StoryPage {
     relationTo: 'users';
     value: string | User;
   } | null;
+  headerOverrides?: {
+    mode: 'inherit' | 'replace' | 'hide' | 'affix';
+    layout?: (NavigationMenuBlock | RichTextBlock)[] | null;
+    beforeHeader?: RichTextBlock[] | null;
+    afterHeader?: RichTextBlock[] | null;
+  };
   layout?: {
-    headerOverrides?: {
-      mode: 'inherit' | 'replace' | 'hide' | 'affix';
-      layout?: (NavigationMenuBlock | RichTextBlock)[] | null;
-      beforeHeader?: RichTextBlock[] | null;
-      afterHeader?: RichTextBlock[] | null;
-    };
-    content?: LexicalRichText<LexicalNodes_5FF40F04> | null;
-    footerOverrides?: {
-      mode: 'inherit' | 'replace' | 'hide' | 'affix';
-      layout?: (NavigationMenuBlock | RichTextBlock)[] | null;
-      beforeFooter?: RichTextBlock[] | null;
-      afterFooter?: RichTextBlock[] | null;
-    };
+    header?: RichTextBlock[] | null;
+    content?: RichTextBlock[] | null;
+    footer?: RichTextBlock[] | null;
+  };
+  footerOverrides?: {
+    mode: 'inherit' | 'replace' | 'hide' | 'affix';
+    layout?: (NavigationMenuBlock | RichTextBlock)[] | null;
+    beforeFooter?: RichTextBlock[] | null;
+    afterFooter?: RichTextBlock[] | null;
   };
   navigation?: {};
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-  _h_slugPath?: string | null;
-  _h_titlePath?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -733,7 +732,7 @@ export interface Page {
  * via the `definition` "RichTextBlock".
  */
 export interface RichTextBlock {
-  richText?: LexicalRichText<LexicalNodes_7262A34B> | null;
+  richText?: LexicalRichText<LexicalNodes_2E039E83> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'richText';
@@ -946,10 +945,12 @@ export interface ScriptBlock {
   blockType: 'script';
 }
 /**
+ * Multiple blocks resolve to the `TemplateVariableBlock` interface with different fields, so a content hash is appended to keep the generated types stable and unambiguous. Set a unique `interfaceName` on the block to choose the name yourself. See https://payloadcms.com/docs/typescript/generating-types#block-interface-name-collisions
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TemplateVariableBlock".
+ * via the `definition` "TemplateVariableBlock_9D90C9C5".
  */
-export interface TemplateVariableBlock {
+export interface TemplateVariableBlock_9D90C9C5 {
   fieldPath?: string | null;
   value?: string | null;
   id?: string | null;
@@ -1628,7 +1629,6 @@ export interface PayloadMigration {
  */
 export interface AssetsSelect<T extends boolean = true> {
   parent?: T;
-  assetType?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;
@@ -1779,7 +1779,6 @@ export interface PagesSelect<T extends boolean = true> {
 export interface PanelsSelect<T extends boolean = true> {
   alt?: T;
   parent?: T;
-  storySlug?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;
@@ -1877,6 +1876,7 @@ export interface StoriesSelect<T extends boolean = true> {
   _status?: T;
   _h_slugPath?: T;
   _h_titlePath?: T;
+  hierarchyType?: T;
   _h_contents?: T;
 }
 /**
@@ -1884,7 +1884,6 @@ export interface StoriesSelect<T extends boolean = true> {
  * via the `definition` "story-pages_select".
  */
 export interface StoryPagesSelect<T extends boolean = true> {
-  parentStory?: T;
   title?: T;
   computedTitle?: T;
   parent?: T;
@@ -1895,33 +1894,33 @@ export interface StoryPagesSelect<T extends boolean = true> {
   enableLayoutOverrides?: T;
   createdBy?: T;
   updatedBy?: T;
+  headerOverrides?:
+    | T
+    | {
+        mode?: T;
+        layout?: T | {};
+        beforeHeader?: T | {};
+        afterHeader?: T | {};
+      };
   layout?:
     | T
     | {
-        headerOverrides?:
-          | T
-          | {
-              mode?: T;
-              layout?: T | {};
-              beforeHeader?: T | {};
-              afterHeader?: T | {};
-            };
-        content?: T;
-        footerOverrides?:
-          | T
-          | {
-              mode?: T;
-              layout?: T | {};
-              beforeFooter?: T | {};
-              afterFooter?: T | {};
-            };
+        header?: T | {};
+        content?: T | {};
+        footer?: T | {};
+      };
+  footerOverrides?:
+    | T
+    | {
+        mode?: T;
+        layout?: T | {};
+        beforeFooter?: T | {};
+        afterFooter?: T | {};
       };
   navigation?: T | {};
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
-  _h_slugPath?: T;
-  _h_titlePath?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2562,8 +2561,12 @@ export interface WebsiteTemplates {
   storyTemplate?: {
     richText?: LexicalRichText<LexicalNodes_7262A34B> | null;
   };
-  storyPageTemplate?: {
-    layout?: {};
+  storyPage?: {
+    layout?: {
+      header?: RichTextBlock[] | null;
+      content?: RichTextBlock[] | null;
+      footer?: RichTextBlock[] | null;
+    };
   };
 }
 /**
@@ -2725,10 +2728,16 @@ export interface WebsiteTemplatesSelect<T extends boolean = true> {
     | {
         richText?: T;
       };
-  storyPageTemplate?:
+  storyPage?:
     | T
     | {
-        layout?: T | {};
+        layout?:
+          | T
+          | {
+              header?: T | {};
+              content?: T | {};
+              footer?: T | {};
+            };
       };
   globalType?: T;
 }
@@ -2989,6 +2998,16 @@ export interface TaskSchedulePublish {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TemplateVariableBlock".
+ */
+export interface TemplateVariableBlock {
+  id: string;
+  blockType: 'templateVariable';
+  fieldPath?: string | null;
+  value?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "StoryPageHeaderBlock".
  */
 export interface StoryPageHeaderBlock {
@@ -3015,18 +3034,6 @@ export interface StoryPageFooterBlock {
   id: string;
   blockType: 'storyPageFooter';
   content?: LexicalRichText<LexicalNodes_7262A34B> | null;
-  blockName?: string | null;
-}
-/**
- * Multiple blocks resolve to the `StoryPageBlock` interface with different fields, so a content hash is appended to keep the generated types stable and unambiguous. Set a unique `interfaceName` on the block to choose the name yourself. See https://payloadcms.com/docs/typescript/generating-types#block-interface-name-collisions
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StoryPageBlock_8AE4BE74".
- */
-export interface StoryPageBlock_8AE4BE74 {
-  id: string;
-  blockType: 'storyPageBlock';
-  layout?: LexicalRichText<LexicalNodes_BC77D70D> | null;
   blockName?: string | null;
 }
 /**

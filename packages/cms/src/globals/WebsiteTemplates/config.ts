@@ -34,27 +34,21 @@ const storyPageTemplateTab: NamedTab = {
   fields: [
     {
       fields: [
-        // {
-        //   blocks: ['storyPageHeader'],
-        //   maxRows: 1,
-        //   minRows: 1,
-        //   name: 'header',
-        //   type: 'blocks',
-        // },
-        // {
-        //   blocks: ['storyPageContent'],
-        //   maxRows: 1,
-        //   minRows: 1,
-        //   name: 'content',
-        //   type: 'blocks',
-        // },
-        // {
-        //   blocks: ['storyPageFooter'],
-        //   maxRows: 1,
-        //   minRows: 1,
-        //   name: 'footer',
-        //   type: 'blocks',
-        // },
+        {
+          blocks: ['richText'],
+          name: 'header',
+          type: 'blocks',
+        },
+        {
+          blocks: ['richText'],
+          name: 'content',
+          type: 'blocks',
+        },
+        {
+          blocks: ['richText'],
+          name: 'footer',
+          type: 'blocks',
+        },
       ],
       label: false,
       name: 'layout',
@@ -62,7 +56,7 @@ const storyPageTemplateTab: NamedTab = {
     },
   ],
   label: t('collections:story-pages:labelSingular'),
-  name: 'storyPageTemplate',
+  name: 'storyPage',
 }
 
 export const WebsiteTemplates = {

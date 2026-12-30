@@ -1078,11 +1078,7 @@ export type ColorPickerInputProps = Omit<
   'value' | 'defaultValue'
 >
 
-/**
- * A typable field with a swatch button that opens the picker. It reads any CSS color the browser
- * knows, named colors included, on blur and Enter; Escape restores the value and Alt+ArrowDown
- * opens the popover.
- */
+//  A typable field with a swatch button that opens the picker. It reads any CSS color the browser knows, named colors included, on blur and Enter; Escape restores the value and Alt+ArrowDown opens the popover.
 export function ColorPickerInput({
   className,
   placeholder,
@@ -1186,10 +1182,7 @@ const TABBABLE =
 
 export type ColorPickerContentProps = React.ComponentProps<typeof PopoverContent>
 
-/**
- * The popover: the default panel unless given children. Tab cycles inside it, as in a date picker
- * dialog, in both twins.
- */
+// The popover: the default panel unless given children. Tab cycles inside it, as in a date picker dialog, in both twins.
 export function ColorPickerContent({
   className,
   align = 'start',
@@ -1247,10 +1240,7 @@ const PANEL_CLASS =
 
 export type ColorPickerPanelProps = React.ComponentProps<'div'>
 
-/**
- * The area, the sliders, the fields and any `swatches`, rendered in place: put it straight inside a
- * `ColorPicker` for an always-open picker.
- */
+// The area, the sliders, the fields and any `swatches`, rendered in place: put it straight inside a `ColorPicker` for an always-open picker.
 export function ColorPickerPanel({ className, children, ...props }: ColorPickerPanelProps) {
   const context = useColorPickerContext('ColorPickerPanel')
   const inline = useContext(SurfaceContext) === 'inline'
@@ -1441,11 +1431,7 @@ const AREA_CLASS =
 
 export type ColorPickerAreaProps = React.ComponentProps<'div'>
 
-/**
- * The saturation and brightness square, at the current hue. A single slider to assistive tech,
- * whose value text names both channels and the color. Arrows move it, Shift by ten, Page keys move
- * brightness.
- */
+// The saturation and brightness square, at the current hue. A single slider to assistive tech, whose value text names both channels and the color. Arrows move it, Shift by ten, Page keys move brightness.
 export function ColorPickerArea({ className, style, onKeyDown, ...props }: ColorPickerAreaProps) {
   const context = useColorPickerContext('ColorPickerArea')
   const { labels } = context.i18n
@@ -1523,9 +1509,7 @@ export type ColorPickerSliderProps = Omit<React.ComponentProps<'div'>, 'children
   orientation?: 'horizontal' | 'vertical'
 }
 
-/**
- * One channel as a gradient track. Vertical tracks run bottom to top.
- */
+// One channel as a gradient track. Vertical tracks run bottom to top.
 export function ColorPickerSlider({
   channel,
   colorSpace,
@@ -1617,10 +1601,7 @@ const WHEEL_RING_CLASS =
 
 export type ColorPickerWheelProps = React.ComponentProps<'div'>
 
-/**
- * A hue ring. Children fill the square inscribed in its hole: an area there gives the classic
- * ring-and-square picker. `--color-picker-wheel-thickness` sets the ring's width.
- */
+// A hue ring. Children fill the square inscribed in its hole: an area there gives the classic ring-and-square picker. `--color-picker-wheel-thickness` sets the ring's width.
 export function ColorPickerWheel({
   className,
   children,
@@ -1729,10 +1710,7 @@ const noSubscribe = () => () => {}
 
 export type ColorPickerActionProps = React.ComponentProps<typeof Button>
 
-/**
- * Samples a color from anywhere on screen, keeping the current opacity. Renders nothing where the
- * browser has no EyeDropper (Firefox, Safari).
- */
+// Samples a color from anywhere on screen, keeping the current opacity. Renders nothing where the browser has no EyeDropper (Firefox, Safari).
 export function ColorPickerEyeDropper({
   variant = 'ghost',
   size = 'icon-sm',
@@ -1783,10 +1761,7 @@ export type ColorPickerCopyProps = ColorPickerActionProps & {
   format?: ColorPickerFormat
 }
 
-/**
- * Copies the value and confirms for a moment, in `format` or, by default, the format on screen:
- * what the fields show, else the picker's.
- */
+// Copies the value and confirms for a moment, in `format` or, by default, the format on screen: what the fields show, else the picker's.
 export function ColorPickerCopy({
   format,
   variant = 'ghost',
@@ -1827,10 +1802,7 @@ export function ColorPickerCopy({
   )
 }
 
-/**
- * Empties the value, for an optional color. It stays enabled while empty: disabling itself on click
- * would drop keyboard focus to the page.
- */
+// Empties the value, for an optional color. It stays enabled while empty: disabling itself on click would drop keyboard focus to the page.
 export function ColorPickerClear({
   variant = 'ghost',
   size = 'sm',
@@ -1943,10 +1915,7 @@ export type ColorPickerChannelInputProps = Omit<
   colorSpace?: ColorPickerColorSpace
 }
 
-/**
- * One channel as a borderless field for an `InputGroup`. Text is read on blur and Enter; ArrowUp
- * and ArrowDown step it, Shift by ten.
- */
+// One channel as a borderless field for an `InputGroup`. Text is read on blur and Enter; ArrowUp and ArrowDown step it, Shift by ten.
 export function ColorPickerChannelInput({
   channel,
   colorSpace,
@@ -2085,10 +2054,7 @@ export type ColorPickerFieldsProps = Omit<React.ComponentProps<typeof InputGroup
   formats?: ColorPickerFormat[]
 }
 
-/**
- * A format menu and the value's channels as joined fields: one hex field, or three channels, plus
- * opacity when the picker takes alpha.
- */
+// A format menu and the value's channels as joined fields: one hex field, or three channels, plus opacity when the picker takes alpha.
 export function ColorPickerFields({
   format: formatProp,
   defaultFormat,
@@ -2225,10 +2191,7 @@ export type ColorPickerSwatchesProps = Omit<React.ComponentProps<'div'>, 'childr
   children?: React.ReactNode
 }
 
-/**
- * Preset colors as a listbox: one tab stop, arrow keys move through them in order, Enter or Space
- * picks. `--color-picker-swatch-size` sets the chip size.
- */
+// Preset colors as a listbox: one tab stop, arrow keys move through them in order, Enter or Space picks. `--color-picker-swatch-size` sets the chip size.
 export function ColorPickerSwatches({
   colors,
   shape = 'square',
@@ -2326,9 +2289,7 @@ export type ColorPickerSwatchItemProps = Omit<React.ComponentProps<'div'>, 'chil
   disabled?: boolean
 }
 
-/**
- * One preset. Selected while the picker's value is this color.
- */
+// One preset. Selected while the picker's value is this color.
 export function ColorPickerSwatchItem({
   value,
   label,

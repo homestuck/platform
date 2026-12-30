@@ -9,27 +9,22 @@ export const generatePrefix: CollectionBeforeOperationHook<'panels'> = async ({
   req,
 }) => {
   // Early exit escape hatches
-  if (operation !== 'create') return args
-  if (!args.data) return args
+  if (operation !== 'create' || !args.data || !args.data.parent) return args
 
-  let newPrefix
+  const { slug: storySlug } =
+    typeof args.data.parent === 'string'
+      ? await req.payload.findByID({
+          collection: 'stories',
+          depth: 0,
+          id: args.data.parent,
+          overrideAccess: true,
+          select: {
+            slug: true,
+          },
+        })
+      : { slug: args.data.parent.slug }
 
-  if (typeof args.data.storySlug === 'string') {
-    newPrefix = [args.data.storySlug, BASE_PREFIX].join('/')
-  } else {
-    const { slug: storySlug } =
-      typeof args.data.parent === 'string'
-        ? await req.payload.findByID({
-            collection: 'stories',
-            depth: 0,
-            id: args.data.parent,
-            overrideAccess: true,
-            select: { slug: true },
-          })
-        : args.data.parent
-
-    newPrefix = [storySlug, BASE_PREFIX].join('/')
-  }
+  const newPrefix = [storySlug, BASE_PREFIX].join('/')
 
   if (args.data.prefix !== newPrefix) args.data.prefix = newPrefix
 

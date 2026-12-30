@@ -23,6 +23,11 @@ const overviewFieldsTab: UnnamedTab = {
           admin: {
             width: '40%',
           },
+          filterOptions: ({ id }) => ({
+            parent: {
+              equals: id,
+            },
+          }),
           hasMany: false,
           name: 'image',
           relationTo: 'assets',
@@ -88,7 +93,7 @@ export const Stories = {
   },
   fields: [
     titleField(),
-    createFolderField({ relationTo: 'folders' }),
+    // createFolderField({ relationTo: 'folders' }),
     sidebarFieldsGroup,
     {
       tabs: [overviewFieldsTab, metaFieldsTab],
@@ -96,8 +101,8 @@ export const Stories = {
     },
   ],
   hierarchy: {
-    allowHasMany: true,
-    // collectionSpecific: true,
+    allowHasMany: false,
+    collectionSpecific: true,
     parentFieldName: 'parent',
     // slugField: 'slug',
   },

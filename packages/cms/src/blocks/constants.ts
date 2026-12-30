@@ -1,6 +1,3 @@
-import type { BlockComponent } from './types'
-import type { BlockSlug } from 'payload'
-
 import { ArchiveBlock } from './Archive/components/archive-block'
 import { FormBlock } from './Form/components/form-block'
 import { NavigationMenuBlock } from './NavigationMenu/components/navigation-menu-block'

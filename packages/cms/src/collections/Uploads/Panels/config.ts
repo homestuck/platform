@@ -29,15 +29,7 @@ export const Panels = {
       required: true,
       type: 'textarea',
     },
-    createFolderField({ relationTo: 'stories', required: true }),
-    {
-      admin: {
-        readOnly: true,
-      },
-      name: 'storySlug',
-      type: 'text',
-      virtual: 'parentStory.slug',
-    },
+    createFolderField({ label: 'Story', relationTo: 'stories', required: true }),
     {
       admin: {
         readOnly: true,
@@ -58,6 +50,7 @@ export const Panels = {
     crop: false,
     disableLocalStorage: true,
     filenameCompoundIndex: ['storySlug', 'prefix', 'filename'],
+    filesRequiredOnCreate: true,
     focalPoint: false,
     mimeTypes: ['image/*'],
   },

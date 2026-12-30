@@ -14,6 +14,8 @@ import { readFileToString } from './readFileToString'
  * always maps to the primary SVG (default -> color -> mono -> ... fallback) so `<SVG />` renders
  * unchanged. Additional declared variants (mono, wordmark, light, dark, ...) are added when their
  * SVG file exists and parses. Returns null when no SVG is found.
+ *
+ * @param {RawSVG} svg
  */
 export function parseSvg(svg: RawSVG): null | ParsedSVG {
   const { variants } = svg
@@ -57,6 +59,8 @@ export function parseSvg(svg: RawSVG): null | ParsedSVG {
 
 /**
  * Parse one variant SVG file. Returns null when the file is missing/empty.
+ *
+ * @param {string} path
  */
 function parseSvgVariant(path: string): null | ParsedSVGVariant {
   const svgContent = readFileToString(path)
@@ -73,6 +77,8 @@ function parseSvgVariant(path: string): null | ParsedSVGVariant {
  * the primary SVG (default -> color -> mono -> ... fallback) so `<SVG />` renders unchanged.
  * Additional declared variants (mono, wordmark, light, dark, ...) are added when their SVG file
  * exists and parses. Returns null when no SVG is found.
+ *
+ * @param {RawSVGVariants} variants
  */
 function getPrimarySvgVariantPath(variants: RawSVGVariants) {
   for (const variant of SVG_VARIANT_PRIORITY) {

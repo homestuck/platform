@@ -14,7 +14,7 @@ export const RichText = {
       editorFeaturesOverrides: [
         BlocksFeature({
           blocks: [],
-          inlineBlocks: [],
+          inlineBlocks: ['templateVariable'],
         }),
       ],
       lexicalEditorOverrides: {
